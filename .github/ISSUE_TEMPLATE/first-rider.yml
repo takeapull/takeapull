@@ -1,0 +1,75 @@
+name: I opened the app
+description: Tell us how it went on your computer, also if it did not even open.
+title: "[first rider] "
+labels: ["first rider"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. We have few computers and one trainer, so you see things that we cannot.
+        "It did not open" is as useful as a whole ride. Please leave out serial numbers and names of devices near you.
+        If you only want to test the trainer, "Test my trainer" on the first screen is quicker, and it fills in a form of its own.
+  - type: input
+    id: system
+    attributes:
+      label: Your system and its version
+      placeholder: "Windows 11 25H2, or Ubuntu 26.04 with GNOME, or macOS 26 on an Intel Mac"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where is the app from?
+      options:
+        - I downloaded it
+        - I built it myself
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the app
+      description: It is in the name of the release, and in `Read me.txt` beside the app. If you built it, the day is enough.
+      placeholder: 0.1.0
+  - type: input
+    id: graphics
+    attributes:
+      label: Graphics card, if you know it
+      placeholder: "Intel Iris Xe, or NVIDIA RTX 3060, or a virtual machine"
+  - type: input
+    id: trainer
+    attributes:
+      label: Which trainer?
+      description: Make and model, as printed on it. Please no serial number. If you rode without one, write "simulator".
+      placeholder: Tacx NEO 2T
+    validations:
+      required: true
+  - type: dropdown
+    id: far
+    attributes:
+      label: How far did you get?
+      options:
+        - I rode a workout to its summary
+        - I rode, but not to the end
+        - The app opened, but it did not find my trainer
+        - The app opened, and I looked around
+        - My system did not let it open
+        - It did not open, or closed by itself
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked?
+  - type: textarea
+    id: failed
+    attributes:
+      label: What did not, or was strange?
+      description: If the app or your system said something, copy its words. A picture is welcome.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you send
+      options:
+        - label: Everybody can read this. There is no serial number in it, and nothing that I want to keep to myself.
+          required: true

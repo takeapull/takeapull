@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>VO2 Max Launch 6 × 5</name>
+    <description>Six 5-minute efforts with a 40-second launch at 124 % of FTP, one of the hardest VO2 max sessions here.</description>
+    <sportType>bike</sportType>
+    <category>vo2max</category>
+    <workout>
+        <Warmup Duration="540" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="40" Power="1.24"/>
+        <SteadyState Duration="260" Power="1.13"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="40" Power="1.24"/>
+        <SteadyState Duration="260" Power="1.13"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="40" Power="1.24"/>
+        <SteadyState Duration="260" Power="1.13"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="40" Power="1.24"/>
+        <SteadyState Duration="260" Power="1.13"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="40" Power="1.24"/>
+        <SteadyState Duration="260" Power="1.13"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="40" Power="1.24"/>
+        <SteadyState Duration="260" Power="1.13"/>
+        <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

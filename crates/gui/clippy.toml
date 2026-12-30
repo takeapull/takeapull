@@ -1,0 +1,21 @@
+# Bluetooth is opened in one place, by the window: `Open::connect` in src/window/mod.rs. Pictures and tests never come near it.
+# There is one way to the network, too: the look for a newer version, src/newer/ask.rs. Only a window takes it.
+# The same is true of an alert of the system, which waits for somebody: src/alert.
+disallowed-methods = [
+    { path = "takeapull_ride::Connections::bluetooth", reason = "only an open window comes near Bluetooth" },
+    { path = "takeapull_ride::Connections::find", reason = "only an open window comes near Bluetooth" },
+    { path = "takeapull_ride::Devices::open", reason = "only an open window comes near Bluetooth" },
+    { path = "std::net::TcpStream::connect", reason = "the app makes one call by itself, in src/newer/ask.rs" },
+    { path = "std::net::TcpStream::connect_timeout", reason = "the app makes one call by itself, in src/newer/ask.rs" },
+    { path = "std::net::UdpSocket::bind", reason = "the app makes one call by itself, in src/newer/ask.rs" },
+    { path = "std::net::ToSocketAddrs::to_socket_addrs", reason = "the app makes one call by itself, in src/newer/ask.rs" },
+    { path = "objc2_app_kit::NSAlert::beginSheetModalForWindow_completionHandler", reason = "it waits for somebody, and pictures and tests have nobody", allow-invalid = true },
+    { path = "objc2_app_kit::NSAlert::runModal", reason = "it waits for somebody, and pictures and tests have nobody", allow-invalid = true },
+    { path = "objc2_app_kit::NSSavePanel::runModal", reason = "it stops the app: see src/chooser/mac.rs", allow-invalid = true },
+    { path = "objc2_app_kit::NSSavePanel::beginSheetModalForWindow_completionHandler", reason = "it waits for somebody, and pictures and tests have nobody", allow-invalid = true },
+    { path = "objc2_app_kit::NSSavePanel::beginWithCompletionHandler", reason = "it waits for somebody, and pictures and tests have nobody", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::Controls::Dialogs::GetOpenFileNameW", reason = "it waits for somebody, and pictures and tests have nobody", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::Controls::TaskDialogIndirect", reason = "it waits for somebody, and pictures and tests have nobody", allow-invalid = true },
+]
+# Nothing else prints: see src/main.rs.
+allow-print-in-tests = true

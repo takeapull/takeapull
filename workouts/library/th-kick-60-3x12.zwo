@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Threshold Kick 3 × 12</name>
+    <description>Three 12-minute efforts at 93 % of FTP with a 20-second kick to 118 % every 4 minutes, to recover from surges without leaving threshold.</description>
+    <sportType>bike</sportType>
+    <category>threshold</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <SteadyState Duration="220" Power="0.93"/>
+        <SteadyState Duration="20" Power="1.18"/>
+        <Cooldown Duration="360" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

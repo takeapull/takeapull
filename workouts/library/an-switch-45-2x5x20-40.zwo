@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Anaerobic Switch 2 × 5 × 20/40</name>
+    <description>Two sets of five 20-second efforts at 126 % of FTP with 40 seconds easy, a light first contact with short hard efforts.</description>
+    <sportType>bike</sportType>
+    <category>anaerobic</category>
+    <workout>
+        <Warmup Duration="900" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="5" OnDuration="20" OnPower="1.26" OffDuration="40" OffPower="0.50"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="5" OnDuration="20" OnPower="1.26" OffDuration="40" OffPower="0.50"/>
+        <Cooldown Duration="900" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

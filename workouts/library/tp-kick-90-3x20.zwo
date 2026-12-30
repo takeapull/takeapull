@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Kick 3 × 20</name>
+    <description>Three 20-minute tempo blocks whose surges come more often and last longer from one block to the next, so the session sharpens towards its end.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.72"/>
+        <SteadyState Duration="380" Power="0.75"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="100"/>
+        <SteadyState Duration="380" Power="0.75"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="100"/>
+        <SteadyState Duration="380" Power="0.75"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="100"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="280" Power="0.76"/>
+        <SteadyState Duration="20" Power="1.00"/>
+        <SteadyState Duration="280" Power="0.76"/>
+        <SteadyState Duration="20" Power="1.00"/>
+        <SteadyState Duration="280" Power="0.76"/>
+        <SteadyState Duration="20" Power="1.00"/>
+        <SteadyState Duration="280" Power="0.76"/>
+        <SteadyState Duration="20" Power="1.00"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="170" Power="0.77"/>
+        <SteadyState Duration="30" Power="1.02"/>
+        <SteadyState Duration="170" Power="0.77"/>
+        <SteadyState Duration="30" Power="1.02"/>
+        <SteadyState Duration="170" Power="0.77"/>
+        <SteadyState Duration="30" Power="1.02"/>
+        <SteadyState Duration="170" Power="0.77"/>
+        <SteadyState Duration="30" Power="1.02"/>
+        <SteadyState Duration="170" Power="0.77"/>
+        <SteadyState Duration="30" Power="1.02"/>
+        <SteadyState Duration="170" Power="0.77"/>
+        <SteadyState Duration="30" Power="1.02"/>
+        <Cooldown Duration="600" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Recovery Idle 35</name>
+    <description>Thirty-five minutes just under half of FTP, a quiet ride for the day after a race or a long session.</description>
+    <sportType>bike</sportType>
+    <category>recovery</category>
+    <workout>
+        <Warmup Duration="300" PowerLow="0.40" PowerHigh="0.48"/>
+        <SteadyState Duration="2100" Power="0.48"/>
+        <Cooldown Duration="300" PowerLow="0.48" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

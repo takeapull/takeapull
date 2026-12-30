@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Take a Pull
+GenericName=Indoor Cycling Training
+Comment=Structured training on a smart trainer
+Exec=takeapull-gui
+Icon=io.github.takeapull.takeapull
+Terminal=false
+Categories=Education;Sports;
+Keywords=cycling;trainer;workout;power;ERG;FTMS;
+StartupNotify=true
+StartupWMClass=io.github.takeapull.takeapull

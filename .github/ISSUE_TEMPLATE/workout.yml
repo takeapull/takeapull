@@ -1,0 +1,44 @@
+name: I give you a workout
+description: Describe it as you would to a rider. We turn it into a line in the app.
+title: "[workout] "
+labels: ["workout"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You need no program and no file format, only words.
+        We write the file and show it to you here. Not every workout goes into the library, and we say why.
+  - type: textarea
+    id: workout
+    attributes:
+      label: The workout, from start to end
+      description: Say how hard as a share of threshold power, so that it fits every rider. Warm-up and cool-down too, if they matter.
+      placeholder: |
+        15 min easy, with three short spins.
+        4 times 8 min at 95 %, the last minute of each at 105 %. 4 min easy between them.
+        10 min easy to the end.
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What is it good for, and for whom?
+      placeholder: "Example: to get used to surges near threshold, for somebody who holds 2 times 20 min already"
+    validations:
+      required: true
+  - type: input
+    id: hard
+    attributes:
+      label: Where does it get hard?
+      placeholder: "Example: the third set"
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you send
+      options:
+        - label: This workout is my own. I did not take it from an app, a book or a plan of somebody else.
+          required: true
+        - label: >-
+            I give it to everybody under [CC0](https://creativecommons.org/publicdomain/zero/1.0/): anybody may use it, change
+            it and sell it, without asking me and without naming me. I cannot take this back.
+          required: true

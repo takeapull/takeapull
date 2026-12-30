@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Kick 4 × 20s + 4 × 30s</name>
+    <description>Ninety minutes that start with an easy base and a short spin-up every 10 minutes and end on a firmer base with a 30-second surge every 6, so the ride sharpens as it goes.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.45" PowerHigh="0.62"/>
+        <Warmup Duration="30" PowerLow="0.62" PowerHigh="0.62" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.62" PowerHigh="0.62"/>
+        <Warmup Duration="30" PowerLow="0.62" PowerHigh="0.62" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.62" PowerHigh="0.62"/>
+        <SteadyState Duration="580" Power="0.70"/>
+        <SteadyState Duration="20" Power="0.99" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.70"/>
+        <SteadyState Duration="20" Power="0.99" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.70"/>
+        <SteadyState Duration="20" Power="0.99" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.70"/>
+        <SteadyState Duration="20" Power="0.99" Cadence="105"/>
+        <SteadyState Duration="330" Power="0.74"/>
+        <SteadyState Duration="30" Power="1.04"/>
+        <SteadyState Duration="330" Power="0.74"/>
+        <SteadyState Duration="30" Power="1.04"/>
+        <SteadyState Duration="330" Power="0.74"/>
+        <SteadyState Duration="30" Power="1.04"/>
+        <SteadyState Duration="330" Power="0.74"/>
+        <SteadyState Duration="30" Power="1.04"/>
+        <SteadyState Duration="300" Power="0.68"/>
+        <Cooldown Duration="660" PowerLow="0.64" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

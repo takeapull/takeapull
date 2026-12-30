@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Kick 6 × 20s + 6 × 30s</name>
+    <description>Two and a half hours of endurance riding with short spin-ups early and 30-second surges just above FTP late, so the long ride ends with the sharper work.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.45" PowerHigh="0.64"/>
+        <Warmup Duration="30" PowerLow="0.64" PowerHigh="0.64" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.64" PowerHigh="0.64"/>
+        <Warmup Duration="30" PowerLow="0.64" PowerHigh="0.64" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.64" PowerHigh="0.64"/>
+        <SteadyState Duration="580" Power="0.67"/>
+        <SteadyState Duration="20" Power="0.96" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.67"/>
+        <SteadyState Duration="20" Power="0.96" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.67"/>
+        <SteadyState Duration="20" Power="0.96" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.67"/>
+        <SteadyState Duration="20" Power="0.96" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.67"/>
+        <SteadyState Duration="20" Power="0.96" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.67"/>
+        <SteadyState Duration="20" Power="0.96" Cadence="105"/>
+        <SteadyState Duration="300" Power="0.67"/>
+        <SteadyState Duration="570" Power="0.71"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="570" Power="0.71"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="570" Power="0.71"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="570" Power="0.71"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="570" Power="0.71"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="570" Power="0.71"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="540" Power="0.67"/>
+        <Cooldown Duration="360" PowerLow="0.64" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Anaerobic Switch 4 × 6 × 20/40</name>
+    <description>Four sets of six 20-second efforts at 132 % of FTP, more sets at a power that stays repeatable.</description>
+    <sportType>bike</sportType>
+    <category>anaerobic</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <IntervalsT Repeat="6" OnDuration="20" OnPower="1.32" OffDuration="40" OffPower="0.50"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <IntervalsT Repeat="6" OnDuration="20" OnPower="1.32" OffDuration="40" OffPower="0.50"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <IntervalsT Repeat="6" OnDuration="20" OnPower="1.32" OffDuration="40" OffPower="0.50"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <IntervalsT Repeat="6" OnDuration="20" OnPower="1.32" OffDuration="40" OffPower="0.50"/>
+        <Cooldown Duration="720" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

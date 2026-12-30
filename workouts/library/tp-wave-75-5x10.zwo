@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Wave 5 × 10</name>
+    <description>Fifty minutes alternating 6 minutes of low tempo with 4 minutes of firm tempo, to learn changing pace while staying aerobic.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.72"/>
+        <SteadyState Duration="360" Power="0.76"/>
+        <SteadyState Duration="240" Power="0.84"/>
+        <SteadyState Duration="360" Power="0.76"/>
+        <SteadyState Duration="240" Power="0.84"/>
+        <SteadyState Duration="360" Power="0.76"/>
+        <SteadyState Duration="240" Power="0.84"/>
+        <SteadyState Duration="360" Power="0.76"/>
+        <SteadyState Duration="240" Power="0.84"/>
+        <SteadyState Duration="360" Power="0.76"/>
+        <SteadyState Duration="240" Power="0.84"/>
+        <SteadyState Duration="300" Power="0.72"/>
+        <Cooldown Duration="600" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

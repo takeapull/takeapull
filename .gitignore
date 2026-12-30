@@ -1,0 +1,23 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Local rider data must never be committed
+/data/
+*.fit
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+# ...except synthetic test fixtures
+!**/fixtures/**
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Agent worktrees, local settings and personal instructions
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Pull 3 × 15</name>
+    <description>Three 15-minute efforts at a moderate tempo power after a stepped warm-up, steady aerobic work for a rider building the zone.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="240" PowerLow="0.50" PowerHigh="0.50"/>
+        <Warmup Duration="240" PowerLow="0.60" PowerHigh="0.60"/>
+        <Warmup Duration="240" PowerLow="0.68" PowerHigh="0.68"/>
+        <IntervalsT Repeat="2" OnDuration="900" OnPower="0.79" OffDuration="300" OffPower="0.50"/>
+        <SteadyState Duration="900" Power="0.79"/>
+        <Cooldown Duration="480" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

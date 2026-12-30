@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>VO2 Max Step 5-4-3-2</name>
+    <description>Efforts of 5, 4, 3 and 2 minutes that climb from 108 to 120 % of FTP, a descending ladder with a sharp finish.</description>
+    <sportType>bike</sportType>
+    <category>vo2max</category>
+    <workout>
+        <Warmup Duration="900" PowerLow="0.50" PowerHigh="0.75"/>
+        <SteadyState Duration="300" Power="1.08"/>
+        <SteadyState Duration="180" Power="0.50"/>
+        <SteadyState Duration="240" Power="1.12"/>
+        <SteadyState Duration="180" Power="0.50"/>
+        <SteadyState Duration="180" Power="1.16"/>
+        <SteadyState Duration="180" Power="0.50"/>
+        <SteadyState Duration="120" Power="1.20"/>
+        <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

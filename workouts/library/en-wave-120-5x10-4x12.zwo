@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Wave 5 × 10 + 4 × 12</name>
+    <description>A two-hour upper-endurance ride whose waves grow from 4-minute crests at 79 % of FTP to 5-minute crests at 83 % in the second hour.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.64"/>
+        <SteadyState Duration="360" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.79"/>
+        <SteadyState Duration="360" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.79"/>
+        <SteadyState Duration="360" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.79"/>
+        <SteadyState Duration="360" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.79"/>
+        <SteadyState Duration="360" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.79"/>
+        <SteadyState Duration="300" Power="0.71"/>
+        <SteadyState Duration="420" Power="0.74"/>
+        <SteadyState Duration="300" Power="0.83"/>
+        <SteadyState Duration="420" Power="0.74"/>
+        <SteadyState Duration="300" Power="0.83"/>
+        <SteadyState Duration="420" Power="0.74"/>
+        <SteadyState Duration="300" Power="0.83"/>
+        <SteadyState Duration="420" Power="0.74"/>
+        <SteadyState Duration="300" Power="0.83"/>
+        <SteadyState Duration="120" Power="0.69"/>
+        <Cooldown Duration="300" PowerLow="0.64" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,68 @@
+name: I tested my trainer
+description: Three minutes on the bike, one minute here.
+title: "[trainer] "
+labels: ["trainer report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. One report is worth more to us than ten stars.
+        If Take a Pull has opened this page, most of it is filled in already. That came in the address of this page, so
+        GitHub has seen it. Everybody else can read it only after you have submitted the form.
+        A report that says "it did not work" is just as useful.
+  - type: input
+    id: trainer
+    attributes:
+      label: Trainer
+      description: Make and model, as printed on it. Please no serial number.
+      placeholder: Elite Suito
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options:
+        - "It works: the load changed as asked and went away at the end"
+        - The load changed as asked, but the app did not find the trainer again
+        - The load changed as asked, but then the trainer stopped following the app
+        - I saw my power, but the app could not set the load
+        - It braked too hard, did not let go, or its link broke off
+        - I rode it to the end, but the app could not tell
+        - It was found, but nothing came, or no more after a while
+        - It was not found
+        - The app itself failed
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The report
+      description: >-
+        Is this field empty? Then the app has put the report on your clipboard: paste it here. If you ran `takeapull check`, it
+        is in the file `trainer-report.txt` too. Please send nothing else from the terminal: the names of other devices may
+        stand there. Not found at all? Then write "none".
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: noticed
+    attributes:
+      label: Did you notice anything on the bike?
+      placeholder: "Example: it took a while to let go when I stopped"
+  - type: input
+    id: credit
+    attributes:
+      label: How shall we name you in the table?
+      description: >-
+        Your GitHub name, another name, or leave it empty for "a rider". An issue takes it out again. The report itself is
+        public, see [privacy.md](https://github.com/takeapull/takeapull/blob/main/docs/privacy.md).
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you send
+      options:
+        - label: I have read the report. There is nothing in it that I want to keep to myself.
+          required: true
+        - label: You may publish it in the open table, under CC0.
+          required: true

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>VO2 Max Float 3 × 5 × 1</name>
+    <description>Three sets of five 1-minute efforts with 1-minute floats, VO2 max work that keeps the pressure on through each set.</description>
+    <sportType>bike</sportType>
+    <category>vo2max</category>
+    <workout>
+        <Warmup Duration="900" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="4" OnDuration="60" OnPower="1.12" OffDuration="60" OffPower="0.80"/>
+        <SteadyState Duration="60" Power="1.12"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="4" OnDuration="60" OnPower="1.12" OffDuration="60" OffPower="0.80"/>
+        <SteadyState Duration="60" Power="1.12"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="4" OnDuration="60" OnPower="1.12" OffDuration="60" OffPower="0.80"/>
+        <SteadyState Duration="60" Power="1.12"/>
+        <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,323 @@
+// The settings: the ride screen at rest. At the end of every wire stands the sensor that sends the number, and where the
+// target will stand, the threshold power it is made of. `src/settings.rs` fills it.
+
+import { Tokens } from "tokens.slint";
+import { Layout, SettingsLayout, Spot } from "layout.slint";
+import { Letters, Value, Word } from "parts.slint";
+import { Choice, ChoiceKey, SmallKey } from "keys.slint";
+import { FullScreenOnSettings } from "full-screen.slint";
+import { MachineAtRest } from "machine.slint";
+import { NewsOnSettings } from "news.slint";
+import { Number, NumberView } from "number.slint";
+import { Room, Sensors, TopRow } from "top.slint";
+
+export enum Source {
+    trainer,
+    heart,
+}
+
+// The sensor at the end of a wire.
+export struct Seat {
+    name: string,
+    // There is none.
+    none: bool,
+    // What else could take its place is shown under its wire.
+    open: bool,
+    can-forget: bool,
+    // Only the trainer.
+    can-check: bool,
+}
+
+// One that answers, and what it measures.
+export struct Nearby {
+    choice: Choice,
+    value: string,
+    silent: bool,
+}
+
+export global Settings {
+    in property <Seat> trainer;
+    in property <Seat> heart;
+    in property <[Nearby]> nearby;
+    in property <string> ftp;
+    // Nothing where it was never set.
+    in property <string> max-heart;
+    in property <[Choice]> riders;
+    in property <[Choice]> tones;
+    in property <[Choice]> motions;
+    // Why no ride can be saved now. Nothing if they can.
+    in property <string> trouble;
+    // The version of the app and who made it.
+    in property <string> maker;
+
+    callback open(Source);
+    callback close();
+    callback take(int);
+    callback forget();
+    callback check();
+    callback choose-rider(int);
+    callback choose-tones(int);
+    callback choose-motion(int);
+    callback show-files();
+    // The page of the system on which Bluetooth is switched on, or allowed.
+    callback show-system();
+    // A step back: out of a list, or out of the settings.
+    callback back();
+
+    // The key that was pressed last is still there, and keeps the keyboard.
+    in-out property <bool> keeps;
+}
+
+component SeatView {
+    in property <Seat> seat;
+    in property <string> label;
+    in property <Source> source;
+    in property <Spot> label-spot;
+    in property <Spot> spot;
+    in property <length> keys;
+    property <bool> right: root.spot.right;
+    x: 0;
+    y: 0;
+    Word {
+        spot: root.label-spot;
+        text: root.label;
+        colour: Tokens.label;
+    }
+    Word {
+        spot: root.spot;
+        text: root.seat.name;
+        weight: root.seat.none ? Tokens.book : Tokens.bold;
+        colour: root.seat.none ? Tokens.quiet : Tokens.ivory;
+    }
+    // next to the machine stands the way in and out
+    change := SmallKey {
+        x: root.right ? SettingsLayout.keys-right : SettingsLayout.keys-left - self.width;
+        y: root.keys;
+        waits: Sensors.deaf;
+        text: root.seat.open ? "Done" : root.seat.none ? "Find" : "Change";
+        pressed => {
+            Settings.keeps = self.focused;
+            if root.seat.open {
+                Settings.close();
+            } else {
+                Settings.open(root.source);
+            }
+        }
+    }
+    if root.seat.can-forget: SmallKey {
+        x: root.right ? change.x + change.width + SettingsLayout.keys-gap : change.x - SettingsLayout.keys-gap - self.width;
+        y: root.keys;
+        text: "Forget";
+        pressed => {
+            if self.focused {
+                change.take-focus();
+                Settings.keeps = true;
+            }
+            Settings.forget();
+        }
+    }
+    // the test stands after it, away from the name: a name beside one key keeps its room
+    if root.seat.can-check: SmallKey {
+        x: change.x + change.width + SettingsLayout.keys-gap;
+        y: root.keys;
+        text: "Test";
+        pressed => { Settings.check(); }
+    }
+}
+
+// What answers nearby, each with what it measures now: one knows one's own by one's own pulse.
+component NearbyList {
+    in property <bool> right;
+    in property <string> words;
+    in property <string> unit;
+    in property <color> colour;
+    // The baseline of the words, and the top of the first row.
+    in property <length> base;
+    in property <length> rows;
+    property <length> edge: root.right ? SettingsLayout.heart.x : SettingsLayout.trainer.x;
+    x: 0;
+    y: 0;
+    Letters {
+        edge: root.edge;
+        base: root.base;
+        right: root.right;
+        text: root.words;
+        colour: Tokens.label;
+    }
+    if Settings.nearby.length == 0: Letters {
+        edge: root.edge;
+        base: root.rows + Layout.choice-word;
+        right: root.right;
+        text: "Nothing found yet";
+        colour: Tokens.quiet;
+    }
+    for device[i] in Settings.nearby: Rectangle {
+        property <length> top: root.rows + i * SettingsLayout.found-pitch;
+        x: 0;
+        y: 0;
+        width: 0;
+        height: 0;
+        ChoiceKey {
+            y: parent.top;
+            choice: device.choice;
+            pressed => { Settings.take(i); }
+        }
+        Value {
+            spot: {
+                x: root.right ? SettingsLayout.found-lower : SettingsLayout.found-upper,
+                y: parent.top + SettingsLayout.found-value,
+                size: Tokens.word,
+                right: true,
+            };
+            text: device.value;
+            unit: root.unit;
+            unit-size: Tokens.note;
+            gap: SettingsLayout.found-gap;
+            colour: device.silent ? Tokens.quiet : root.colour;
+            weight: device.silent ? Tokens.book : Tokens.bold;
+        }
+    }
+}
+
+component Switches {
+    x: 0;
+    y: 0;
+    for rider[i] in Settings.riders: ChoiceKey {
+        y: SettingsLayout.riders;
+        choice: rider;
+        pressed => { Settings.choose-rider(i); }
+    }
+    Word {
+        spot: SettingsLayout.tones;
+        text: "Step tones";
+        colour: Tokens.label;
+    }
+    for own[i] in Settings.tones: ChoiceKey {
+        y: SettingsLayout.switches;
+        choice: own;
+        pressed => { Settings.choose-tones(i); }
+    }
+    Word {
+        spot: SettingsLayout.motions;
+        text: "Motion";
+        colour: Tokens.label;
+    }
+    for own[i] in Settings.motions: ChoiceKey {
+        y: SettingsLayout.switches;
+        choice: own;
+        pressed => { Settings.choose-motion(i); }
+    }
+    FullScreenOnSettings { }
+    NewsOnSettings { }
+    Word {
+        spot: SettingsLayout.maker;
+        text: Settings.maker;
+        colour: Tokens.label;
+    }
+    Word {
+        spot: SettingsLayout.files;
+        text: Settings.trouble != "" ? "Rides cannot be saved · " + Settings.trouble : "Your rides are on this computer";
+        colour: Settings.trouble != "" ? Tokens.ivory : Tokens.label;
+    }
+    SmallKey {
+        x: SettingsLayout.files.x - self.width;
+        y: SettingsLayout.switches;
+        text: "Show files";
+        pressed => { Settings.show-files(); }
+    }
+}
+
+export component SettingsScreen {
+    width: Layout.width;
+    height: Layout.height;
+    MachineAtRest { }
+    TopRow {
+        here: Room.settings;
+    }
+
+    SeatView {
+        seat: Settings.trainer;
+        source: Source.trainer;
+        label: "Trainer";
+        label-spot: SettingsLayout.trainer-label;
+        spot: SettingsLayout.trainer;
+        keys: SettingsLayout.keys-upper;
+    }
+    if !Settings.trainer.open: NumberView {
+        name: "Threshold power";
+        text: Settings.ftp;
+        unit: "W";
+        number: Number.ftp;
+        label-spot: SettingsLayout.ftp-label;
+        spot: SettingsLayout.ftp;
+        less: SettingsLayout.ftp-less;
+        more: SettingsLayout.ftp-more;
+    }
+    if Settings.trainer.open: NearbyList {
+        words: "Yours is the one you are turning";
+        unit: "W";
+        colour: Tokens.power;
+        base: SettingsLayout.upper-words;
+        rows: SettingsLayout.upper-rows;
+    }
+    // The cadence has no sensor of its own.
+    Word {
+        spot: SettingsLayout.cadence-label;
+        text: "Cadence";
+        colour: Tokens.label;
+    }
+    Word {
+        spot: SettingsLayout.cadence;
+        text: "From the trainer";
+        weight: Tokens.bold;
+    }
+    NumberView {
+        name: "Maximum heart rate";
+        text: Settings.max-heart;
+        unit: "bpm";
+        number: Number.max-heart;
+        label-spot: SettingsLayout.max-heart-label;
+        spot: SettingsLayout.max-heart;
+        less: SettingsLayout.max-heart-less;
+        more: SettingsLayout.max-heart-more;
+    }
+    SeatView {
+        seat: Settings.heart;
+        source: Source.heart;
+        label: "Heart rate";
+        label-spot: SettingsLayout.heart-label;
+        spot: SettingsLayout.heart;
+        keys: SettingsLayout.keys-lower;
+    }
+    if Settings.heart.open: NearbyList {
+        right: true;
+        words: "Yours is the one with your pulse";
+        unit: "bpm";
+        colour: Tokens.heart;
+        base: SettingsLayout.lower-words.y;
+        rows: SettingsLayout.lower-rows;
+    }
+    if Sensors.deaf: Rectangle {
+        x: 0;
+        y: 0;
+        Word {
+            spot: SettingsLayout.lower-words;
+            text: Sensors.why;
+            weight: Tokens.bold;
+        }
+        Letters {
+            edge: SettingsLayout.lower-words.x;
+            base: SettingsLayout.lower-rows + SettingsLayout.found-pitch + Layout.choice-word;
+            right: true;
+            text: Sensors.way;
+            colour: Tokens.label;
+        }
+        if Sensors.help != "": SmallKey {
+            x: SettingsLayout.lower-words.x - self.width;
+            y: SettingsLayout.lower-rows;
+            text: Sensors.help;
+            pressed => { Settings.show-system(); }
+        }
+    }
+    Switches { }
+}

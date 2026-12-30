@@ -1,0 +1,197 @@
+// What a pause adds to the ride screen: the word, the ride so far, and the keys.
+
+import { Tokens } from "tokens.slint";
+import { Layout } from "layout.slint";
+import { Fact, Kept, Letters, Value, Word } from "parts.slint";
+import { KeyPad, Kind, SignKey } from "keys.slint";
+import { Anew } from "anew.slint";
+
+export struct Told {
+    name: string,
+    text: string,
+    unit: string,
+}
+
+export global Pause {
+    // The ride goes on as soon as the pedals turn, and not only with a key.
+    in property <bool> by-pedals;
+    // Nothing goes on, or begins, before the trainer is back.
+    in property <bool> gone;
+    // The trainer may still brake, and nobody knows. The lines that say so are always there.
+    in property <bool> may-brake;
+    in property <[string]> doubt;
+    // What the app does meanwhile.
+    out property <string> looks: "Looking for your trainer";
+    // The app knows when the pedals stand still, and pauses then and goes on with them.
+    in property <bool> feels;
+    // The name of the workout, how much of it is ridden and how long it is.
+    in property <string> name;
+    in property <string> ridden;
+    in property <string> whole;
+    in property <Told> weighted;
+    in property <Told> intensity;
+    in property <Told> work;
+    in property <Told> load;
+    in property <string> scale;
+    // Nothing writes the ride down at the moment.
+    in property <bool> unsaved;
+    // What is true of the whole ride, behind how it stands.
+    out property <string> note: Anew.simulated ? (root.unsaved ? "Simulated · not being saved" : "Simulated") : root.unsaved ? "This ride is not being saved" : "";
+
+    // The keys of the keyboard that have to be held.
+    in-out property <bool> skip-down;
+    in-out property <bool> end-down;
+
+    callback go-on();
+    callback skip();
+    callback end();
+    // Harder, or easier, by so many per cent.
+    callback make-harder(int);
+}
+
+export component SoFar inherits Fact {
+    in property <Told> told;
+    spot: Layout.words;
+    name: root.told.name;
+    text: root.told.text;
+    unit: root.told.unit;
+    gap: Layout.fact-gap;
+    unit-gap: Layout.fact-unit-gap;
+}
+
+// How the ride stands, and what goes on with it.
+export component Stands inherits Kept {
+    in property <string> state;
+    in property <string> way;
+    // Something else, in smaller letters.
+    in property <string> note;
+    area: Layout.kept-paused;
+    first := Word {
+        spot: Layout.paused;
+        text: root.state;
+        weight: Tokens.bold;
+    }
+    way := Letters {
+        edge: first.end + Layout.paused-gap;
+        base: Layout.paused.y;
+        size: Layout.paused.size;
+        text: root.way;
+    }
+    if root.note != "": Letters {
+        edge: way.end + (root.way == "" ? 0px : Layout.facts-gap);
+        base: Layout.paused.y;
+        text: root.note;
+        colour: Tokens.label;
+    }
+}
+
+export component PauseLayer {
+    x: 0;
+    y: 0;
+    Stands {
+        state: "Paused";
+        way: Pause.gone ? Pause.looks : Pause.by-pedals ? "Pedal to go on" : "Press Space to go on";
+        note: Pause.note;
+    }
+
+    Kept {
+        area: Layout.kept-so-far;
+        name := Word {
+            spot: Layout.so-far;
+            text: Pause.name;
+            weight: Tokens.bold;
+        }
+        dot := Letters {
+            edge: name.end + Layout.name-gap;
+            base: Layout.so-far.y;
+            boxed: true;
+            text: "·";
+            colour: Tokens.quiet;
+        }
+        ridden := Letters {
+            edge: dot.end + Layout.name-gap;
+            base: Layout.so-far.y;
+            boxed: true;
+            text: Pause.ridden;
+            weight: Tokens.bold;
+        }
+        Letters {
+            edge: ridden.end + Layout.time-gap;
+            base: Layout.so-far.y;
+            boxed: true;
+            text: "of " + Pause.whole;
+            colour: Tokens.quiet;
+        }
+
+        load := SoFar {
+            told: Pause.load;
+        }
+        work := SoFar {
+            edge: load.edge - load.reach - Layout.facts-gap;
+            told: Pause.work;
+        }
+        intensity := SoFar {
+            edge: work.edge - work.reach - Layout.facts-gap;
+            told: Pause.intensity;
+        }
+        SoFar {
+            edge: intensity.edge - intensity.reach - Layout.facts-gap;
+            told: Pause.weighted;
+        }
+    }
+
+    Kept {
+        area: Layout.kept-keys;
+        SignKey {
+            x: Layout.softer-key;
+            y: Layout.keys;
+            stepped => { Pause.make-harder(-1); }
+        }
+        Value {
+            centred: true;
+            spot: Layout.scale;
+            text: Pause.scale;
+            unit: "%";
+            unit-size: Tokens.note;
+            gap: Layout.scale-gap;
+            colour: Tokens.ivory;
+        }
+        SignKey {
+            x: Layout.harder-key;
+            y: Layout.keys;
+            plus: true;
+            stepped => { Pause.make-harder(1); }
+        }
+        Word {
+            spot: Layout.scale-label;
+            text: "Scale";
+            colour: Tokens.label;
+        }
+        KeyPad {
+            x: Layout.end-key;
+            y: Layout.keys;
+            kind: Kind.hold;
+            text: "End ride";
+            shortcut: "hold E";
+            key-down: Pause.end-down;
+            done => { Pause.end(); }
+        }
+        KeyPad {
+            x: Layout.skip-key;
+            y: Layout.keys;
+            kind: Kind.hold;
+            text: "Skip step";
+            shortcut: "hold S";
+            key-down: Pause.skip-down;
+            done => { Pause.skip(); }
+        }
+        // nothing would come of it
+        if !Pause.gone: KeyPad {
+            x: Layout.go-on-key;
+            y: Layout.keys;
+            text: "Go on";
+            shortcut: "Space";
+            done => { Pause.go-on(); }
+        }
+    }
+}

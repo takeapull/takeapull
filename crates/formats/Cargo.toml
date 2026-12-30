@@ -1,0 +1,20 @@
+[package]
+name = "takeapull-formats"
+description = "Take a Pull file formats: workout import and FIT export"
+license = "MIT OR Apache-2.0"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+takeapull-core.workspace = true
+quick-xml.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+# MIT. An independent decoder that checks what the FIT encoder writes.
+fitparser = "0.12"

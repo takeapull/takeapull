@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>VO2 Max Mix 4 × 3 + 8 × 30/30</name>
+    <description>Four 3-minute efforts, then eight hard 30/30s after a short break, so the session finishes with its sharpest work.</description>
+    <sportType>bike</sportType>
+    <category>vo2max</category>
+    <workout>
+        <Warmup Duration="540" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <IntervalsT Repeat="3" OnDuration="180" OnPower="1.12" OffDuration="240" OffPower="0.50"/>
+        <SteadyState Duration="180" Power="1.12"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="8" OnDuration="30" OnPower="1.22" OffDuration="30" OffPower="0.50"/>
+        <Cooldown Duration="600" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

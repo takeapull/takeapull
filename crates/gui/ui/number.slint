@@ -1,0 +1,205 @@
+// The numbers that the rider sets: how they are shown, and how they are changed. Two of them are his own and in the settings,
+// and one is how hard the check of the trainer is. The summary asks for one of the two if there is none.
+
+import { Tokens } from "tokens.slint";
+import { Layout, SettingsLayout, Spot, SummaryLayout } from "layout.slint";
+import { Letters, Value, Word } from "parts.slint";
+import { Hand, SignKey } from "keys.slint";
+
+export enum Number {
+    ftp,
+    max-heart,
+    easy,
+}
+
+export global Numbers {
+    callback by(Number, int);
+    callback set(Number, int);
+    // One more every time that a number was typed and the keyboard is free again: for somebody who came with the pointer, or
+    // where the page needs it.
+    in-out property <int> typed;
+}
+
+// The box around a number, with the pointer or the keyboard on it. A press, and the number can be typed: Enter takes it and
+// Escape leaves it.
+component NumberBox inherits Rectangle {
+    in property <Number> number;
+    // The digits of the page mean something else. So the page hears of no key while the number is typed, and has the keyboard
+    // again right after that.
+    in property <bool> alone;
+    out property <bool> typing;
+    // Below nothing as long as nothing has been typed.
+    out property <int> typed: -1;
+    out property <bool> fresh: root.typing && root.typed >= 0;
+    // Somebody came with the pointer.
+    property <bool> clicked;
+    public function stop() {
+        root.typing = false;
+    }
+    function begins() {
+        root.typed = -1;
+        root.typing = true;
+    }
+    function ends() {
+        root.typing = false;
+        if root.clicked || root.alone {
+            root.clicked = false;
+            Numbers.typed += 1;
+        }
+    }
+    border-radius: Tokens.plate;
+    border-width: (Hand.keyboard ? focus.has-focus : touch.has-hover) ? Tokens.outline : 0px;
+    border-color: Tokens.ivory;
+    focus := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Tab || event.text == Key.Backtab {
+                return reject;
+            }
+            if event.modifiers.control || event.modifiers.alt || event.modifiers.meta {
+                return root.alone && root.typing ? accept : reject;
+            }
+            if event.text == Key.Return || event.text == " " {
+                if root.fresh {
+                    Numbers.set(root.number, root.typed);
+                }
+                if root.typing {
+                    root.ends();
+                } else {
+                    root.begins();
+                }
+                return accept;
+            }
+            if event.text == Key.Escape && root.typing {
+                root.ends();
+                return accept;
+            }
+            if event.text == Key.Backspace {
+                root.typed = root.typed >= 10 ? Math.floor(root.typed / 10) : -1;
+                return accept;
+            }
+            if event.text.is-float() {
+                if !root.typing {
+                    root.begins();
+                }
+                if root.typed < 100 {
+                    root.typed = 10 * max(root.typed, 0) + event.text.to-float();
+                }
+                return accept;
+            }
+            root.alone && root.typing ? accept : reject
+        }
+        changed has-focus => {
+            if !self.has-focus {
+                root.typing = false;
+            }
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.text;
+        clicked => {
+            focus.focus();
+            root.clicked = true;
+            root.begins();
+        }
+    }
+}
+
+// A number with the keys that change it.
+export component NumberView {
+    in property <string> name;
+    in property <string> text;
+    in property <string> unit;
+    in property <Number> number;
+    in property <Spot> label-spot;
+    in property <Spot> spot;
+    in property <length> less;
+    in property <length> more;
+    property <bool> none: root.text == "" && !box.fresh;
+    x: 0;
+    y: 0;
+    Word {
+        spot: root.label-spot;
+        text: root.name;
+        colour: Tokens.label;
+    }
+    value := Value {
+        spot: root.spot;
+        text: box.fresh ? box.typed : root.text == "" ? "– –" : root.text;
+        unit: root.unit;
+        unit-size: Tokens.note;
+        gap: Layout.small-unit-gap;
+        // while it is typed the old one steps back
+        colour: root.none || (box.typing && !box.fresh) ? Tokens.quiet : Tokens.ivory;
+        weight: root.none ? Tokens.book : Tokens.bold;
+    }
+    box := NumberBox {
+        property <length> beside: SettingsLayout.number-beside;
+        x: (root.spot.right ? root.spot.x - self.width + 2 * self.beside : root.spot.x) - self.beside;
+        y: root.spot.y - SettingsLayout.number-over;
+        width: value.reach + 2 * self.beside;
+        height: SettingsLayout.number-height;
+        number: root.number;
+    }
+    for plus in [false, true]: SignKey {
+        x: plus ? root.more : root.less;
+        y: root.spot.y - SettingsLayout.signs-over;
+        plus: plus;
+        repeats: true;
+        stepped => {
+            box.stop();
+            Numbers.by(root.number, plus ? 1 : -1);
+        }
+    }
+}
+
+// The same in a row of facts, where the page has a use of its own for the digits. The keys stay where they are whatever the
+// number is, so nothing moves under the pointer.
+export component NumberInRow {
+    // Where the ink before it ends, and the baseline.
+    in property <length> after;
+    in property <length> base;
+    in property <string> text;
+    in property <string> unit;
+    in property <Number> number;
+    property <bool> none: root.text == "" && !box.fresh;
+    property <length> left: root.after + SummaryLayout.ask-number-gap;
+    property <length> over: root.base - SummaryLayout.ask-over;
+    x: 0;
+    y: 0;
+    value := Letters {
+        edge: root.left;
+        base: root.base;
+        text: box.fresh ? box.typed : root.text == "" ? "– –" : root.text;
+        // while it is typed the old one steps back
+        colour: root.none || (box.typing && !box.fresh) ? Tokens.quiet : Tokens.ivory;
+        weight: root.none ? Tokens.book : Tokens.bold;
+    }
+    unit := Letters {
+        edge: value.end + SummaryLayout.fact-unit-gap;
+        base: root.base;
+        boxed: true;
+        text: root.unit;
+        colour: Tokens.quiet;
+    }
+    box := NumberBox {
+        x: root.left - SettingsLayout.number-beside;
+        y: root.over;
+        width: unit.end - root.left + 2 * SettingsLayout.number-beside;
+        height: SummaryLayout.ask-height;
+        number: root.number;
+        alone: true;
+    }
+    for plus in [false, true]: SignKey {
+        x: root.left + (plus ? SummaryLayout.ask-more : SummaryLayout.ask-less);
+        y: root.over;
+        height: SummaryLayout.ask-height;
+        arm: SummaryLayout.ask-arm;
+        thick: SummaryLayout.ask-thick;
+        plus: plus;
+        repeats: true;
+        stepped => {
+            box.stop();
+            Numbers.by(root.number, plus ? 1 : -1);
+        }
+    }
+}

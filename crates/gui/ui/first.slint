@@ -1,0 +1,402 @@
+// The first screen: the workout of today, three other ways to ride today, and the door to the rest.
+
+import { Tokens, Type } from "tokens.slint";
+import { FirstLayout, Layout } from "layout.slint";
+import { Drawn, Fact, Filled, Letters, MinuteNumbers, MinuteRuler, Minutes, Next, Stroke, Word } from "parts.slint";
+import { Choice, ChoiceKey, Hand, KeyPad, Kind, SmallKey } from "keys.slint";
+import { Lockup, Room, TopRow } from "top.slint";
+import { Film, Title } from "title.slint";
+
+export struct Card {
+    line: Stroke,
+    // How far it is to the right of the first place, and its place in the row.
+    left: length,
+    place: int,
+    // Why this one.
+    reason: string,
+    time: string,
+    name: string,
+    size: length,
+    // How it is ridden and how much it asks, in the library.
+    way: string,
+    // It is the workout that is shown above.
+    front: bool,
+    // It is the one in hand when the keyboard is on the row: that in front, or the first.
+    held: bool,
+    // It goes on beyond the edge.
+    cut: bool,
+}
+
+// A word that says what to look for.
+export struct SearchWord {
+    choice: Choice,
+    // What the numbers before it are. It says no more than that.
+    unit: bool,
+    // With what is chosen there is none of this kind or length.
+    waits: bool,
+}
+
+export global First {
+    // How much of the move into the ride is done: then only the line and its ruler are there.
+    in property <float> gone;
+    in property <string> name;
+    in property <length> name-size;
+    // Why it is in front, and what comes after that. Nothing before the first ride.
+    in property <string> reason;
+    in property <string> then;
+    // How it is ridden, where the name does not say it.
+    in property <string> way;
+    in property <string> intensity;
+    in property <string> load;
+    in property <[Card]> cards;
+    in property <int> others;
+    // Before the first ride there is only its line and its name, and nothing to begin yet.
+    in property <bool> bare;
+    // The name of the app is on the next screen too, and stays during the move there.
+    in property <bool> named;
+    // Another workout than that of today is shown, or looked for.
+    in property <bool> away;
+
+    // Somebody looks through the library: what can be asked for, and how many there are of that, and in all.
+    in property <bool> looking;
+    // What the key says that puts the workout on a day, if one is looked for.
+    in property <string> put-on;
+    in property <[SearchWord]> words;
+    in property <string> found;
+    in property <string> whole;
+
+    // What there is to say of a file of the rider's own, and in the library a key for it: "Remove", or "Undo" after that.
+    in property <string> said;
+    in property <string> other;
+    // In its place: the trainer may still brake.
+    in property <bool> holds;
+
+    in property <Stroke> line;
+    in property <length> weight;
+    in property <Minutes> minutes;
+    // On the way into the ride the line becomes these.
+    in property <Stroke> blocks;
+
+    callback start();
+    // Look through the library, or stop that; back to the workout of today.
+    callback look();
+    callback home();
+    // So many workouts further; this one of the cards; only such workouts, or no longer only these.
+    callback go(int);
+    // So many rows of cards further; the first of all, or the last.
+    callback page(int);
+    callback to-end(bool);
+    callback pick(int);
+    callback choose(int);
+    callback scroll(length);
+    // Files of the rider's own are to be chosen; the one in front goes out of the library, or comes back.
+    callback open();
+    callback remove();
+}
+
+component CardView {
+    in property <Card> card;
+    // The keyboard is on the row.
+    in property <bool> focused;
+    property <length> left: root.card.left;
+    property <color> colour: root.card.front ? Tokens.power : root.card.cut ? Tokens.quiet : Tokens.ivory;
+    x: 0;
+    y: root.card.way == "" ? 0 : -FirstLayout.strip-lift;
+    TouchArea {
+        x: root.left + FirstLayout.card-line.x;
+        y: root.card.reason == "" ? FirstLayout.card-touch : FirstLayout.card-touch-over;
+        width: FirstLayout.card-name-most;
+        height: (root.card.way == "" ? FirstLayout.card-foot : FirstLayout.card-way-foot) - self.y;
+        mouse-cursor: pointer;
+        clicked => { First.pick(root.card.place); }
+    }
+    Drawn {
+        stroke: root.card.line;
+        x: root.left + root.card.line.x;
+        colour: root.colour;
+        weight: Tokens.wire;
+    }
+    if root.card.reason != "": Rectangle {
+        reason := Letters {
+            edge: root.left + FirstLayout.card-line.x;
+            base: FirstLayout.reason;
+            size: Tokens.small;
+            text: root.card.reason;
+        }
+        dot := Letters {
+            edge: reason.end + FirstLayout.reason-gap;
+            base: FirstLayout.reason;
+            size: Tokens.small;
+            boxed: true;
+            text: "·";
+            colour: Tokens.quiet;
+        }
+        Letters {
+            edge: dot.end + FirstLayout.reason-gap;
+            base: FirstLayout.reason;
+            size: Tokens.small;
+            boxed: true;
+            text: root.card.time;
+            colour: Tokens.quiet;
+        }
+    }
+    Letters {
+        edge: root.left + FirstLayout.card-line.x;
+        base: FirstLayout.card-name;
+        size: root.card.size;
+        text: root.card.name;
+        weight: root.card.front ? Tokens.bold : Tokens.book;
+        colour: root.card.cut && !root.card.front ? Tokens.quiet : Tokens.ivory;
+    }
+    if root.focused && root.card.held: Rectangle {
+        x: root.left + FirstLayout.card-ring.x;
+        y: root.card.way == "" ? FirstLayout.card-ring.y : FirstLayout.card-ring-there;
+        width: FirstLayout.card-ring.width;
+        height: root.card.way == "" ? FirstLayout.card-ring.height : FirstLayout.card-ring-foot - self.y;
+        border-radius: Tokens.plate;
+        border-width: Tokens.outline;
+        border-color: Tokens.ivory;
+    }
+    if root.card.way != "": Letters {
+        edge: root.left + FirstLayout.card-line.x;
+        base: FirstLayout.card-way;
+        size: Tokens.small;
+        text: root.card.way;
+        colour: Tokens.quiet;
+    }
+}
+
+// What somebody sees who looks for something: how much there is of it, and what else can be asked for.
+component Looking {
+    x: 0;
+    y: 0;
+    found := Letters {
+        edge: FirstLayout.found.x;
+        base: FirstLayout.found.y;
+        size: FirstLayout.found.size;
+        text: First.found;
+        weight: Tokens.bold;
+    }
+    Letters {
+        edge: found.end + FirstLayout.fact-unit-gap;
+        base: FirstLayout.found.y;
+        size: FirstLayout.found.size;
+        boxed: true;
+        text: "of " + First.whole;
+        colour: Tokens.quiet;
+    }
+    // it has its place, however many are found
+    open := SmallKey {
+        property <float> whole: Type.ink(First.whole, Tokens.bold).width + Type.ink("of " + First.whole, Tokens.book).width;
+        x: FirstLayout.found.x + self.whole * FirstLayout.found.size + FirstLayout.fact-unit-gap + FirstLayout.open-gap;
+        y: FirstLayout.found.y - Layout.choice-word;
+        text: "Open a file";
+        pressed => { First.open(); }
+    }
+    if First.other != "": SmallKey {
+        x: open.x + open.width + Layout.choice-beside;
+        y: open.y;
+        text: First.other;
+        pressed => { First.remove(); }
+    }
+    for word[i] in First.words: Rectangle {
+        x: 0;
+        y: -FirstLayout.strip-lift;
+        width: 0;
+        height: 0;
+        if word.unit: Letters {
+            edge: word.choice.left;
+            base: FirstLayout.word;
+            text: word.choice.text;
+            colour: Tokens.quiet;
+        }
+        if !word.unit: ChoiceKey {
+            y: FirstLayout.words.y;
+            choice: word.choice;
+            waits: word.waits;
+            pressed => { First.choose(i); }
+        }
+    }
+}
+
+component Rest {
+    TopRow {
+        here: First.put-on == "" ? Room.today : Room.calendar;
+        away: First.away;
+        nameless: Title.runs;
+    }
+
+    // how long it is says the ruler over it
+    load := Fact {
+        spot: FirstLayout.facts;
+        name: "Load";
+        text: First.load;
+        gap: FirstLayout.fact-gap;
+    }
+    intensity := Fact {
+        spot: FirstLayout.facts;
+        edge: load.edge - load.reach - FirstLayout.facts-gap;
+        name: "Intensity";
+        text: First.intensity;
+        gap: FirstLayout.fact-gap;
+    }
+    if First.way != "": Letters {
+        edge: intensity.edge - intensity.reach - FirstLayout.way-gap;
+        base: FirstLayout.facts.y;
+        size: FirstLayout.facts.size;
+        right: true;
+        text: First.way;
+        colour: Tokens.label;
+    }
+    // where the count is when somebody looks for something
+    if First.reason != "": Rectangle {
+        x: 0;
+        y: 0;
+        reason := Word {
+            spot: FirstLayout.found;
+            text: First.reason;
+            weight: Tokens.bold;
+        }
+        Next {
+            after: reason.end;
+            gap: Layout.name-gap;
+            base: FirstLayout.found.y;
+            point: true;
+            text: First.then;
+            colour: Tokens.label;
+        }
+    }
+
+    if First.looking: Looking { }
+    if First.looking: TouchArea {
+        // as wide as any window
+        x: -root.width;
+        y: FirstLayout.card-touch - FirstLayout.strip-lift;
+        width: 3 * root.width;
+        height: FirstLayout.card-way-foot - FirstLayout.card-touch;
+        scroll-event(event) => {
+            First.scroll(abs(event.delta-x) > abs(event.delta-y) ? -event.delta-x : -event.delta-y);
+            accept
+        }
+    }
+    // the whole row is one stop of the keyboard, and the arrows go on in it
+    row := FocusScope {
+        enabled: First.cards.length > 0;
+        focus-on-click: false;
+        key-pressed(event) => {
+            let space = event.text == " ";
+            // what is in front already is what Enter begins, and pressed once more it goes back
+            if First.away ? space && !First.looking : space || event.text == Key.Return {
+                if !event.repeat {
+                    if First.away {
+                        First.home();
+                    } else {
+                        First.pick(0);
+                    }
+                }
+                return accept;
+            }
+            reject
+        }
+    }
+    for card in First.cards: CardView {
+        card: card;
+        focused: Hand.keyboard && row.has-focus;
+    }
+
+    Word {
+        spot: FirstLayout.name;
+        size: First.name-size;
+        text: First.name;
+        weight: Tokens.bold;
+    }
+    if First.put-on != "": Rectangle {
+        put := KeyPad {
+            x: FirstLayout.start-key + Layout.key-width - self.width;
+            y: FirstLayout.keys;
+            text: First.put-on;
+            shortcut: "Enter";
+            done => { First.start(); }
+        }
+        KeyPad {
+            x: put.x - FirstLayout.keys-gap - self.width;
+            y: FirstLayout.keys;
+            kind: Kind.waiting;
+            text: "Calendar";
+            shortcut: "Esc";
+            done => { First.home(); }
+        }
+    }
+    if !Title.runs && First.put-on == "": KeyPad {
+        x: FirstLayout.others-key;
+        y: FirstLayout.keys;
+        kind: Kind.waiting;
+        text: First.looking ? "Today" : First.others + " others";
+        done => { First.look(); }
+    }
+    if !Title.runs && First.put-on == "": KeyPad {
+        x: FirstLayout.start-key;
+        y: FirstLayout.keys;
+        kind: Kind.start;
+        text: "Start";
+        done => { First.start(); }
+    }
+    if First.said != "": Word {
+        spot: FirstLayout.said;
+        text: First.said;
+        colour: First.holds ? Tokens.ivory : Tokens.label;
+    }
+}
+
+export component FirstScreen {
+    width: Layout.width;
+    height: Layout.height;
+    if First.gone > 0: Filled {
+        shape: First.blocks;
+        colour: Tokens.absent;
+        kept: false;
+        opacity: First.gone;
+    }
+    // The title is this screen too, as much of it as is there.
+    Drawn {
+        opacity: 1 - First.gone;
+        stroke: Title.runs ? Title.line : First.line;
+        colour: Tokens.power;
+        weight: First.weight;
+        kept: First.gone == 0 && !Title.runs;
+    }
+    if Title.runs: Drawn {
+        stroke: Title.ticks;
+        colour: Tokens.quiet;
+        weight: Tokens.tick;
+        kept: Title.lies;
+    }
+    if !Title.runs: MinuteRuler { own: First.minutes; }
+    if First.named && !Title.runs && (First.bare || First.gone > 0): Lockup { }
+    if First.gone == 0: Rectangle {
+        x: 0;
+        y: 0;
+        width: Title.runs ? max(Title.edge, 0px) : root.width;
+        height: root.height;
+        clip: Title.runs;
+        if Title.runs: MinuteNumbers { own: First.minutes; }
+        if !First.bare: Rest {
+            x: 0;
+            y: 0;
+            width: Layout.width;
+            height: Layout.height;
+        }
+        if First.bare: Word {
+            spot: FirstLayout.name;
+            size: First.name-size;
+            text: First.name;
+            weight: Tokens.bold;
+        }
+    }
+    if Title.runs: Film {
+        width: root.width;
+        height: root.height;
+        others: First.others + " others";
+        bare: First.bare;
+    }
+}

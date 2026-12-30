@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sweet Spot Delta 3 × 15</name>
+    <description>Three 15-minute blocks of 4 minutes under and 1 minute over sweet spot, long efforts with a lift to stay alert.</description>
+    <sportType>bike</sportType>
+    <category>sweet_spot</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.87"/>
+        <SteadyState Duration="60" Power="0.96"/>
+        <Cooldown Duration="600" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

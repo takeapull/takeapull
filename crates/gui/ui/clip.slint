@@ -1,0 +1,17 @@
+// The way to the clipboard, which Slint has only from a field with a text. Nobody sees this one and nobody types in it: it
+// never has the keyboard.
+export component Clip {
+    width: 0;
+    height: 0;
+    field := TextInput {
+        visible: false;
+        read-only: true;
+        single-line: false;
+    }
+    public function copy(text: string) {
+        field.text = text;
+        field.select-all();
+        field.copy();
+        field.text = "";
+    }
+}

@@ -1,0 +1,15 @@
+// The way to the simulator and back. Both open the app anew, and this window goes once the other one is there.
+// `src/stage/anew.rs` fills it.
+
+export global Anew {
+    // The trainer, the strap and the rider of this window are made up.
+    in property <bool> simulated;
+    // Somebody may have no trainer: there is a key to the simulator.
+    in property <bool> offers;
+    // The other window is on its way.
+    in property <bool> opens;
+    // Why it did not come. Nothing if it was not asked for, or comes.
+    in property <string> trouble;
+    // To the simulator, or from there to the rider's own trainer.
+    callback open();
+}

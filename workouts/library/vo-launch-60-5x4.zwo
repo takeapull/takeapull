@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>VO2 Max Launch 5 × 4</name>
+    <description>Five 4-minute efforts that open hard and settle at the lower edge of the zone, for practising the start of a long effort.</description>
+    <sportType>bike</sportType>
+    <category>vo2max</category>
+    <workout>
+        <Warmup Duration="900" PowerLow="0.50" PowerHigh="0.75"/>
+        <SteadyState Duration="30" Power="1.18"/>
+        <SteadyState Duration="210" Power="1.06"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="30" Power="1.18"/>
+        <SteadyState Duration="210" Power="1.06"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="30" Power="1.18"/>
+        <SteadyState Duration="210" Power="1.06"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="30" Power="1.18"/>
+        <SteadyState Duration="210" Power="1.06"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="30" Power="1.18"/>
+        <SteadyState Duration="210" Power="1.06"/>
+        <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

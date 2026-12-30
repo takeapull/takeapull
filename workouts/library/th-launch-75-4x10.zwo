@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Threshold Launch 4 × 10</name>
+    <description>Four 10-minute efforts that each start with a 30-second surge, to rehearse settling into threshold after a jump.</description>
+    <sportType>bike</sportType>
+    <category>threshold</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="30" Power="1.16"/>
+        <SteadyState Duration="570" Power="0.94"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="30" Power="1.16"/>
+        <SteadyState Duration="570" Power="0.94"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="30" Power="1.16"/>
+        <SteadyState Duration="570" Power="0.94"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="30" Power="1.16"/>
+        <SteadyState Duration="570" Power="0.94"/>
+        <Cooldown Duration="660" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Anaerobic Pull 8 × 1</name>
+    <description>Eight 1-minute efforts at 130 % of FTP with 3 and a half minutes easy, a plain anaerobic benchmark to repeat at the same power.</description>
+    <sportType>bike</sportType>
+    <category>anaerobic</category>
+    <tags><tag name="benchmark"/></tags>
+    <workout>
+        <Warmup Duration="660" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <IntervalsT Repeat="7" OnDuration="60" OnPower="1.30" OffDuration="210" OffPower="0.50"/>
+        <SteadyState Duration="60" Power="1.30"/>
+        <Cooldown Duration="750" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

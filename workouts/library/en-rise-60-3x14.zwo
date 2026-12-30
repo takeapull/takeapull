@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Rise 3 × 14</name>
+    <description>Three 14-minute rises from 61 to 69 % of FTP, the second half of each at a quicker cadence, with short easy breaks to reset.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="420" PowerLow="0.45" PowerHigh="0.60"/>
+        <Ramp Duration="420" PowerLow="0.61" PowerHigh="0.65"/>
+        <Ramp Duration="420" PowerLow="0.65" PowerHigh="0.69" Cadence="95"/>
+        <SteadyState Duration="180" Power="0.52"/>
+        <Ramp Duration="420" PowerLow="0.61" PowerHigh="0.65"/>
+        <Ramp Duration="420" PowerLow="0.65" PowerHigh="0.69" Cadence="95"/>
+        <SteadyState Duration="180" Power="0.52"/>
+        <Ramp Duration="420" PowerLow="0.61" PowerHigh="0.65"/>
+        <Ramp Duration="420" PowerLow="0.65" PowerHigh="0.69" Cadence="95"/>
+        <Cooldown Duration="300" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

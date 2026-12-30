@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Threshold Pull 4 × 5</name>
+    <description>Four 5-minute efforts just under threshold with short rests, a first threshold workout that teaches the feel of the zone.</description>
+    <sportType>bike</sportType>
+    <category>threshold</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="3" OnDuration="300" OnPower="0.93" OffDuration="180" OffPower="0.50"/>
+        <SteadyState Duration="300" Power="0.93"/>
+        <Cooldown Duration="360" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

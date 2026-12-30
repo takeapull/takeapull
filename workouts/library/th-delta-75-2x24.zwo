@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Threshold Delta 2 × 24</name>
+    <description>Two 24-minute over-unders of 3 minutes at 96 % and 1 minute at 106 % of FTP, among the hardest threshold work here.</description>
+    <sportType>bike</sportType>
+    <category>threshold</category>
+    <workout>
+        <Warmup Duration="240" PowerLow="0.50" PowerHigh="0.50"/>
+        <Warmup Duration="180" PowerLow="0.60" PowerHigh="0.60"/>
+        <Warmup Duration="180" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="360" Power="0.50"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <SteadyState Duration="180" Power="0.96"/>
+        <SteadyState Duration="60" Power="1.06"/>
+        <Cooldown Duration="660" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

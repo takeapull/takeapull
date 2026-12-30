@@ -1,0 +1,398 @@
+// The screen on which the trainer wakes up: the ride before its first second. Everything stands where the ride has it, so
+// "Start" only puts the words away. `src/launch.rs` fills it, and `src/screen.rs` what it has in common with the ride.
+
+import { Ink, Tokens, Type } from "tokens.slint";
+import { CheckLayout, LaunchLayout, Layout, SettingsLayout, Spot } from "layout.slint";
+import { BeadDot, Drawn, Filled, Kept, Letters, MinuteRuler, Next, WireLine, Word } from "parts.slint";
+import { KeyPad, Kind, SmallKey } from "keys.slint";
+import { Number, NumberView } from "number.slint";
+import { Clock, Reading, Rider, Riding } from "ride.slint";
+import { Lockup, Radio, Sensors } from "top.slint";
+import { Anew } from "anew.slint";
+
+// What is to be done, in two lines, and what there is to say of it.
+export struct Advice {
+    over: string,
+    under: string,
+    note: string,
+    // What a small key does. None if nothing helps.
+    key: string,
+}
+
+// Why nothing comes from a trainer.
+export enum Away {
+    asleep,
+    // It is there and does not let itself be connected.
+    held,
+    // Nobody can say which one it is but the rider.
+    unchosen,
+}
+
+export global Launch {
+    // Nobody has ridden yet, and there is no other screen behind this one.
+    in property <bool> first;
+    // The trainer is there, and so is a heart rate.
+    in property <bool> awake;
+    in property <bool> heard;
+    in property <Away> away;
+    // The trainer sleeps for so long that something may be wrong with it.
+    in property <bool> overlong;
+    // The names of the sensors, as far as they are known.
+    in property <string> trainer;
+    // The same, as long as it may be beside the word before it.
+    in property <string> trainer-beside;
+    in property <string> cadence;
+    in property <string> heart;
+    in property <string> ftp;
+    // Nobody has said it yet.
+    in property <bool> guesses;
+    in property <string> name;
+    in property <string> minutes;
+    // Why this workout cannot be ridden. Nothing if it can.
+    in property <string> refused;
+    // Why no ride can be saved now. Nothing if they can.
+    in property <string> trouble;
+    // That the trainer may still brake. Nothing if nobody has to know.
+    in property <string> doubt;
+    // The trainer can be checked, and has not passed that yet.
+    in property <bool> checks;
+
+    // What is to be done as long as it is not there.
+    property <string> switch: Platform.os == OperatingSystemType.macos ? "Turn it on in System Settings" : Platform.os == OperatingSystemType.windows ? "Turn it on in Settings" : "Turn it on in the system settings";
+    out property <Advice> advice: Sensors.radio == Radio.off ? {
+        over: "Bluetooth",
+        under: "is off",
+        note: root.switch,
+        key: Sensors.help,
+    } : Sensors.radio == Radio.refused ? {
+        over: "Allow",
+        under: "Bluetooth",
+        note: Sensors.way != "" ? Sensors.way : "Allow it in the system settings",
+        key: Sensors.help,
+    } : Sensors.radio == Radio.missing ? {
+        over: "There is no",
+        under: "Bluetooth",
+        note: "The trainer cannot be heard without it",
+        key: "",
+    } : root.away == Away.unchosen ? {
+        over: "Choose",
+        under: "a trainer",
+        note: "The list shows which one you are turning",
+        key: "Show the list",
+    } : root.away == Away.held ? {
+        over: "Trainer",
+        under: "in use?",
+        note: "It does not answer. Is another app open?",
+        key: "",
+    } : {
+        // beside "If the pedals are heavy, stop pedalling and unplug it": one thing to do, and what decides it
+        over: root.doubt != "" ? "Try the" : "Turn the",
+        under: "pedals",
+        note: root.overlong ? "Check its plug. Is another app open?" : root.doubt != "" ? "If they turn freely, keep turning" : "The trainer wakes up and connects",
+        key: "",
+    };
+    property <Ink> over: Type.ink(root.advice.over, Tokens.bold);
+    // How wide the first line of that is.
+    out property <length> over-wide: (root.over.width - root.over.left - root.over.right) * LaunchLayout.headline-over.size;
+
+    callback begin();
+    // Something else than to wait for the trainer.
+    callback look-around();
+    // The page of the system on which Bluetooth is switched on, or allowed.
+    callback show-system();
+    // The list of the trainers nearby.
+    callback choose();
+    callback check();
+}
+
+// A sensor that says nothing: its name, and what there is to say of it.
+component Silent {
+    in property <Spot> label-spot;
+    in property <Spot> spot;
+    in property <string> name;
+    in property <string> device;
+    in property <string> text;
+    x: 0;
+    y: 0;
+    label := Word {
+        spot: root.label-spot;
+        text: root.name;
+        colour: Tokens.label;
+    }
+    Next {
+        after: label.end;
+        gap: Layout.name-gap;
+        base: label.base;
+        point: true;
+        text: root.device;
+    }
+    Word {
+        spot: root.spot;
+        text: root.text;
+        colour: Tokens.quiet;
+    }
+}
+
+// It stands where the ride has the clock and the next step.
+component Advised {
+    in property <Advice> advice;
+    x: 0;
+    y: 0;
+    Word {
+        spot: LaunchLayout.headline-over;
+        text: root.advice.over;
+        weight: Tokens.bold;
+    }
+    Word {
+        spot: LaunchLayout.headline;
+        text: root.advice.under;
+        weight: Tokens.bold;
+    }
+    Word {
+        spot: Layout.next-label;
+        text: Anew.trouble != "" ? Anew.trouble : root.advice.note;
+        colour: Anew.trouble != "" ? Tokens.ivory : Tokens.label;
+    }
+    if root.advice.key != "": SmallKey {
+        x: Layout.next-label.x - self.width;
+        y: LaunchLayout.small-key;
+        text: root.advice.key;
+        pressed => {
+            if Sensors.deaf {
+                Launch.show-system();
+            } else {
+                Launch.choose();
+            }
+        }
+    }
+    if Anew.offers: SmallKey {
+        x: Layout.next-label.x - self.width;
+        y: LaunchLayout.small-key + (root.advice.key != "" ? LaunchLayout.small-keys : 0px);
+        text: "Try without a trainer";
+        waits: Anew.opens;
+        pressed => { Anew.open(); }
+    }
+}
+
+// It stands there too, whether the trainer is there or not.
+component Refused {
+    x: 0;
+    y: 0;
+    Word {
+        spot: LaunchLayout.refused-over;
+        text: "This workout";
+        weight: Tokens.bold;
+    }
+    Word {
+        spot: LaunchLayout.refused;
+        text: "cannot be ridden";
+        weight: Tokens.bold;
+    }
+    Word {
+        spot: Layout.next-label;
+        text: Launch.refused;
+        colour: Tokens.label;
+    }
+}
+
+component Asleep {
+    x: 0;
+    y: 0;
+    if Launch.refused == "": Advised {
+        advice: Launch.advice;
+    }
+    Silent {
+        label-spot: LaunchLayout.trainer-label;
+        spot: LaunchLayout.trainer;
+        name: "Trainer";
+        device: Sensors.deaf ? "" : Launch.trainer-beside;
+        // without Bluetooth nobody knows whether it sleeps
+        text: Sensors.deaf ? (Launch.trainer == "" ? "Not found yet" : Launch.trainer) : Launch.away == Away.unchosen ? "Not chosen yet" : Launch.away == Away.held ? "No answer" : "Asleep";
+    }
+    Silent {
+        label-spot: LaunchLayout.cadence-label;
+        spot: LaunchLayout.cadence;
+        name: "Cadence";
+        text: Launch.cadence;
+    }
+}
+
+component Awake {
+    in property <length> aside;
+    x: 0;
+    y: 0;
+    power := Reading {
+        name: "Power";
+        unit: "W";
+        figure: Riding.power;
+        colour: Tokens.power;
+        label-spot: Layout.power-label;
+        spot: Layout.power;
+    }
+    // on the simulator the row above says that already
+    Next {
+        after: power.named;
+        gap: Layout.name-gap;
+        base: Layout.power-label.y;
+        point: true;
+        text: Anew.simulated ? "" : Launch.trainer-beside;
+    }
+    Reading {
+        name: "Cadence";
+        unit: "rpm";
+        figure: Riding.cadence;
+        colour: Tokens.cadence;
+        label-spot: Layout.cadence-label;
+        spot: Layout.cadence;
+    }
+    // it waits, as on a pause
+    if Launch.refused == "": Clock {
+        colour: Tokens.quiet;
+        aside: root.aside;
+    }
+}
+
+export component LaunchScreen {
+    // The question of the app ends so far before the margin.
+    in property <length> aside;
+    width: Layout.width;
+    height: Layout.height;
+    // the rider is where it would say more
+    Lockup { mute: true; }
+    Filled {
+        shape: Riding.blocks;
+        colour: Tokens.absent;
+    }
+    // the block with which the ride begins
+    Filled {
+        shape: Riding.present;
+        colour: Launch.awake ? Tokens.present : Tokens.absent;
+    }
+    MinuteRuler { own: Riding.minutes; }
+    // nothing is under way yet, so the tick of "now" is one of the others
+    Drawn {
+        stroke: Riding.now-tick;
+        x: Riding.tick-at + self.stroke.x;
+        colour: Tokens.quiet;
+        weight: Tokens.tick;
+    }
+
+    Rider { }
+    Kept {
+        area: Layout.kept-wires;
+        WireLine {
+            wire: Riding.power-wire;
+            colour: Tokens.power;
+        }
+        WireLine {
+            wire: Riding.cadence-wire;
+            colour: Tokens.cadence;
+        }
+    }
+    Drawn {
+        stroke: Riding.heart-rest;
+        colour: Tokens.heart;
+        weight: Tokens.wire;
+        round: false;
+    }
+    WireLine {
+        wire: Riding.heart-wire;
+        colour: Tokens.heart;
+        kept: !Launch.awake;
+    }
+
+    if !Launch.awake: Asleep { }
+    if Launch.awake: Awake { aside: root.aside; }
+    if Launch.refused != "": Refused { }
+    if Launch.checks && Launch.awake: SmallKey {
+        x: Layout.next-label.x - self.width;
+        y: CheckLayout.entry;
+        text: Anew.simulated ? "Try the test" : "Test my trainer";
+        pressed => { Launch.check(); }
+    }
+    if !Launch.heard: Silent {
+        label-spot: LaunchLayout.heart-label;
+        spot: LaunchLayout.heart;
+        name: "Heart rate";
+        text: Launch.heart;
+    }
+    if Launch.heard: Reading {
+        name: "Heart rate";
+        unit: "bpm";
+        figure: Riding.heart;
+        colour: Tokens.heart;
+        label-spot: Layout.heart-label;
+        spot: Layout.heart;
+    }
+
+    NumberView {
+        name: "Threshold power";
+        text: Launch.ftp;
+        unit: "W";
+        number: Number.ftp;
+        label-spot: Layout.target-label;
+        spot: Layout.target;
+        less: SettingsLayout.ftp-less;
+        more: SettingsLayout.ftp-more;
+    }
+    if Launch.guesses: Rectangle {
+        x: 0;
+        y: 0;
+        note := Word {
+            spot: LaunchLayout.note;
+            text: "Your best for an hour.";
+            colour: Tokens.label;
+        }
+        Letters {
+            edge: note.end + Layout.small-unit-gap;
+            base: LaunchLayout.note.y;
+            boxed: true;
+            text: "A guess will do";
+        }
+    }
+    if Launch.guesses && !Launch.awake: Word {
+        spot: LaunchLayout.later;
+        text: "A test can find it later";
+        colour: Tokens.quiet;
+    }
+
+    name := Word {
+        spot: Layout.so-far;
+        text: Launch.name;
+        weight: Tokens.bold;
+    }
+    Next {
+        after: name.end;
+        gap: Layout.name-gap;
+        base: Layout.so-far.y;
+        point: true;
+        text: Launch.minutes + " min";
+    }
+    Word {
+        spot: Layout.words;
+        property <string> trouble: Anew.simulated && Anew.trouble != "" ? Anew.trouble : Launch.trouble != "" ? "Rides cannot be saved · " + Launch.trouble : "";
+        // somebody may be sitting on it, so that is said before everything else
+        text: Launch.doubt != "" ? Launch.doubt : self.trouble != "" ? self.trouble : Launch.refused != "" ? "" : "Too hard or too easy? Scale it on pause";
+        colour: Launch.doubt != "" || self.trouble != "" ? Tokens.ivory : Tokens.label;
+    }
+
+    KeyPad {
+        x: Layout.skip-key;
+        y: Layout.keys;
+        kind: Kind.waiting;
+        text: Launch.first ? "Look around" : "Today";
+        done => { Launch.look-around(); }
+    }
+    KeyPad {
+        x: Layout.go-on-key;
+        y: Layout.keys;
+        waits: !Launch.awake || Launch.refused != "" || Anew.opens;
+        kind: self.waits ? Kind.waiting : Kind.start;
+        text: "Start";
+        done => { Launch.begin(); }
+    }
+
+    for bead in Riding.beads: BeadDot {
+        bead: bead;
+    }
+}

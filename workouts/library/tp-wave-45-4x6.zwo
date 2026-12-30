@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Wave 4 × 6</name>
+    <description>Four soft swells from upper endurance into low tempo, an easy way into the zone with the power always moving.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.70"/>
+        <Ramp Duration="180" PowerLow="0.70" PowerHigh="0.79"/>
+        <Ramp Duration="180" PowerLow="0.79" PowerHigh="0.70"/>
+        <Ramp Duration="180" PowerLow="0.70" PowerHigh="0.79"/>
+        <Ramp Duration="180" PowerLow="0.79" PowerHigh="0.70"/>
+        <Ramp Duration="180" PowerLow="0.70" PowerHigh="0.79"/>
+        <Ramp Duration="180" PowerLow="0.79" PowerHigh="0.70"/>
+        <Ramp Duration="180" PowerLow="0.70" PowerHigh="0.79"/>
+        <Ramp Duration="180" PowerLow="0.79" PowerHigh="0.70"/>
+        <SteadyState Duration="300" Power="0.70"/>
+        <Cooldown Duration="480" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

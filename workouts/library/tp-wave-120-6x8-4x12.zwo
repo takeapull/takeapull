@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Wave 6 × 8 + 4 × 12</name>
+    <description>Two hours that swing between endurance and tempo, in soft ramps for the first hour and in square waves for the second, for volume with some bite.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="240" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Ramp Duration="240" PowerLow="0.70" PowerHigh="0.80"/>
+        <Ramp Duration="240" PowerLow="0.80" PowerHigh="0.70"/>
+        <Ramp Duration="240" PowerLow="0.70" PowerHigh="0.80"/>
+        <Ramp Duration="240" PowerLow="0.80" PowerHigh="0.70"/>
+        <Ramp Duration="240" PowerLow="0.70" PowerHigh="0.80"/>
+        <Ramp Duration="240" PowerLow="0.80" PowerHigh="0.70"/>
+        <Ramp Duration="240" PowerLow="0.70" PowerHigh="0.80"/>
+        <Ramp Duration="240" PowerLow="0.80" PowerHigh="0.70"/>
+        <Ramp Duration="240" PowerLow="0.70" PowerHigh="0.80"/>
+        <Ramp Duration="240" PowerLow="0.80" PowerHigh="0.70"/>
+        <Ramp Duration="240" PowerLow="0.70" PowerHigh="0.80"/>
+        <Ramp Duration="240" PowerLow="0.80" PowerHigh="0.70"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="480" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.82"/>
+        <SteadyState Duration="480" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.82"/>
+        <SteadyState Duration="480" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.82"/>
+        <SteadyState Duration="480" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.82"/>
+        <SteadyState Duration="240" Power="0.68"/>
+        <Cooldown Duration="300" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

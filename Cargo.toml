@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+repository = "https://github.com/takeapull/takeapull"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"
+# Not "abort", however much smaller: a panic has to unwind, so that the
+# trainer is still stopped and released and the session closed.
+panic = "unwind"
+
+[workspace.dependencies]
+takeapull-ble = { path = "crates/ble" }
+takeapull-core = { path = "crates/core" }
+takeapull-engine = { path = "crates/engine" }
+takeapull-figure = { path = "crates/figure" }
+takeapull-formats = { path = "crates/formats" }
+takeapull-ride = { path = "crates/ride" }
+takeapull-sim = { path = "crates/sim" }
+takeapull-store = { path = "crates/store" }
+anyhow = "1"
+btleplug = "0.13.7"
+chrono = { version = "0.4.45", default-features = false }
+clap = { version = "4.6", features = ["derive"] }
+crossterm = { version = "0.29", default-features = false, features = ["windows"] }
+directories = "6"
+futures = "0.3"
+glam = "0.30"
+quick-xml = "0.42"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+thiserror = "2"
+tokio = "1.54"
+uuid = "1"

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Wave 3 × 9</name>
+    <description>Three waves of 6 minutes at low tempo and 3 minutes at the top of the zone at a quicker cadence, a short ride with a lively rhythm.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="360" Power="0.78"/>
+        <SteadyState Duration="180" Power="0.87" Cadence="95"/>
+        <SteadyState Duration="360" Power="0.78"/>
+        <SteadyState Duration="180" Power="0.87" Cadence="95"/>
+        <SteadyState Duration="360" Power="0.78"/>
+        <SteadyState Duration="180" Power="0.87" Cadence="95"/>
+        <Cooldown Duration="480" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

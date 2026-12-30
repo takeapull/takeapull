@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sweet Spot Mix 20 + 4 × 6</name>
+    <description>Twenty minutes of steady sweet spot, then four 6-minute ramps from 88 to 96 % of FTP, a session that turns from patient to sharp.</description>
+    <sportType>bike</sportType>
+    <category>sweet_spot</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <SteadyState Duration="1200" Power="0.89"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <Ramp Duration="360" PowerLow="0.88" PowerHigh="0.96"/>
+        <SteadyState Duration="180" Power="0.50"/>
+        <Ramp Duration="360" PowerLow="0.88" PowerHigh="0.96"/>
+        <SteadyState Duration="180" Power="0.50"/>
+        <Ramp Duration="360" PowerLow="0.88" PowerHigh="0.96"/>
+        <SteadyState Duration="180" Power="0.50"/>
+        <Ramp Duration="360" PowerLow="0.88" PowerHigh="0.96"/>
+        <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>VO2 Max Switch 3 × 8 × 30/30</name>
+    <description>Three sets of eight 30/30s with 5-minute rests between sets, classic short intervals at a moderate VO2 max power.</description>
+    <sportType>bike</sportType>
+    <category>vo2max</category>
+    <workout>
+        <Warmup Duration="660" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <IntervalsT Repeat="8" OnDuration="30" OnPower="1.18" OffDuration="30" OffPower="0.50"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="8" OnDuration="30" OnPower="1.18" OffDuration="30" OffPower="0.50"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="8" OnDuration="30" OnPower="1.18" OffDuration="30" OffPower="0.50"/>
+        <Cooldown Duration="660" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

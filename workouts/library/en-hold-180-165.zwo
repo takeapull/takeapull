@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Hold 165</name>
+    <description>Close to three hours at an easy, even power, the long base ride of a winter week done indoors.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="300" PowerLow="0.50" PowerHigh="0.50"/>
+        <Warmup Duration="300" PowerLow="0.58" PowerHigh="0.58"/>
+        <SteadyState Duration="9900" Power="0.63"/>
+        <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

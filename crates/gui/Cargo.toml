@@ -1,0 +1,76 @@
+[package]
+name = "takeapull-gui"
+description = "Take a Pull desktop app"
+license = "GPL-3.0-or-later"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# As the workspace has it, but "deny": the code that Slint generates allows itself what it needs.
+[lints.rust]
+unsafe_code = "deny"
+
+[[bin]]
+name = "takeapull-gui"
+path = "src/main.rs"
+
+[dependencies]
+takeapull-core.workspace = true
+takeapull-engine.workspace = true
+takeapull-figure.workspace = true
+takeapull-formats.workspace = true
+takeapull-ride.workspace = true
+takeapull-sim.workspace = true
+takeapull-store.workspace = true
+anyhow.workspace = true
+bytemuck = { version = "1", features = ["derive"] }
+chrono = { workspace = true, features = ["clock", "std"] }
+clap.workspace = true
+# The step tones. On Linux it needs the headers of ALSA.
+cpal = { version = "0.18.2", default-features = false }
+glam.workspace = true
+gltf = { version = "1.4.1", default-features = false, features = ["utils", "names"] }
+png = "0.18"
+pollster = "0.4"
+# The look for a newer version, src/newer: TLS for one fixed request, with the roots that the system trusts.
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std"] }
+rustls-native-certs = "0.8.5"
+# Where the ink of a letter is. Slint has it in its tree anyway.
+skrifa = "0.44"
+# FemtoVG on wgpu: the rider is drawn by our own shaders on the same device and handed over as a texture.
+slint = { version = "=1.19.1", default-features = false, features = ["std", "backend-winit", "renderer-femtovg-wgpu", "renderer-software", "unstable-wgpu-30", "unstable-winit-030", "compat-1-2"] }
+# test-util for the clock of a picture, which goes only as far as the picture asks for.
+tokio = { workspace = true, features = ["macros", "rt", "sync", "test-util", "time"] }
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "metal", "vulkan", "dx12", "wgsl"] }
+
+# Says what no window can say, and lets somebody choose files. Slint has all four in its tree anyway.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "libc", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSOpenPanel", "NSPanel", "NSResponder", "NSRunningApplication", "NSSavePanel", "NSView", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSObject", "NSString", "NSURL"] }
+
+# The same on Windows.
+[target.'cfg(windows)'.dependencies]
+# Windows fetches most roots only when one of its own programs needs them, so there the app has a list of its own as well.
+webpki-roots = "1.0.12"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_UI_Controls", "Win32_UI_Controls_Dialogs", "Win32_UI_WindowsAndMessaging"] }
+
+# MIT. How winit finds the library for the keyboard on Linux, to know before it whether there is one.
+[target.'cfg(target_os = "linux")'.dependencies]
+xkbcommon-dl = { version = "0.4", features = ["x11"] }
+
+[dev-dependencies]
+# MIT. It reads the file of a ride as another app does.
+fitparser = "0.12"
+takeapull-ride = { workspace = true, features = ["in-memory"] }
+
+# A card that is slow on purpose, for a test.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+objc2-metal = { version = "0.3", default-features = false, features = ["std", "MTLCommandBuffer", "MTLCommandQueue", "MTLDevice", "MTLEvent"] }
+
+[build-dependencies]
+slint-build = "=1.19.1"
+# MIT. The icon, the version and the manifest of the program on Windows.
+winresource = { version = "0.1", default-features = false }

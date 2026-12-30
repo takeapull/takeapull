@@ -1,0 +1,53 @@
+# Follows docs/building.md on fresh Linux systems, word for word. scripts/follow-guide.sh takes the commands out of the
+# page, so a page that is wrong fails here. What a container cannot do as the page says is at the top of that script.
+#
+# - The images are not pinned: a rider gets what is current today, too. That is why it runs once a month as well, though
+#   not in a private copy.
+# - A system that was good before need not run again after a repair for another one: cancel it on the page of the run.
+# - macOS and Windows are not here: their steps have windows to click on.
+name: guide
+
+on:
+  push:
+    branches: ["wave/**"]
+    paths:
+      - docs/building.md
+      - scripts/follow-guide.sh
+      - .github/workflows/guide.yml
+  schedule:
+    - cron: "17 5 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guide-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: ${{ matrix.system }}
+    if: github.event_name != 'schedule' || !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      # each system says for itself what is wrong with its section
+      fail-fast: false
+      matrix:
+        include:
+          - { system: "ubuntu:24.04", section: Ubuntu }
+          - { system: "debian:12", section: Debian }
+          - { system: "fedora:latest", section: Fedora }
+          - { system: "archlinux:latest", section: Arch }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # cargo does not take a shallow repository
+          fetch-depth: 0
+      - name: Follow the page
+        env:
+          SYSTEM: ${{ matrix.system }}
+          SECTION: ${{ matrix.section }}
+        run: docker run --rm --volume "$PWD:/takeapull:ro" "$SYSTEM" bash /takeapull/scripts/follow-guide.sh "$SECTION"

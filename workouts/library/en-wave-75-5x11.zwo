@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Wave 5 × 11</name>
+    <description>Five waves with a 4-minute crest at the edge of tempo and a brisk cadence, for an upper- endurance ride that never settles.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="240" PowerLow="0.50" PowerHigh="0.50"/>
+        <Warmup Duration="180" PowerLow="0.58" PowerHigh="0.58"/>
+        <Warmup Duration="180" PowerLow="0.64" PowerHigh="0.64"/>
+        <SteadyState Duration="420" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.81" Cadence="92"/>
+        <SteadyState Duration="420" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.81" Cadence="92"/>
+        <SteadyState Duration="420" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.81" Cadence="92"/>
+        <SteadyState Duration="420" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.81" Cadence="92"/>
+        <SteadyState Duration="420" Power="0.72"/>
+        <SteadyState Duration="240" Power="0.81" Cadence="92"/>
+        <Cooldown Duration="600" PowerLow="0.64" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

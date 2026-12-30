@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Rise 3 × 40</name>
+    <description>Three 40-minute climbs from easy to mid-endurance power with short spins between them, each starting and ending a little higher than the one before.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="300" PowerLow="0.50" PowerHigh="0.50"/>
+        <Warmup Duration="300" PowerLow="0.58" PowerHigh="0.58"/>
+        <Ramp Duration="1200" PowerLow="0.58" PowerHigh="0.64"/>
+        <Ramp Duration="1200" PowerLow="0.64" PowerHigh="0.68"/>
+        <SteadyState Duration="240" Power="0.52"/>
+        <Ramp Duration="1200" PowerLow="0.60" PowerHigh="0.66"/>
+        <Ramp Duration="1200" PowerLow="0.66" PowerHigh="0.70"/>
+        <SteadyState Duration="240" Power="0.52"/>
+        <Ramp Duration="1200" PowerLow="0.62" PowerHigh="0.68"/>
+        <Ramp Duration="1200" PowerLow="0.68" PowerHigh="0.72"/>
+        <Cooldown Duration="720" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

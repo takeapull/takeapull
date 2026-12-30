@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sweet Spot Pull 2 × 18</name>
+    <description>Two 18-minute efforts at 90 % of FTP, a plain sweet-spot benchmark to repeat at the same power and compare heart rate and feel.</description>
+    <sportType>bike</sportType>
+    <category>sweet_spot</category>
+    <tags><tag name="benchmark"/></tags>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="1" OnDuration="1080" OnPower="0.90" OffDuration="300" OffPower="0.50"/>
+        <SteadyState Duration="1080" Power="0.90"/>
+        <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

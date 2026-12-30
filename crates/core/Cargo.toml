@@ -1,0 +1,20 @@
+[package]
+name = "takeapull-core"
+description = "Take a Pull domain model: workouts, sessions, zones and metrics"
+license = "MIT OR Apache-2.0"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+# Exact floats on the way back: a summary read from JSON equals the one written.
+serde_json = { workspace = true, features = ["float_roundtrip"] }

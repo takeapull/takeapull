@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Pull 3 × 20</name>
+    <description>Three 20-minute efforts in the lower tempo zone with easy riding between, the last one stronger, for long steady work below sweet spot.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.72"/>
+        <IntervalsT Repeat="2" OnDuration="1200" OnPower="0.76" OffDuration="360" OffPower="0.60"/>
+        <SteadyState Duration="1200" Power="0.80"/>
+        <Cooldown Duration="480" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

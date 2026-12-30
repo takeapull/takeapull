@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written for the Take a Pull tests: one of each step element. -->
+<workout_file>
+    <author>Take a Pull tests</author>
+    <name>Every step</name>
+    <description>One of each step element.</description>
+    <sportType>bike</sportType>
+    <category>Mixed</category>
+    <workout>
+        <FreeRide Duration="300" FlatRoad="1"/>
+        <Warmup Duration="300" PowerLow="0.40" PowerHigh="0.70" Cadence="85"/>
+        <SteadyState Duration="120" Power="0.88" CadenceLow="85" CadenceHigh="95">
+            <textevent timeoffset="10" message="Settle in."/>
+            <textevent timeoffset="60" message="Halfway."/>
+        </SteadyState>
+        <IntervalsT Repeat="4" OnDuration="40" OffDuration="20" OnPower="1.30" OffPower="0.45" Cadence="105" CadenceResting="85"/>
+        <Ramp Duration="180" PowerLow="0.60" PowerHigh="1.10"/>
+        <MaxEffort Duration="15"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <Cooldown Duration="300" PowerLow="0.40" PowerHigh="0.65"/>
+    </workout>
+</workout_file>

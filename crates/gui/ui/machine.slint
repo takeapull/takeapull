@@ -1,0 +1,29 @@
+// The machine at rest with its three wires: the ride screen while nobody rides. `src/machine.rs` fills it.
+
+import { Tokens } from "tokens.slint";
+import { WireLine, Wire } from "parts.slint";
+import { Rider, Riding } from "ride.slint";
+
+export global Machine {
+    in property <Wire> power;
+    in property <Wire> cadence;
+    in property <Wire> heart;
+}
+
+export component MachineAtRest {
+    x: 0;
+    y: 0;
+    Rider { }
+    WireLine {
+        wire: Machine.power;
+        colour: Tokens.power;
+    }
+    WireLine {
+        wire: Machine.cadence;
+        colour: Tokens.cadence;
+    }
+    WireLine {
+        wire: Machine.heart;
+        colour: Tokens.heart;
+    }
+}

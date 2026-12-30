@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sweet Spot Delta 2 × 12</name>
+    <description>Two 12-minute over-unders of 2 minutes at 91 % and 1 minute at 101 % of FTP, a compact session that brushes threshold.</description>
+    <sportType>bike</sportType>
+    <category>sweet_spot</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <SteadyState Duration="120" Power="0.91"/>
+        <SteadyState Duration="60" Power="1.01"/>
+        <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

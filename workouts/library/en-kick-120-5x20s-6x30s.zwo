@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Kick 5 × 20s + 6 × 30s</name>
+    <description>Two hours with a short spin-up every 10 minutes in the first hour and a 30-second surge just above FTP every 8 in the second, for a long ride that keeps the legs quick.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.64"/>
+        <SteadyState Duration="580" Power="0.69"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.69"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.69"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.69"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="105"/>
+        <SteadyState Duration="580" Power="0.69"/>
+        <SteadyState Duration="20" Power="0.98" Cadence="105"/>
+        <SteadyState Duration="450" Power="0.73"/>
+        <SteadyState Duration="30" Power="1.03" Cadence="100"/>
+        <SteadyState Duration="450" Power="0.73"/>
+        <SteadyState Duration="30" Power="1.03" Cadence="100"/>
+        <SteadyState Duration="450" Power="0.73"/>
+        <SteadyState Duration="30" Power="1.03" Cadence="100"/>
+        <SteadyState Duration="450" Power="0.73"/>
+        <SteadyState Duration="30" Power="1.03" Cadence="100"/>
+        <SteadyState Duration="450" Power="0.73"/>
+        <SteadyState Duration="30" Power="1.03" Cadence="100"/>
+        <SteadyState Duration="450" Power="0.73"/>
+        <SteadyState Duration="30" Power="1.03" Cadence="100"/>
+        <SteadyState Duration="300" Power="0.68"/>
+        <Cooldown Duration="420" PowerLow="0.64" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,109 @@
+// The title: the row of four dots that leaves the first screen behind it. `src/title` says where everything is.
+
+import { Tokens } from "tokens.slint";
+import { FirstLayout, Layout, Place } from "layout.slint";
+import { Dot, Stroke, Word } from "parts.slint";
+import { KeyWords } from "keys.slint";
+
+// A dot of the row, which is at two places while it crosses the edge of the window.
+export struct TitleDot {
+    place: Place,
+    known: bool,
+    // It rides in front from now on.
+    leads: bool,
+}
+
+export global Title {
+    in property <bool> runs;
+    in property <[TitleDot]> dots;
+    // The line of the workout as far as it is there, and the ticks.
+    in property <Stroke> line;
+    in property <Stroke> ticks;
+    // Nothing on the ruler moves any more.
+    in property <bool> lies;
+    // What is on the left of this is there, and so much of the name of the app.
+    in property <length> edge;
+    in property <length> name-edge;
+    // How much of the keys is there.
+    in property <float> others-grown;
+    in property <float> start-grown;
+
+    // Somebody does not want to see it.
+    callback end();
+}
+
+// A key on its way from a dot to its whole width.
+component Growing {
+    in property <float> grown;
+    in property <string> text;
+    in property <color> ground;
+    in property <color> colour;
+    width: Layout.key-width * root.grown;
+    height: min(self.width, Layout.key-height);
+    y: FirstLayout.keys + (Layout.key-height - self.height) / 2;
+    Rectangle {
+        clip: true;
+        border-radius: self.height / 2;
+        background: root.ground;
+        Rectangle {
+            x: 0;
+            y: (root.height - Layout.key-height) / 2;
+            width: Layout.key-width;
+            height: Layout.key-height;
+            KeyWords {
+                text: root.text;
+                colour: root.colour;
+            }
+        }
+    }
+}
+
+export component Film {
+    in property <string> others;
+    // There are no keys on the screen behind it.
+    in property <bool> bare;
+    if Title.others-grown > 0 && !root.bare: Growing {
+        x: FirstLayout.others-key;
+        grown: Title.others-grown;
+        text: root.others;
+        ground: Tokens.surface;
+        colour: Tokens.ivory;
+    }
+    if Title.start-grown > 0 && !root.bare: Growing {
+        x: FirstLayout.start-key;
+        grown: Title.start-grown;
+        text: "Start";
+        ground: Tokens.power;
+        colour: Tokens.ground;
+    }
+    Rectangle {
+        x: 0;
+        y: 0;
+        width: max(Title.name-edge, 0px);
+        height: root.height;
+        clip: true;
+        Word {
+            spot: FirstLayout.app;
+            text: "take a pull";
+            weight: Tokens.bold;
+        }
+    }
+    for dot in Title.dots: Dot {
+        visible: dot.known;
+        place: dot.place;
+        size: FirstLayout.mark;
+        colour: dot.leads ? Tokens.power : Tokens.ivory;
+    }
+    TouchArea {
+        // as large as any window
+        x: -root.width;
+        y: -root.height;
+        width: 3 * root.width;
+        height: 3 * root.height;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down {
+                Title.end();
+            }
+        }
+    }
+}

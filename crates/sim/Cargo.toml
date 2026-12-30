@@ -1,0 +1,20 @@
+[package]
+name = "takeapull-sim"
+description = "Take a Pull simulated trainer and sensors"
+license = "GPL-3.0-or-later"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+takeapull-core.workspace = true
+# test-util for the paused clock that `run_scaled` paces.
+tokio = { workspace = true, features = ["macros", "rt", "sync", "test-util", "time"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync", "test-util", "time"] }

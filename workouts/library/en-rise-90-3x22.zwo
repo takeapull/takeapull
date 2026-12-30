@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Rise 3 × 22</name>
+    <description>Three slow climbs of 22 minutes, each starting and ending higher than the one before, the last at a quicker cadence.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.62"/>
+        <Ramp Duration="1320" PowerLow="0.64" PowerHigh="0.70"/>
+        <SteadyState Duration="180" Power="0.52"/>
+        <Ramp Duration="1320" PowerLow="0.67" PowerHigh="0.74"/>
+        <SteadyState Duration="180" Power="0.52"/>
+        <Ramp Duration="1320" PowerLow="0.70" PowerHigh="0.78" Cadence="92"/>
+        <Cooldown Duration="480" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

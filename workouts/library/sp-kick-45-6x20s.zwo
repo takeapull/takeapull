@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sprint Kick 6 × 20s</name>
+    <description>Six 20-second bursts at 160 % of FTP after a warm-up with openers, with a little over three minutes of endurance between them.</description>
+    <sportType>bike</sportType>
+    <category>sprint</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.60"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.60" PowerHigh="0.60"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.60" PowerHigh="0.60"/>
+        <SteadyState Duration="180" Power="0.58"/>
+        <SteadyState Duration="20" Power="1.60"/>
+        <SteadyState Duration="190" Power="0.58"/>
+        <SteadyState Duration="20" Power="1.60"/>
+        <SteadyState Duration="190" Power="0.58"/>
+        <SteadyState Duration="20" Power="1.60"/>
+        <SteadyState Duration="190" Power="0.58"/>
+        <SteadyState Duration="20" Power="1.60"/>
+        <SteadyState Duration="190" Power="0.58"/>
+        <SteadyState Duration="20" Power="1.60"/>
+        <SteadyState Duration="190" Power="0.58"/>
+        <SteadyState Duration="20" Power="1.60"/>
+        <SteadyState Duration="190" Power="0.58"/>
+        <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

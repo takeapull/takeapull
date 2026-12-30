@@ -1,0 +1,138 @@
+// Every colour, size, weight and duration of the app. Nothing else in the markup has numbers of its own, and `src` reads
+// them here. The rules by which a stepped line is made are in `src/graph` and `src/steps.rs`.
+//
+// A colour has one meaning. The numbers are pixels of the design, which is 1600 by 1000, times `px`.
+
+import "../fonts/SofiaSansSemiCondensedTab-500.ttf";
+import "../fonts/SofiaSansSemiCondensedTab-700.ttf";
+
+export global Tokens {
+    // One pixel of the design. `src` sets it to what fits the window.
+    in property <length> px: 1px;
+
+    out property <color> ground: #0c0c0e;
+    // What the plan asks, and what can be pressed.
+    out property <color> ivory: #f3f2eb;
+    // The rider's own power, and "now".
+    out property <color> power: #c6f432;
+    out property <color> cadence: #00e4a8;
+    out property <color> heart: #ff8054;
+    // The name of a value.
+    out property <color> label: #98989d;
+    // Said more quietly: units, minutes, and the zones that are not reached.
+    out property <color> quiet: #77777b;
+    // The block of the step that is ridden now.
+    out property <color> present: #525256;
+    // Nearly gone: a wire on which nothing comes. And the blocks of a workout.
+    out property <color> absent: #3a3a3e;
+    // A key at rest.
+    out property <color> surface: #1b1b1f;
+    // The question of the app to the rider and a newer version of it, and nothing else.
+    out property <color> question: #4467ff;
+    // The shortcut on an ivory key.
+    out property <color> quiet-on-ivory: #5a5a55;
+
+    // Values, names and actions are bold, everything else is book.
+    out property <string> family: "Sofia Sans Semi Condensed Tab";
+    out property <int> bold: 700;
+    out property <int> book: 500;
+    out property <length> huge: 208 * px;
+    out property <length> large: 104 * px;
+    out property <length> mid: 64 * px;
+    out property <length> word: 40 * px;
+    out property <length> note: 28 * px;
+    out property <length> small: 20 * px;
+    // Both of these.
+    out property <length> asked: 25 * px;
+
+    // Lines: the workout; ticks and "now"; wires, traces and small pictures of workouts.
+    out property <length> line: 5 * px;
+    out property <length> tick: 4 * px;
+    out property <length> wire: 3 * px;
+    // An outline, and that of a hollow figure.
+    out property <length> outline: 2 * px;
+    out property <length> hollow: 4 * px;
+    // The greatest radius of the corners of the workout, and of those of every thinner line.
+    out property <length> corner: 16 * px;
+    out property <length> bend: 8 * px;
+    // The blocks of a workout: what is free between two of them, how wide and how high one is at least, and their corners. The
+    // corner of a block and that of the line beside it have one centre.
+    out property <length> block-gap: 4 * px;
+    out property <length> block-least: 8 * px;
+    out property <length> block-corner: 14 * px;
+    // The least width of a column of what has been ridden, in weights of its line: up to 74 minutes it is half a minute.
+    out property <float> column: 2.02;
+
+    // The corners of a plate, of a word that is chosen and of a key.
+    out property <length> plate: 8 * px;
+    out property <length> filter: 20 * px;
+    out property <length> key: 36 * px;
+
+    // "Now": a ring with a dot in it, on the workout and on a trace.
+    out property <length> now: 24 * px;
+    out property <length> now-dot: 8 * px;
+    out property <length> small-now: 16 * px;
+    out property <length> small-now-dot: 4 * px;
+    // Where a sensor sits, and the dot of a reading on its way.
+    out property <length> ring: 16 * px;
+    out property <length> bead: 8 * px;
+    // The room that is cleared around rings, and around such a dot.
+    out property <length> moat: 2 * px;
+    out property <length> bead-moat: 3 * px;
+    // The zones of a figure are a crest of bars: how wide one is, how much higher where the rider is, how far that is to be
+    // seen, in bars, and how many of them he has to be elsewhere for the crest to move.
+    out property <length> crest-bar: 10 * px;
+    out property <length> crest-swells: 20 * px;
+    out property <float> crest-wide: 1.5;
+    out property <float> crest-moves-by: 0.2;
+    // The upright over "now", and a wire on which nothing comes.
+    out property <length> dash: 8 * px;
+    out property <length> dash-space: 8 * px;
+    out property <length> long-dash: 16 * px;
+
+    // Whoever wants less motion gets none that only looks good: what would go there is there at once.
+    in property <bool> less;
+    property <duration> soft: less ? 0ms : 300ms;
+    // Every reading sends a dot along its wire, so far in a second, on all wires alike. That of the cadence sets off so much
+    // later than that of the power, and that of the heart rate as much after it: never two in one picture.
+    out property <length> bead-speed: less ? 0 : 520 * px;
+    out property <duration> bead-apart: 300ms;
+    // What has been ridden goes up or down to a new height in this time, and the crest of the zones to a new place.
+    out property <duration> step: soft;
+    // So many per cent off the target for so long is off target, and less than so many for so long is on it again. The
+    // first seconds of a step are not judged; how many is in the core, which counts the sets that were held.
+    out property <float> off-target: 5;
+    out property <duration> off-target-after: 3s;
+    out property <float> on-target: 3;
+    out property <duration> on-target-after: 1s;
+    // The next step stands on a plate for the last seconds before it, and at the beginning a hint says how to pause.
+    out property <duration> plate-before: 10s;
+    out property <duration> hint: 10s;
+    // A window that is closed says what it still waits for if the trainer has not let go by then.
+    out property <duration> letting-go-after: 1s;
+    // What cannot be taken back needs a key held for so long. Let go early, and the key empties again.
+    out property <duration> hold: 1500ms;
+    out property <duration> let-go: 150ms;
+    // The second click of a double one comes within that.
+    out property <duration> second-click: 500ms;
+    // A key that is held changes a number once, and after a moment again and again.
+    out property <duration> repeat-after: 400ms;
+    out property <duration> repeat-every: 100ms;
+    // On a pause the rider steps back.
+    out property <duration> fade: soft;
+    out property <float> rider-paused: 0.22;
+    // From the first screen into the ride.
+    out property <duration> move: soft;
+}
+
+export struct Ink {
+    left: float,
+    right: float,
+    // From one side of the box to the other, if no two letters move together.
+    width: float,
+}
+
+export global Type {
+    // What a text of a weight leaves free in its box on either side, in sizes of the font. `src/ink.rs` knows.
+    pure callback ink(string, int) -> Ink;
+}

@@ -1,0 +1,39 @@
+[package]
+name = "takeapull-cli"
+description = "Take a Pull command-line tool: hardware test bench and headless rides"
+license = "GPL-3.0-or-later"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "takeapull"
+path = "src/main.rs"
+
+[dependencies]
+takeapull-ble.workspace = true
+takeapull-core.workspace = true
+takeapull-engine.workspace = true
+takeapull-formats.workspace = true
+takeapull-ride.workspace = true
+takeapull-sim.workspace = true
+takeapull-store.workspace = true
+anyhow.workspace = true
+chrono = { workspace = true, features = ["clock", "std"] }
+clap.workspace = true
+# MIT. Keys without Enter, and the place of the cursor, on every system.
+crossterm.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+uuid.workspace = true
+
+[dev-dependencies]
+# MIT. An independent decoder that checks the FIT files `export` writes.
+fitparser = "0.12"
+takeapull-ride = { workspace = true, features = ["in-memory"] }
+tokio = { workspace = true, features = ["macros", "rt", "test-util", "time"] }

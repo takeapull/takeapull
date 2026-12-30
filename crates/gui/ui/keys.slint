@@ -1,0 +1,333 @@
+// What can be pressed. Filled means press. An outline means hold: it is a vessel, and holding fills it from the left.
+
+import { Tokens } from "tokens.slint";
+import { Layout } from "layout.slint";
+import { Letters } from "parts.slint";
+
+export enum Kind {
+    // The one that begins something now, one that is offered first, and one that waits.
+    start,
+    tap,
+    waiting,
+    hold,
+}
+
+// Which of the two hands did something last: the ring is with what it can press. After a key the pointer has none until it
+// moves, and after a move the keyboard has none until the next key.
+export global Hand {
+    in-out property <bool> keyboard;
+    // How often the pointer has moved.
+    in-out property <int> moves;
+    public function move() {
+        self.keyboard = false;
+        self.moves += 1;
+    }
+    // On the ride Space is the pause and presses nothing.
+    in-out property <bool> rides;
+    // Where the pointer was when the page came, and whether it has gone from there since. It trembles by a few points in every
+    // click, whatever the size of the window, and that is no way to anywhere.
+    property <length> from-x;
+    property <length> from-y;
+    out property <bool> gone;
+    public function rest(x: length, y: length) {
+        self.from-x = x;
+        self.from-y = y;
+        self.gone = false;
+    }
+    public function goes(x: length, y: length) {
+        if abs(x - self.from-x) > 6px || abs(y - self.from-y) > 6px {
+            self.gone = true;
+        }
+    }
+}
+
+export component KeyWords {
+    in property <string> text;
+    in property <string> shortcut;
+    in property <color> colour;
+    in property <color> shortcut-colour;
+    // The middle of the key.
+    in property <length> middle: Layout.key-width / 2;
+    // How long the word is.
+    out property <length> reach: word.reach - word.lead;
+    x: 0;
+    y: 0;
+    word := Letters {
+        edge: root.middle - (self.reach - self.lead) / 2;
+        base: root.shortcut == "" ? Layout.key-word : Layout.key-word-over;
+        size: Tokens.word;
+        weight: Tokens.bold;
+        text: root.text;
+        colour: root.colour;
+    }
+    if root.shortcut != "": Letters {
+        edge: root.middle - (self.reach - self.lead) / 2;
+        base: Layout.key-shortcut;
+        size: Tokens.small;
+        text: root.shortcut;
+        colour: root.shortcut-colour;
+    }
+}
+
+// The ring around what the pointer or the keyboard is on. It has the size of that.
+export component KeyRing inherits Rectangle {
+    in property <length> radius: Tokens.filter;
+    Rectangle {
+        x: -Layout.key-ring;
+        y: -Layout.key-ring;
+        width: root.width + 2 * Layout.key-ring;
+        height: root.height + 2 * Layout.key-ring;
+        border-radius: root.radius + Layout.key-ring;
+        border-width: Tokens.outline;
+        border-color: Tokens.ivory;
+    }
+}
+
+// What the pointer and the keyboard can press. By `in` it gets smaller under a finger.
+export component Pressable {
+    in property <length> radius: Tokens.key;
+    // What it says. With another word it is another key.
+    in property <string> text;
+    // The key of the keyboard that does the same is down.
+    in property <bool> key-down;
+    // There is nothing to press yet.
+    in property <bool> waits;
+    // So much farther up and to the right the pointer may be, where the screen ends.
+    in property <length> beyond;
+    // A click may still be meant for the page before: none counts before the pointer has gone from where it was.
+    in property <bool> careful;
+    callback pressed();
+    out property <bool> down: (touch.pressed && (!root.careful || Hand.gone)) || root.key-down || root.enter-down;
+    property <bool> enter-down;
+    // When it came. As long as the pointer rests since then, as after a click, nobody has gone to it.
+    property <int> came;
+    property <bool> under: touch.has-hover && root.came != Hand.moves;
+    init => { root.came = Hand.moves; }
+    changed text => { root.came = Hand.moves; }
+    out property <length> in: root.down ? Layout.key-down : 0px;
+    // The keyboard is on it.
+    out property <bool> focused: focus.has-focus;
+    // The hand that was used last is on it, be it the pointer or the keyboard.
+    out property <bool> ringed: !root.waits && (Hand.keyboard ? focus.has-focus : root.under);
+    public function take-focus() {
+        focus.focus();
+    }
+    height: Layout.key-height;
+    pure function presses(text: string) -> bool {
+        text == Key.Return || (text == " " && !Hand.rides)
+    }
+    focus := FocusScope {
+        enabled: !root.waits;
+        focus-on-click: false;
+        key-pressed(event) => {
+            if root.presses(event.text) {
+                if !event.repeat {
+                    root.enter-down = true;
+                    root.pressed();
+                }
+                return accept;
+            }
+            reject
+        }
+        key-released(event) => {
+            if root.presses(event.text) {
+                root.enter-down = false;
+                return accept;
+            }
+            reject
+        }
+        changed has-focus => {
+            root.enter-down = false;
+        }
+    }
+    touch := TouchArea {
+        x: 0;
+        y: -root.beyond;
+        width: root.width + root.beyond;
+        height: root.height + root.beyond;
+        enabled: !root.waits;
+        mouse-cursor: pointer;
+        clicked => {
+            // a finger comes from nowhere, and the pointer may have moved with the same click
+            Hand.goes(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+            if !root.careful || Hand.gone {
+                root.pressed();
+            }
+        }
+    }
+    if root.ringed: KeyRing {
+        width: root.width;
+        height: root.height;
+        radius: root.radius;
+    }
+    @children
+}
+
+export component KeyPad inherits Pressable {
+    in property <string> shortcut;
+    in property <Kind> kind: Kind.tap;
+    // It was pressed, or held long enough.
+    callback done();
+    // a long word makes it wider
+    width: words.reach <= Layout.key-most ? Layout.key-width : words.reach + 2 * Tokens.key;
+    pressed => {
+        if root.kind != Kind.hold {
+            root.done();
+        }
+    }
+
+    property <bool> holding: root.kind == Kind.hold && root.down;
+    // It was held long enough and not let go since.
+    property <bool> held;
+    property <float> full: root.holding && !root.held ? 1 : 0;
+    animate full { duration: root.holding && !root.held ? Tokens.hold : Tokens.let-go; }
+    changed holding => { root.held = false; }
+    Timer {
+        interval: Tokens.hold;
+        running: root.holding && !root.held;
+        triggered => {
+            root.held = true;
+            root.done();
+        }
+    }
+
+    // what is held is a vessel and keeps its size
+    property <length> less: root.kind == Kind.hold ? 0px : root.in;
+    Rectangle {
+        x: root.less;
+        y: root.less;
+        width: root.width - 2 * root.less;
+        height: root.height - 2 * root.less;
+        border-radius: root.radius - root.less;
+        background: root.kind == Kind.start ? Tokens.power : root.kind == Kind.tap ? Tokens.ivory : root.kind == Kind.hold ? Tokens.ground : Tokens.surface;
+        border-width: root.kind == Kind.hold ? Tokens.outline : 0px;
+        border-color: Tokens.ivory;
+    }
+    words := KeyWords {
+        middle: root.width / 2;
+        text: root.text;
+        shortcut: root.shortcut;
+        colour: root.waits ? Tokens.quiet : root.kind == Kind.start || root.kind == Kind.tap ? Tokens.ground : Tokens.ivory;
+        shortcut-colour: root.kind == Kind.tap ? Tokens.quiet-on-ivory : Tokens.quiet;
+    }
+    // the same key, full, as far as it is
+    if root.full > 0: Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width * root.full;
+        height: root.height;
+        clip: true;
+        Rectangle {
+            x: 0;
+            y: 0;
+            width: root.width;
+            height: root.height;
+            border-radius: root.radius;
+            background: Tokens.ivory;
+        }
+        KeyWords {
+            middle: root.width / 2;
+            text: root.text;
+            shortcut: root.shortcut;
+            colour: Tokens.ground;
+            shortcut-colour: Tokens.quiet-on-ivory;
+        }
+    }
+}
+
+// One of some words, from where its ink begins to where it ends.
+export struct Choice {
+    text: string,
+    left: length,
+    width: length,
+    chosen: bool,
+}
+
+// What is chosen stands on a plate, which is a little wider than the word on either side.
+export component ChoiceKey inherits Pressable {
+    in property <Choice> choice;
+    x: root.choice.left - Layout.choice-beside;
+    width: root.choice.width + 2 * Layout.choice-beside;
+    height: Layout.choice-height;
+    radius: Tokens.filter;
+    if root.choice.chosen: Rectangle {
+        x: root.in;
+        y: root.in;
+        width: root.width - 2 * root.in;
+        height: root.height - 2 * root.in;
+        border-radius: root.radius - root.in;
+        background: Tokens.ivory;
+    }
+    Letters {
+        edge: Layout.choice-beside;
+        base: Layout.choice-word;
+        text: root.choice.text;
+        weight: root.choice.chosen ? Tokens.bold : Tokens.book;
+        colour: root.choice.chosen ? Tokens.ground : root.waits ? Tokens.quiet : Tokens.ivory;
+    }
+}
+
+// An action that belongs to one line of a screen and not to all of it.
+export component SmallKey inherits Pressable {
+    width: word.reach - word.lead + 2 * Layout.choice-beside;
+    height: Layout.choice-height;
+    radius: Tokens.filter;
+    Rectangle {
+        x: root.in;
+        y: root.in;
+        width: root.width - 2 * root.in;
+        height: root.height - 2 * root.in;
+        border-radius: root.radius - root.in;
+        background: Tokens.surface;
+    }
+    word := Letters {
+        edge: Layout.choice-beside;
+        base: Layout.choice-word;
+        text: root.text;
+        weight: Tokens.bold;
+        colour: root.waits ? Tokens.quiet : Tokens.ivory;
+    }
+}
+
+// A round key with a minus or a plus.
+export component SignKey inherits Pressable {
+    in property <bool> plus;
+    // Held, it is pressed again and again.
+    in property <bool> repeats;
+    // How long and how thick the sign is.
+    in property <length> arm: Layout.key-sign + Tokens.tick;
+    in property <length> thick: Tokens.tick;
+    callback stepped();
+    property <bool> held: root.repeats && root.down;
+    property <bool> runs;
+    changed held => { root.runs = false; }
+    pressed => {
+        // letting go after that is no other press
+        if !root.runs {
+            root.stepped();
+        }
+    }
+    Timer {
+        interval: root.runs ? Tokens.repeat-every : Tokens.repeat-after;
+        running: root.held;
+        triggered => {
+            root.runs = true;
+            root.stepped();
+        }
+    }
+    width: self.height;
+    Rectangle {
+        x: root.in;
+        y: root.in;
+        width: root.width - 2 * root.in;
+        height: root.height - 2 * root.in;
+        border-radius: self.width / 2;
+        background: Tokens.surface;
+    }
+    for upright in root.plus ? [false, true] : [false]: Rectangle {
+        width: upright ? root.thick : root.arm;
+        height: upright ? root.arm : root.thick;
+        border-radius: root.thick / 2;
+        background: Tokens.ivory;
+    }
+}

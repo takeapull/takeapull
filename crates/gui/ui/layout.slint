@@ -1,0 +1,654 @@
+// Every place on every screen, in pixels of the design (1600 by 1000). Nothing else says where something is.
+//
+// A text is placed by its ink and not by its box: at `left` begins the ink of a figure and of a word, whatever its size.
+
+import { Tokens } from "tokens.slint";
+
+export struct Place {
+    x: length,
+    y: length,
+}
+
+// A text: its left or right edge, its baseline and its size.
+export struct Spot {
+    x: length,
+    y: length,
+    size: length,
+    right: bool,
+}
+
+export struct Box {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+}
+
+// The line of the last readings of a sensor: its box, how many columns are in it and how long each is, and how much the
+// sensor says more at the top than at the bottom. What it says on average is in the middle.
+export struct Trace {
+    box: Box,
+    columns: int,
+    column: duration,
+    span: float,
+}
+
+export global Layout {
+    property <length> px: Tokens.px;
+
+    out property <length> width: 1600 * px;
+    out property <length> height: 1000 * px;
+    property <length> left: 44 * px;
+    property <length> right: 1556 * px;
+
+    // The rider: where the crank axle is, and pixels to the metre.
+    out property <Place> axle: { x: 782.7 * px, y: 465.3 * px };
+    out property <length> metre: 276 * px;
+    // The camera is not quite at the side of the rider: a little to the front, and a little up.
+    out property <angle> rider-turn: 14deg;
+    out property <angle> rider-rise: 3.3deg;
+    // Where the wires begin. The arm moves: once the rider is there he says himself where its band is.
+    out property <Place> flywheel: { x: 676.1 * px, y: 443.4 * px };
+    out property <Place> crank: { x: 780.9 * px, y: 464.4 * px };
+    out property <Place> band: { x: 836.4 * px, y: 228 * px };
+
+    // The baselines: what is given and how long still; what is asked and what comes next; the body, which stands on the
+    // floor with the machine. A figure stands 16 above its wire.
+    property <length> row-a: 212 * px;
+    property <length> row-b: 320 * px;
+    property <length> row-c: 528 * px;
+
+    out property <Spot> power-label: { x: left, y: 127.9 * px, size: Tokens.note };
+    out property <Spot> power: { x: left, y: row-a, size: Tokens.large };
+    out property <Spot> target-label: { x: left, y: 262.1 * px, size: Tokens.note };
+    out property <Spot> target: { x: left, y: row-b, size: Tokens.mid };
+
+    out property <Spot> step-label: { x: right, y: 59.8 * px, size: Tokens.note, right: true };
+    out property <Spot> time: { x: right, y: row-a, size: Tokens.huge, right: true };
+    out property <Spot> next-label: { x: right, y: 262.1 * px, size: Tokens.note, right: true };
+    // The time of the next step ends here, and its power, unit and form stand before it.
+    out property <Spot> next: { x: right, y: row-b, size: Tokens.mid, right: true };
+    out property <length> next-gap: 28 * px;
+    out property <Box> next-form: { width: 44 * px, height: 41.9 * px, y: 278.1 * px };
+    out property <length> next-form-gap: 14 * px;
+    // The sign of a ramp is as high as the capitals of the names of the target and of the next step. It stands so far behind
+    // the one and before the other.
+    out property <Box> lean: { width: 20 * px, height: 18.3 * px, y: 243.8 * px };
+    out property <length> lean-gap: 10 * px;
+    // The zones of the power and of the heart rate: so far beside the name, with their middle so far over its baseline. From
+    // one bar to the next, and from the last to the name of the zone.
+    out property <length> crest-gap: 16 * px;
+    out property <length> crest-over: 9 * px;
+    out property <length> crest-pitch: 16 * px;
+    out property <length> crest-name-gap: 15 * px;
+
+    out property <Spot> cadence-label: { x: left, y: 443.9 * px, size: Tokens.note };
+    out property <Spot> cadence: { x: left, y: row-c, size: Tokens.large };
+    out property <Trace> cadence-trace: {
+        box: { x: 336 * px, y: 459.9 * px, width: 192 * px, height: 68.1 * px },
+        columns: 20, column: 3s, span: 24,
+    };
+    out property <Spot> heart-label: { x: right, y: 443.9 * px, size: Tokens.note, right: true };
+    out property <Spot> heart: { x: right, y: row-c, size: Tokens.large, right: true };
+    out property <Trace> heart-trace: {
+        box: { x: 1072 * px, y: 459.9 * px, width: 192 * px, height: 68.1 * px },
+        columns: 20, column: 9s, span: 24,
+    };
+    // What a sensor says that is lost stands where its trace would be, and that of the power over it.
+    out property <Spot> power-silent: { x: 336 * px, y: row-a, size: Tokens.note };
+    out property <Spot> cadence-silent: { x: 336 * px, y: row-c, size: Tokens.note };
+    out property <Spot> heart-silent: { x: 1264 * px, y: row-c, size: Tokens.note, right: true };
+    // What the trainer does with the target stands over the highest wire that there is off the target, as a figure over its
+    // own.
+    out property <Spot> brake: { x: 336 * px, y: row-a - off-most, size: Tokens.note };
+    // The plate under the next step: so far beyond its row on either side.
+    out property <length> next-plate-beyond: 16 * px;
+    out property <Box> next-plate: { y: 270.1 * px, height: 57.9 * px };
+    // The row of words between the floor and the workout.
+    out property <Spot> words: { x: right, y: 584 * px, size: Tokens.note, right: true };
+    // On it, as long as the ride goes on, the time and the work so far stand over "now", and never beyond either margin.
+    out property <Spot> now-words: { x: left, y: 584 * px, size: Tokens.word };
+    out property <length> now-words-end: right;
+    out property <length> now-gap: 14 * px;
+    out property <length> now-unit-gap: 6 * px;
+    // From a large figure to its unit, and from a smaller one.
+    out property <length> unit-gap: 10 * px;
+    out property <length> small-unit-gap: 8 * px;
+
+    // What is kept as one picture: the readings and the plan beside the rider, the wires that stand still, the workout with
+    // its ruler, and on a pause the words and the keys. There is room for everything that can be in them.
+    out property <Box> kept-left: { x: 30 * px, y: 90 * px, width: 530 * px, height: 462 * px };
+    out property <Box> kept-right: { x: 1030 * px, y: 26 * px, width: 540 * px, height: 526 * px };
+    // The same as long as the question of the app is there: the name of the step stands before it then, see `AskLayout`.
+    out property <Box> kept-right-asked: { x: 800 * px, y: 16 * px, width: 770 * px, height: 536 * px };
+    out property <Box> kept-wires: { x: 30 * px, y: 190 * px, width: 780 * px, height: 366 * px };
+    out property <Box> kept-workout: { x: 24 * px, y: 562 * px, width: 1552 * px, height: 404 * px };
+    out property <Box> kept-paused: { x: 30 * px, y: 20 * px, width: 920 * px, height: 56 * px };
+    out property <Box> kept-so-far: { x: 30 * px, y: 554 * px, width: 1540 * px, height: 44 * px };
+    out property <Box> kept-keys: { x: 60 * px, y: 830 * px, width: 1482 * px, height: 92 * px };
+
+    // The end of the ridden line and the ring of "now" are a picture of their own, because they move every second. It
+    // begins at least so far before "now", at a multiple of a distance, so that the rest seldom changes.
+    // It has room for the ring on the left too.
+    out property <length> kept-end: 160 * px;
+    out property <length> end-room: 24 * px;
+    out property <length> end-before: 60 * px;
+    out property <length> end-every: 40 * px;
+
+    // At the beginning, and while the ride is paused.
+    out property <Spot> hint: { x: 800 * px, y: 584 * px, size: Tokens.note };
+    out property <Spot> paused: { x: left, y: 59.8 * px, size: Tokens.word };
+    out property <length> paused-gap: 24 * px;
+    // That the trainer may still brake, in the place of what comes next. It is clear of the wire from the arm, of the time over
+    // it and of the heart under it, and as high as its lines, see `DoubtLayout`.
+    out property <Box> doubt: { x: 1068 * px, y: 232 * px, width: 488 * px };
+    out property <length> doubt-beside: 16 * px;
+    // The ride so far: the name of the workout and the time on the left, four values on the right.
+    out property <Spot> so-far: { x: left, y: 584 * px, size: Tokens.note };
+    out property <length> name-most: 560 * px;
+    out property <length> name-gap: 14 * px;
+    out property <length> time-gap: 7 * px;
+    out property <length> fact-gap: 8 * px;
+    out property <length> fact-unit-gap: 5 * px;
+    out property <length> facts-gap: 28 * px;
+
+    // The keys of a pause stand on the ruler, 24 inside the workout.
+    out property <length> key-height: 72 * px;
+    out property <length> key-width: 250 * px;
+    // A key with a word that is longer than this is wider, by its own corners.
+    out property <length> key-most: 214 * px;
+    out property <length> keys: 840 * px;
+    // The blocks of the workout end so much over them.
+    out property <length> lowest-over: 16 * px;
+    out property <length> end-key: 750 * px;
+    out property <length> skip-key: 1016 * px;
+    out property <length> go-on-key: 1282 * px;
+    out property <length> softer-key: 68 * px;
+    out property <length> harder-key: 276 * px;
+    out property <Spot> scale: { x: 208 * px, y: 889.1 * px, size: Tokens.word };
+    out property <length> scale-gap: 6 * px;
+    out property <Spot> scale-label: { x: 364 * px, y: 889.1 * px, size: Tokens.note };
+    // In a key: the baselines of its word alone, and of its word over a shortcut. The arms of the signs, and by how much a
+    // key gets smaller under a finger. How far out the ring is that says where the pointer is.
+    out property <length> key-word: 49.1 * px;
+    out property <length> key-word-over: 36 * px;
+    out property <length> key-shortcut: 61 * px;
+    out property <length> key-sign: 22 * px;
+    out property <length> key-down: 4 * px;
+    out property <length> key-ring: 4 * px;
+
+    // The key to quit stands in the corner of the window and not of the design: its size, that of its sign, and how far it is
+    // from both edges.
+    out property <length> quit: 32 * px;
+    out property <length> quit-sign: 11 * px;
+    out property <length> quit-margin: 12 * px;
+
+    // A word that can be chosen: its height, its baseline, and how far its plate goes beyond it on either side.
+    out property <length> choice-height: 40 * px;
+    out property <length> choice-word: 29.2 * px;
+    out property <length> choice-beside: 16 * px;
+
+    // The wires go from left to right at the height of the line under the power, of the arm band and of the floor, and up
+    // and down beside the rider.
+    out property <length> wire-left: left;
+    out property <length> wire-right: right;
+    out property <length> power-level: 228 * px;
+    out property <length> band-level: 228 * px;
+    out property <length> floor: 544 * px;
+    out property <length> power-shaft: 548 * px;
+    out property <length> heart-shaft: 1052 * px;
+    // The arm band moves with the arm, and its wire stays. So far from the ring it is on its level.
+    out property <length> band-play: 36 * px;
+    // From here on the wire stands still, and is kept with what is right of the rider.
+    out property <length> heart-still: 1036 * px;
+    // Off the target the wire of the power comes in higher or lower than the line over the target, and leaves that here.
+    out property <length> joint: 400 * px;
+    // How far it steps up or down for one per cent, and at most.
+    out property <length> off-percent: 3 * px;
+    out property <length> off-most: 24 * px;
+
+    // The workout stands on the ruler, from side to side.
+    out property <Box> workout: { x: left, y: 608 * px, width: 1512 * px, height: 320 * px };
+    // How much higher it may go where more was ridden than ever asked: the ring of "now" is clear of the words over it then.
+    out property <length> workout-over: 4 * px;
+    // So much stays free over the highest target, so that more than that can be seen.
+    out property <length> workout-head: 40 * px;
+    // Pixels for one per cent of the threshold power, unless the workout asks for more than there is room for.
+    out property <length> workout-percent: 2.8 * px;
+    // The ruler under a workout has a tick for every minute, so far under the ground and so long. Where minutes are closer
+    // than this it counts in fives.
+    out property <length> minute-gap: 4 * px;
+    out property <length> minute-tick: 8 * px;
+    out property <length> tick-least: 10 * px;
+    // "Now" has a tick too, and one of a minute nearer to it than this gives way.
+    out property <length> tick-clear: 6 * px;
+    // Other rulers hang from the ground, and have longer ticks, too.
+    out property <length> tick: 11 * px;
+    out property <length> tick-longer: 18 * px;
+    out property <length> tick-longest: 26 * px;
+    // How far the baseline of the numbers is under the ground, how far apart two of them are at least, and how much room
+    // there is from the middle of one to the last, which is the length of the workout.
+    out property <length> minutes: 36 * px;
+    out property <length> minutes-apart: 72 * px;
+    out property <length> minutes-room: 36 * px;
+}
+
+// The question whether the app may look for new versions stands on every screen until somebody has answered it.
+export global AskLayout {
+    property <length> px: Tokens.px;
+    // The pill: how high it is, how much is beside its words, and their baseline in it.
+    out property <length> height: 40 * px;
+    out property <length> beside: 20 * px;
+    out property <length> word: 28.2 * px;
+    // It ends at the margin. Its top is over the sensors, on the row of the name of the app where nothing else is at its
+    // right end, and over the clock of a ride, 12 clear of the figures. As high it stands before the headline of the screen
+    // on which the trainer wakes up, where it is clear of the head of the rider.
+    out property <length> right: 1556 * px;
+    out property <length> over-row: 8 * px;
+    out property <length> on-row: 50 * px;
+    out property <length> over-rider: 24 * px;
+    // Before a large headline there is so much between the two.
+    out property <length> headline-gap: 32 * px;
+    // The name of the step stands so far before it, and in one row with it.
+    out property <length> step-gap: 22 * px;
+    out property <length> step: 53.2 * px;
+
+    // The panel: so far under the pill, and as far to the right. Every line of what it says adds one `line` to its height, and
+    // to the places of the keys and of the last word.
+    out property <length> under: 12 * px;
+    out property <length> width: 500 * px;
+    out property <length> panel: 198 * px;
+    out property <length> inset: 28 * px;
+    // The baselines in it: the title, the first line of what it means and from one line to the next, and the last word.
+    out property <length> title: 47 * px;
+    out property <length> lines: 88 * px;
+    out property <length> line: 32 * px;
+    out property <length> note: 170 * px;
+    // The two answers.
+    out property <length> keys: 82 * px;
+    out property <length> key-height: 56 * px;
+    out property <length> keys-gap: 16 * px;
+    out property <length> key-word: 37.2 * px;
+}
+
+// Every place on the first screen. It has the time from left to right in common with the ride screen.
+export global FirstLayout {
+    property <length> px: Tokens.px;
+    property <length> left: 44 * px;
+    property <length> right: 1556 * px;
+
+    // The name of the app, and its four dots: their size and their middles.
+    out property <Spot> app: { x: left, y: 82 * px, size: 49.3 * px };
+    out property <length> mark: 24 * px;
+    out property <[length]> marks: [285.2 * px, 317.2 * px, 349.2 * px, 389.2 * px];
+    // The names of the sensors, the last one on the right, each with a dot before it.
+    out property <Spot> sensors: { x: right, y: 79.2 * px, size: Tokens.note, right: true };
+    out property <length> sensor-dot: 12 * px;
+    out property <length> sensor-dot-gap: 16 * px;
+    out property <length> sensors-gap: 42 * px;
+    // The middle of the row. The places of the app begin here; each has room for its bold form, so no word moves when another
+    // one is bold.
+    out property <length> top-row: 70 * px;
+    out property <[length]> rooms: [525.2 * px, 630.8 * px, 769 * px, 904.5 * px];
+    // On the simulator that word stands behind the name, and then the key to the rider's own trainer, so far from it. The
+    // places of the app are at the right end then, where the sensors are otherwise.
+    out property <Spot> simulated: { x: 429 * px, y: sensors.y, size: Tokens.note };
+    out property <length> own-trainer-gap: 20 * px;
+    out property <length> rooms-aside: 555.6 * px;
+
+    // The workout of today.
+    out property <Box> workout: { x: left, y: 120 * px, width: 1512 * px, height: 400 * px };
+    out property <length> workout-percent: 3.3 * px;
+    out property <Spot> facts: { x: right, y: 596 * px, size: Tokens.note, right: true };
+    out property <length> fact-gap: 10 * px;
+    out property <length> fact-unit-gap: 7 * px;
+    out property <length> facts-gap: 36 * px;
+    // How it is ridden stands before the figures.
+    out property <length> way-gap: 28 * px;
+    // Its name, which may be smaller than that where it is long.
+    out property <Spot> name: { x: left, y: 910 * px, size: Tokens.large };
+    out property <length> name-most: 964 * px;
+
+    // Other workouts: from one card to the next, and in a card the line, the reason for it and its name.
+    out property <length> card: 302.4 * px;
+    // A line that would go higher than there is room under the words has fewer pixels for one per cent.
+    out property <Box> card-line: { x: left, y: 682 * px, width: 252 * px, height: 66 * px };
+    out property <length> card-percent: 0.6 * px;
+    out property <length> reason: 658.6 * px;
+    out property <length> reason-gap: 8 * px;
+    out property <length> card-name: 780 * px;
+    // The names of two cards have 24 between them at least.
+    out property <length> card-name-most: 278 * px;
+    // Where a card can be pressed: from its line on, or from the reason over it.
+    out property <length> card-touch: 676 * px;
+    out property <length> card-touch-over: 640 * px;
+    out property <length> card-foot: 794 * px;
+    // In the library a card says how it is ridden, too.
+    out property <length> card-way: 806 * px;
+    out property <length> card-way-foot: 814 * px;
+    // The cards of the library and the words over them stand so much higher, for the sake of that line.
+    out property <length> strip-lift: 12 * px;
+    // The ring around a card when the keyboard is on their row: of one of today, and of one of the library.
+    out property <Box> card-ring: { x: 34 * px, y: 634 * px, width: 296 * px, height: 164 * px };
+    out property <length> card-ring-there: 674 * px;
+    out property <length> card-ring-foot: 816 * px;
+    // The highest point of a card there: its ink is 6 clear of the ring around a word.
+    out property <length> card-peak: self.words.y + self.words.height + Layout.key-ring + 6 * px + Tokens.wire / 2;
+
+    // Why this workout is in front. Looking for another one: how much has been found, and over the cards a row of words from the first of its ink to
+    // the last.
+    out property <Spot> found: { x: left, y: 596 * px, size: Tokens.note };
+    // How long it may be there without coming near the figures.
+    out property <length> reason-most: 780 * px;
+    // From how much has been found, at its widest, to the key that opens a file.
+    out property <length> open-gap: 28 * px;
+    out property <Box> words: { x: 60 * px, y: 632 * px, width: 1480 * px, height: 40 * px };
+    out property <length> word: 661.2 * px;
+    // The distances before "min" and after it, seen beside all others in the row.
+    out property <float> unit-gap: 0.4;
+    out property <float> kinds-gap: 2.2;
+
+    out property <length> keys: 838 * px;
+    out property <length> start-key: 1306 * px;
+    out property <length> others-key: 1040 * px;
+    // Between two keys at the foot.
+    out property <length> keys-gap: 16 * px;
+    // What there is to say of a file of the rider's own, under the keys, and how long it may be.
+    out property <Spot> said: { x: left, y: 957 * px, size: Tokens.note };
+    out property <length> said-most: 1512 * px;
+}
+
+// Files that are held over the window: how far the frame is from the sides of that, and what stands in it.
+export global FilesLayout {
+    property <length> px: Tokens.px;
+    out property <length> inset: 20 * px;
+    out property <Spot> what: { x: 64 * px, y: 880 * px, size: Tokens.large };
+    out property <Spot> which: { x: 64 * px, y: 930 * px, size: Tokens.note };
+}
+
+// Every place in the calendar. The day in hand and the keys stand where the first screen has the workout.
+export global CalendarLayout {
+    property <length> px: Tokens.px;
+    // The first of the days of a week, and the first cell; then from week to week.
+    out property <Spot> weekday: { x: 52 * px, y: 136 * px, size: Tokens.small };
+    out property <Box> cell: { x: 44 * px, y: 158 * px, width: 216 * px, height: 114 * px };
+    out property <length> row: 122 * px;
+    // In the first cell: the date and what follows it, the ring of today, and the line of a ride of two hours.
+    out property <Spot> date: { x: 52 * px, y: 179.1 * px, size: Tokens.small };
+    out property <length> date-gap: 8 * px;
+    // The keys that turn the page, in the row of the weekdays.
+    out property <Place> back: { x: 1468 * px, y: 109 * px };
+    out property <Place> on: { x: 1516 * px, y: 109 * px };
+    out property <Place> chevron: { x: 9 * px, y: 17 * px };
+    out property <length> chevron-aside: 1 * px;
+    out property <length> now: 172.55 * px;
+    out property <Box> line: { x: 52 * px, y: 185 * px, width: 200 * px, height: 75 * px };
+    // An effort stands out from its rest by so many weights of the line, or it is one with it.
+    out property <float> stand: 3;
+
+    out property <Spot> label: { x: 44 * px, y: 825.9 * px, size: Tokens.note };
+    out property <length> facts-gap: 36 * px;
+    out property <length> fact-gap: 10 * px;
+    out property <length> unit-gap: 7 * px;
+}
+
+// Every place on the summary of a ride. The line, the headline and the keys are where the first screen has them.
+export global SummaryLayout {
+    property <length> px: Tokens.px;
+    property <length> left: 44 * px;
+    property <length> right: 1556 * px;
+
+    // The heart rate, on the same time axis as the line above it, and where its wire is if there was none.
+    out property <Box> heart: { x: left, y: 566 * px, width: 1512 * px, height: 68.1 * px };
+    out property <length> heart-absent: 600 * px;
+    out property <Spot> numbers: { x: left, y: 684 * px, size: Tokens.note };
+    out property <Spot> numbers-right: { x: right, y: 684 * px, size: Tokens.note, right: true };
+    // The maximum heart rate behind the mean, if nobody has set it: from the unit of the mean to the question, from there to
+    // the number, from the number to its unit, the box around both, the keys from where the number begins, and the words
+    // under the question.
+    out property <length> ask-before: 28 * px;
+    out property <length> ask-number-gap: 16 * px;
+    out property <length> fact-unit-gap: 5 * px;
+    out property <length> ask-over: 29.2 * px;
+    out property <length> ask-height: 40 * px;
+    out property <length> ask-less: 120 * px;
+    out property <length> ask-more: 168 * px;
+    out property <length> ask-arm: 14 * px;
+    out property <length> ask-thick: 3 * px;
+    out property <length> ask-why: 712 * px;
+
+    // How hard it was: the top of the row, from the word to the plate of the first number, from the last plate to the word
+    // that says what the number means, and between the ink of two numbers. What did not go to plan has the right end of the
+    // same row, with the same distances.
+    out property <Spot> effort: { x: left, y: 761.2 * px, size: Tokens.note };
+    out property <length> efforts: 732 * px;
+    out property <length> effort-gap: 12 * px;
+    out property <length> efforts-gap: 30 * px;
+
+    out property <Spot> label: { x: left, y: 825.9 * px, size: Tokens.note };
+    out property <Spot> file: { x: right, y: 825.9 * px, size: Tokens.small, right: true };
+    // A line above that, on the row of the effort.
+    out property <Spot> trainer: { x: right, y: 761.2 * px, size: Tokens.small, right: true };
+    // The name of the ride and that of its file have so much between them, and the file no more than so much.
+    out property <length> file-before: 32 * px;
+    out property <length> file-most: 640 * px;
+}
+
+// Every place on the progress: two halves with the same rows.
+export global ProgressLayout {
+    property <length> px: Tokens.px;
+    // The graphs, on their rulers and as high as they may be.
+    out property <Box> best: { x: 44 * px, y: 432 * px, width: 732 * px, height: 392 * px };
+    out property <Box> heart: { x: 824 * px, y: 432 * px, width: 732 * px, height: 392 * px };
+    // The baselines: what it is, the figure, what is said of it, the names under the ruler and the note.
+    out property <length> label: 149.8 * px;
+    out property <length> figure: 240 * px;
+    out property <length> said: 288 * px;
+    out property <length> said-gap: 8 * px;
+    out property <length> names: 876 * px;
+    out property <length> note: 910 * px;
+    // A watt, if there is room for so much.
+    out property <length> watt: 1.12 * px;
+    // The mean of what the heart did, a beat, and how far a ride goes from the mean at most.
+    out property <length> middle: 590 * px;
+    out property <length> beat: 16 * px;
+    out property <length> beats-most: 150 * px;
+}
+
+// What is only on the screen on which the trainer wakes up. Everything else stands where the ride or its pause has it.
+export global LaunchLayout {
+    property <length> px: Tokens.px;
+    property <length> left: 44 * px;
+    property <length> right: 1556 * px;
+    // What is to be done, in two lines where the ride has the clock. What happens then stands where that says "Next".
+    out property <Spot> headline-over: { x: right, y: 116 * px, size: Tokens.large, right: true };
+    out property <Spot> headline: { x: right, y: 212 * px, size: Tokens.large, right: true };
+    // That this workout cannot be ridden is longer, and does not reach the rider in smaller letters.
+    out property <Spot> refused-over: { x: right, y: 146 * px, size: Tokens.mid, right: true };
+    out property <Spot> refused: { x: right, y: 212 * px, size: Tokens.mid, right: true };
+
+    // The way to where Bluetooth is switched on, or to the list of the trainers, and that to the simulator, which stands so
+    // much lower if both are there.
+    out property <length> small-key: 286 * px;
+    out property <length> small-keys: 48 * px;
+
+    // What the sensors do instead of measuring, over their wires.
+    out property <Spot> trainer-label: { x: left, y: 169.8 * px, size: Tokens.note };
+    out property <Spot> trainer: { x: left, y: 212 * px, size: Tokens.word };
+    out property <Spot> cadence-label: { x: left, y: 485.8 * px, size: Tokens.note };
+    out property <Spot> cadence: { x: left, y: 528 * px, size: Tokens.word };
+    out property <Spot> heart-label: { x: right, y: 485.8 * px, size: Tokens.note, right: true };
+    out property <Spot> heart: { x: right, y: 528 * px, size: Tokens.word, right: true };
+
+    // How long the name of a sensor may be there, and beside the word over the wire.
+    out property <length> name-most: 464 * px;
+    out property <length> name-most-beside: 340 * px;
+
+    // What the threshold power is, under it.
+    out property <Spot> note: { x: left, y: 370 * px, size: Tokens.note };
+    out property <Spot> later: { x: left, y: 406 * px, size: Tokens.note };
+}
+
+// Every place on the settings. The machine and all its rows stand lower than on the ride, as one piece, so that the row of
+// places passes over the head of the rider.
+export global SettingsLayout {
+    property <length> px: Tokens.px;
+    property <length> left: 44 * px;
+    property <length> right: 1556 * px;
+    out property <length> lower: 48 * px;
+    property <length> row-a: 260 * px;
+    property <length> row-b: 368 * px;
+    property <length> row-c: 576 * px;
+
+    // The sensors at the ends of their wires. The keys stand on the middle of the name, clear of the machine, with so much
+    // between them.
+    out property <Spot> trainer-label: { x: left, y: 217.8 * px, size: Tokens.note };
+    out property <Spot> trainer: { x: left, y: row-a, size: Tokens.word };
+    out property <Spot> cadence-label: { x: left, y: 533.8 * px, size: Tokens.note };
+    out property <Spot> cadence: { x: left, y: row-c, size: Tokens.word };
+    out property <Spot> heart-label: { x: right, y: 533.8 * px, size: Tokens.note, right: true };
+    out property <Spot> heart: { x: right, y: row-c, size: Tokens.word, right: true };
+    out property <length> keys-left: 508 * px;
+    out property <length> keys-right: 1092 * px;
+    out property <length> keys-gap: 8 * px;
+    out property <length> keys-upper: 226.9 * px;
+    out property <length> keys-lower: 542.9 * px;
+    // How long the name may be beside one key, and beside two.
+    out property <length> name-most: 330 * px;
+    out property <length> name-most-two: 244 * px;
+
+    // The two numbers with their keys, and the box around one that is typed.
+    out property <Spot> ftp-label: { x: left, y: 310.1 * px, size: Tokens.note };
+    out property <Spot> ftp: { x: left, y: row-b, size: Tokens.mid };
+    out property <length> ftp-less: 280 * px;
+    out property <length> ftp-more: 368 * px;
+    out property <Spot> max-heart-label: { x: right, y: 310.1 * px, size: Tokens.note, right: true };
+    out property <Spot> max-heart: { x: right, y: row-b, size: Tokens.mid, right: true };
+    out property <length> max-heart-less: 1116 * px;
+    out property <length> max-heart-more: 1204 * px;
+    // from the baseline of the number up to the keys, and to the box
+    out property <length> signs-over: 57 * px;
+    out property <length> number-over: 48 * px;
+    out property <length> number-height: 55 * px;
+    out property <length> number-beside: 8 * px;
+
+    // What answers nearby: a line of words and rows of names under the wire of the sensor. For the trainer they take the
+    // place of the threshold power.
+    out property <length> upper-words: 316 * px;
+    out property <length> upper-rows: 340 * px;
+    out property <Spot> lower-words: { x: right, y: 632 * px, size: Tokens.note, right: true };
+    out property <length> lower-rows: 656 * px;
+    out property <length> found-pitch: 56 * px;
+    out property <length> found-most: 312 * px;
+    out property <length> found-most-lower: 290 * px;
+    // Its value, where the keys are: the right edge of the column for the trainer and for the strap, the baseline in the row,
+    // and the distance to the unit.
+    out property <length> found-upper: keys-left;
+    out property <length> found-lower: 1215 * px;
+    out property <length> found-value: 33.1 * px;
+    out property <length> found-gap: 6 * px;
+
+    // Who rides, around this middle, and the row at the foot: the names of the switches, and their words.
+    out property <length> riders: 652 * px;
+    out property <length> riders-middle: 800 * px;
+    out property <Spot> tones: { x: left, y: 854 * px, size: Tokens.note };
+    out property <Spot> motions: { x: 245.6 * px, y: 854 * px, size: Tokens.note };
+    out property <Spot> full-screen: { x: 447.2 * px, y: 854 * px, size: Tokens.note };
+    // The first switch and the last one stand under cards of the first screen, and the others between them, all as far apart.
+    // Over the last one is the line on a newer version, and under it what that switch does.
+    out property <Spot> newer: { x: 648.8 * px, y: 854 * px, size: Tokens.note };
+    out property <Spot> news: { x: 648.8 * px, y: 796 * px, size: Tokens.note };
+    out property <Spot> newer-asks: { x: 648.8 * px, y: 943 * px, size: Tokens.small };
+    out property <Spot> files: { x: right, y: 854 * px, size: Tokens.note, right: true };
+    // Whose app it is, on the line of what the last switch does.
+    out property <Spot> maker: { x: left, y: 943 * px, size: Tokens.small };
+    out property <length> switches: 870 * px;
+    // Between the ink of two words that can be chosen.
+    out property <length> choices-gap: 40 * px;
+}
+
+// The plate that says that the trainer may still brake. It is as high as its lines: so far from its top to the first baseline
+// and from the last one to its foot, which is 24 over and under the ink.
+export global DoubtLayout {
+    property <length> px: Tokens.px;
+    out property <length> first: 50.2 * px;
+    out property <length> pitch: 48 * px;
+    out property <length> foot: 31.8 * px;
+}
+
+// Every place of the check of a trainer that no other screen has. On the bike it stands where the ride does, before that where
+// the launch does, and its keys are those of the pause and of the summary.
+export global CheckLayout {
+    property <length> px: Tokens.px;
+    property <length> left: 44 * px;
+    property <length> right: 1556 * px;
+
+    // What is said, in lines that are no longer than that: what to do, and in smaller letters what else there is to know. The
+    // second one stands so far under the last line of the first.
+    out property <Spot> said: { x: right, y: 272 * px, size: Tokens.word, right: true };
+    out property <length> said-pitch: 48 * px;
+    out property <length> said-most: 500 * px;
+    out property <Spot> more: { x: right, size: Tokens.note, right: true };
+    out property <length> more-pitch: 36 * px;
+    out property <length> more-under: 44 * px;
+    // The plate that says that the trainer may still brake, see `DoubtLayout`. What is said stands under it then.
+    out property <Box> plate: { x: 1052 * px, y: 244 * px, width: 504 * px };
+    out property <length> plate-beside: 22 * px;
+    out property <length> said-under-plate: 52 * px;
+    // Under the plate there is room for so many lines of what is said over the names of the parts.
+    out property <int> said-under-plate-lines: 2;
+    // How long the lines of that are before it begins, where it says what is to come.
+    out property <length> before-most: 540 * px;
+    // What of that is kept as one picture beside the rider. A headline is longer than the clock of the ride.
+    out property <Box> kept-right: { x: 900 * px, y: 26 * px, width: 670 * px, height: 526 * px };
+    // The row at the top says more than on a pause.
+    out property <Box> kept-testing: { x: 30 * px, y: 20 * px, width: 1140 * px, height: 56 * px };
+
+    // The plan, as high as its highest load. The names of the parts stand clear of it, and begin where the parts do.
+    out property <Box> plan: { x: left, y: 648 * px, width: 1512 * px, height: 280 * px };
+
+    // The result: what the trainer is called, how it is in one word, why, what every part has shown over its piece of the
+    // plan, and the last word. The why is shorter beside a plate, which stands lower here than on the ride.
+    out property <Spot> result-trainer: { x: left, y: 128 * px, size: Tokens.note };
+    out property <Spot> verdict: { x: left, y: 300 * px, size: Tokens.huge };
+    out property <Spot> why: { x: left, y: 392 * px, size: Tokens.word };
+    out property <length> why-pitch: 48 * px;
+    out property <length> why-most: 1240 * px;
+    out property <length> why-most-beside: 964 * px;
+    out property <length> result-plate: 342 * px;
+    // The names of the parts are clear of the foot of the plate, which is at 520.
+    out property <length> part-names: 568 * px;
+    out property <length> part-words: 596 * px;
+    out property <Box> result-plan: { x: left, y: 632 * px, width: 1512 * px, height: 120 * px };
+    // Why there is a report, in the middle between the ruler and the keys.
+    out property <Spot> note: { x: right, y: 815 * px, size: Tokens.note, right: true };
+    // Two lines of the last word stand higher than one.
+    out property <Spot> last: { x: left, y: 890 * px, size: Tokens.note };
+    out property <length> last-over: 862 * px;
+    out property <length> last-pitch: 36 * px;
+    out property <length> last-most: 640 * px;
+
+    // The report: its headline and what stands behind that, the keys at the right end of the row, and the text in columns.
+    out property <Spot> report-head: { x: left, y: 150 * px, size: Tokens.word };
+    out property <length> report-head-gap: 24 * px;
+    out property <length> copy: 122 * px;
+    out property <length> copy-gap: 8 * px;
+    out property <Spot> report: { x: left, y: 206 * px, size: Tokens.small };
+    out property <length> report-pitch: 24 * px;
+    out property <int> report-lines: 22;
+    out property <int> report-columns: 3;
+    out property <length> report-column: 518 * px;
+    out property <length> report-most: 476 * px;
+    // What does not fit into a line goes on so much farther in.
+    out property <length> report-indent: 16 * px;
+    out property <length> report-gap: 4 * px;
+    // What happens with it. Where the keys begin sooner, its lines end before them.
+    out property <Spot> sends: { x: left, y: 772 * px, size: Tokens.note };
+    out property <length> sends-pitch: 36 * px;
+    out property <length> sends-most: 880 * px;
+    // The right edge of the last key on the result and on the report.
+    out property <length> keys-right: right;
+
+    // The way here: on the screen on which the trainer wakes up, under the next step, and no part of it.
+    out property <length> entry: 352 * px;
+}

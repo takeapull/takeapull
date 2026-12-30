@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sweet Spot Delta 3 × 9</name>
+    <description>Three 9-minute blocks alternating 2 minutes just below and 1 minute just above sweet spot, for rhythm changes at a moderate cost.</description>
+    <sportType>bike</sportType>
+    <category>sweet_spot</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <SteadyState Duration="120" Power="0.86"/>
+        <SteadyState Duration="60" Power="0.95"/>
+        <Cooldown Duration="660" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

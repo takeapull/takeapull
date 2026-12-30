@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Wave 6 × 9</name>
+    <description>Six long swells that rise for 5 minutes and ease for 4, so the power is always moving but never leaves the endurance zone.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.45" PowerHigh="0.60"/>
+        <Warmup Duration="30" PowerLow="0.60" PowerHigh="0.60" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.60" PowerHigh="0.60"/>
+        <Warmup Duration="30" PowerLow="0.60" PowerHigh="0.60" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.60" PowerHigh="0.60"/>
+        <Ramp Duration="300" PowerLow="0.61" PowerHigh="0.71"/>
+        <Ramp Duration="240" PowerLow="0.71" PowerHigh="0.61"/>
+        <Ramp Duration="300" PowerLow="0.61" PowerHigh="0.71"/>
+        <Ramp Duration="240" PowerLow="0.71" PowerHigh="0.61"/>
+        <Ramp Duration="300" PowerLow="0.61" PowerHigh="0.71"/>
+        <Ramp Duration="240" PowerLow="0.71" PowerHigh="0.61"/>
+        <Ramp Duration="300" PowerLow="0.61" PowerHigh="0.71"/>
+        <Ramp Duration="240" PowerLow="0.71" PowerHigh="0.61"/>
+        <Ramp Duration="300" PowerLow="0.61" PowerHigh="0.71"/>
+        <Ramp Duration="240" PowerLow="0.71" PowerHigh="0.61"/>
+        <Ramp Duration="300" PowerLow="0.61" PowerHigh="0.71"/>
+        <Ramp Duration="240" PowerLow="0.71" PowerHigh="0.61"/>
+        <SteadyState Duration="300" Power="0.64"/>
+        <Cooldown Duration="360" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

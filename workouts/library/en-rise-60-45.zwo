@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Rise 45</name>
+    <description>A 45-minute climb through the endurance zone in five 9-minute levels, from 63 to 75 % of FTP, with every second level at a low cadence of 75 rpm.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.62"/>
+        <SteadyState Duration="540" Power="0.63"/>
+        <SteadyState Duration="540" Power="0.66" Cadence="75"/>
+        <SteadyState Duration="540" Power="0.69"/>
+        <SteadyState Duration="540" Power="0.72" Cadence="75"/>
+        <SteadyState Duration="540" Power="0.75"/>
+        <Cooldown Duration="300" PowerLow="0.65" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

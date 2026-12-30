@@ -1,0 +1,503 @@
+// The parts of which every screen is made. A part gets its place from the layout and its colour from whoever uses it.
+//
+// The window is drawn anew for every frame while the rider moves. What does not change from frame to frame is kept as a
+// picture (`cache-rendering-hint`): a line is then not laid out again, and neither is a large figure. Every such picture
+// costs a little in every frame too, so those that change seldom are put together into one with `Kept`.
+
+import { Ink, Tokens, Type } from "tokens.slint";
+import { Box, DoubtLayout, Place, Spot } from "layout.slint";
+
+// A line of any form, made in `src/path.rs`: the box that it fills, and the way of its middle in it.
+export struct Stroke {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+    commands: string,
+}
+
+export component Drawn {
+    in property <Stroke> stroke;
+    in property <color> colour;
+    in property <length> weight;
+    in property <bool> round: true;
+    // Whether it stays as it is for many frames.
+    in property <bool> kept: true;
+    x: root.stroke.x;
+    y: root.stroke.y;
+    width: root.stroke.width;
+    height: root.stroke.height;
+    Rectangle {
+        cache-rendering-hint: root.kept;
+        Path {
+            fit: preserve;
+            commands: root.stroke.commands;
+            stroke: root.colour;
+            stroke-width: root.weight;
+            stroke-line-cap: root.round ? LineCap.round : LineCap.butt;
+            stroke-line-join: LineJoin.round;
+        }
+    }
+}
+
+// A shape of any form, made like a line.
+export component Filled {
+    in property <Stroke> shape;
+    in property <color> colour;
+    in property <bool> kept: true;
+    x: root.shape.x;
+    y: root.shape.y;
+    width: root.shape.width;
+    height: root.shape.height;
+    Rectangle {
+        cache-rendering-hint: root.kept;
+        Path {
+            fit: preserve;
+            commands: root.shape.commands;
+            fill: root.colour;
+        }
+    }
+}
+
+// The marks of the time under a line.
+export component Ruler {
+    in property <Stroke> short;
+    in property <Stroke> long;
+    in property <bool> kept: true;
+    x: 0;
+    y: 0;
+    Drawn {
+        stroke: root.short;
+        colour: Tokens.quiet;
+        weight: Tokens.tick;
+        kept: root.kept;
+    }
+    Drawn {
+        stroke: root.long;
+        colour: Tokens.ivory;
+        weight: Tokens.tick;
+        kept: root.kept;
+    }
+}
+
+// Everything in a part of the screen as one picture. It is made again when something in it changes, from the pictures of
+// what has not changed. Children have the same places as outside.
+export component Kept {
+    in property <Box> area;
+    // on whole pixels of the screen, so that it is sharp
+    x: floor(root.area.x / 1phx) * 1phx;
+    y: floor(root.area.y / 1phx) * 1phx;
+    width: ceil(root.area.width / 1phx) * 1phx;
+    height: ceil(root.area.height / 1phx) * 1phx;
+    Rectangle {
+        cache-rendering-hint: true;
+        // makes the picture as large as the area and no larger
+        Rectangle {
+            clip: true;
+            Rectangle {
+                x: -root.x;
+                y: -root.y;
+                @children
+            }
+        }
+    }
+}
+
+// The part of a line to the right of `cut`.
+export component DrawnFrom inherits Rectangle {
+    in property <Stroke> stroke;
+    in property <length> cut;
+    in property <color> colour;
+    in property <length> weight;
+    property <length> gone: clamp(root.cut - root.stroke.x, 0px, root.stroke.width);
+    x: root.stroke.x + root.gone;
+    y: root.stroke.y;
+    width: root.stroke.width - root.gone;
+    height: root.stroke.height;
+    clip: true;
+    Drawn {
+        stroke: { x: -root.gone, width: root.stroke.width, height: root.stroke.height, commands: root.stroke.commands };
+        colour: root.colour;
+        weight: root.weight;
+    }
+}
+
+export component Dot {
+    in property <Place> place;
+    in property <length> size;
+    in property <color> colour;
+    x: root.place.x - root.width / 2;
+    y: root.place.y - root.height / 2;
+    width: root.size;
+    height: root.size;
+    Rectangle {
+        border-radius: self.width / 2;
+        background: root.colour;
+    }
+}
+
+// A ring, with a dot in it or not, on cleared ground.
+export component Ring {
+    in property <Place> place;
+    in property <length> size: Tokens.ring;
+    in property <length> dot;
+    in property <length> weight: Tokens.wire;
+    in property <color> colour;
+    x: root.place.x;
+    y: root.place.y;
+    width: 0;
+    height: 0;
+    Dot {
+        size: root.size + 2 * Tokens.moat;
+        colour: Tokens.ground;
+    }
+    Rectangle {
+        x: -self.width / 2;
+        y: -self.height / 2;
+        width: root.size;
+        height: root.size;
+        border-radius: self.width / 2;
+        border-width: root.weight;
+        border-color: root.colour;
+    }
+    if root.dot > 0: Dot {
+        size: root.dot;
+        colour: root.colour;
+    }
+}
+
+// A figure as an empty outline: its box, its edge, and all of the box that is not the figure.
+export struct Hollow {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+    edge: string,
+    around: string,
+}
+
+// Slint draws a line to both sides of its way. So this one is twice as wide, and what is outside of the figure is covered
+// again: the outline lies inside, and its outer edge is that of the figure.
+export component HollowFigure {
+    in property <Hollow> hollow;
+    in property <color> colour;
+    x: root.hollow.x;
+    y: root.hollow.y;
+    width: root.hollow.width;
+    height: root.hollow.height;
+    Rectangle {
+        cache-rendering-hint: true;
+        Path {
+            fit: preserve;
+            commands: root.hollow.edge;
+            stroke: root.colour;
+            stroke-width: 2 * Tokens.hollow;
+            stroke-line-join: LineJoin.miter;
+        }
+        Path {
+            fit: preserve;
+            commands: root.hollow.around;
+            fill: Tokens.ground;
+            fill-rule: evenodd;
+        }
+    }
+}
+
+// Words or figures on a baseline, from their left edge or as far as their right one.
+export component Letters {
+    in property <length> edge;
+    in property <length> base;
+    in property <length> size: Tokens.note;
+    in property <bool> right;
+    // The edge is that of the box on the left, for what follows another text.
+    in property <bool> boxed;
+    in property <string> text;
+    in property <color> colour: Tokens.ivory;
+    in property <int> weight: Tokens.book;
+    // It has its place, and something else is drawn there.
+    in property <bool> absent;
+    property <Ink> ink: Type.ink(root.text, root.weight);
+    // From the left of the box to where the ink begins and to where it ends. In a row the next text begins, with its box,
+    // at a distance from the end of the ink.
+    out property <length> lead: root.ink.left * root.size;
+    out property <length> reach: min(text.preferred-width, root.ink.width * root.size) - root.ink.right * root.size;
+    // Where the ink ends on the screen, for what follows it.
+    out property <length> end: root.right ? root.edge : (root.boxed ? root.edge : root.edge - root.lead) + root.reach;
+    // on whole pixels of the screen, so that it is sharp
+    x: round((root.right ? root.edge - root.reach : root.boxed ? root.edge : root.edge - root.lead) / 1phx) * 1phx;
+    y: (round(root.base / 1phx) - round(text.font-metrics.ascent / 1phx)) * 1phx;
+    width: text.preferred-width;
+    height: text.preferred-height;
+    Rectangle {
+        cache-rendering-hint: true;
+        visible: !root.absent;
+        text := Text {
+            text: root.text;
+            color: root.colour;
+            font-family: Tokens.family;
+            font-size: root.size;
+            font-weight: root.weight;
+        }
+    }
+}
+
+export component Word inherits Letters {
+    in property <Spot> spot;
+    edge: root.spot.x;
+    base: root.spot.y;
+    size: root.spot.size;
+    right: root.spot.right;
+}
+
+// A number or a word under a ruler, and where its ink begins.
+export struct RulerName {
+    text: string,
+    edge: length,
+}
+
+// The ruler under a workout: a tick for every minute, the baseline of the numbers, and how long all is.
+export struct Minutes {
+    ticks: Stroke,
+    base: length,
+    numbers: [RulerName],
+    last: RulerName,
+}
+
+export component MinuteNumbers {
+    in property <Minutes> own;
+    x: 0;
+    y: 0;
+    for number in root.own.numbers: Letters {
+        edge: number.edge;
+        base: root.own.base;
+        text: number.text;
+        colour: Tokens.quiet;
+    }
+    Letters {
+        edge: root.own.last.edge;
+        base: root.own.base;
+        text: root.own.last.text;
+        weight: Tokens.bold;
+    }
+}
+
+export component MinuteRuler {
+    in property <Minutes> own;
+    x: 0;
+    y: 0;
+    Drawn {
+        stroke: root.own.ticks;
+        colour: Tokens.quiet;
+        weight: Tokens.tick;
+    }
+    MinuteNumbers { own: root.own; }
+}
+
+// A figure with its unit, on one baseline.
+export component Value {
+    // The spot is that of the middle.
+    in property <bool> centred;
+    in property <Spot> spot;
+    in property <string> text;
+    in property <string> unit;
+    in property <length> unit-size: Tokens.word;
+    in property <length> gap;
+    in property <color> colour;
+    in property <color> unit-colour: Tokens.quiet;
+    in property <int> weight: Tokens.bold;
+    // Only its unit is drawn.
+    in property <bool> absent;
+    // From the left of its box to the end of its ink.
+    out property <length> reach: root.unit == "" ? figure.reach : figure.reach + root.gap + unit.reach;
+    property <length> left: root.centred ? root.spot.x - (root.reach - figure.lead) / 2 : root.spot.x;
+    x: 0;
+    y: 0;
+    figure := Letters {
+        edge: root.spot.right ? root.spot.x - (root.unit == "" ? 0px : unit.reach + root.gap) : root.left;
+        base: root.spot.y;
+        size: root.spot.size;
+        right: root.spot.right;
+        text: root.text;
+        colour: root.colour;
+        weight: root.weight;
+        absent: root.absent;
+    }
+    unit := Letters {
+        edge: root.spot.right ? root.spot.x : root.left - figure.lead + figure.reach + root.gap;
+        base: root.spot.y;
+        size: root.unit-size;
+        right: root.spot.right;
+        boxed: true;
+        text: root.unit;
+        colour: root.unit-colour;
+    }
+}
+
+// The name of a value, the value and its unit, as far as an edge on the right.
+export component Fact {
+    in property <Spot> spot;
+    // Another edge than that of the spot.
+    in property <length> edge: root.spot.x;
+    in property <string> name;
+    in property <string> text;
+    in property <string> unit;
+    in property <length> gap;
+    in property <length> unit-gap;
+    // What it takes of the row.
+    out property <length> reach: name.reach + root.gap + value.reach;
+    x: 0;
+    y: 0;
+    value := Value {
+        spot: { x: root.edge, y: root.spot.y, size: root.spot.size, right: true };
+        text: root.text;
+        unit: root.unit;
+        unit-size: root.spot.size;
+        gap: root.unit-gap;
+        colour: Tokens.ivory;
+    }
+    name := Letters {
+        edge: root.edge - value.reach - root.gap;
+        base: root.spot.y;
+        size: root.spot.size;
+        right: true;
+        text: root.name;
+        colour: Tokens.label;
+    }
+}
+
+// What follows another text in a row, with a point between them or not. Without a text it takes no room.
+export component Next {
+    // The end of the ink before it, and how much is free after that.
+    in property <length> after;
+    in property <length> gap;
+    in property <length> base;
+    in property <length> size: Tokens.note;
+    in property <string> text;
+    in property <int> weight: Tokens.book;
+    in property <color> colour: Tokens.quiet;
+    in property <bool> point;
+    out property <length> end: root.text == "" ? root.after : own.end;
+    x: 0;
+    y: 0;
+    point := Letters {
+        edge: root.after + root.gap;
+        base: root.base;
+        size: root.size;
+        boxed: true;
+        text: root.point && root.text != "" ? "·" : "";
+        colour: Tokens.quiet;
+    }
+    own := Letters {
+        edge: root.after + root.gap + (root.point ? point.reach + root.gap : 0px);
+        base: root.base;
+        size: root.size;
+        boxed: true;
+        text: root.text;
+        weight: root.weight;
+        colour: root.colour;
+    }
+}
+
+// A wire as it is now.
+export struct Wire {
+    line: Stroke,
+    // Nothing comes from the sensor any more.
+    cut: bool,
+    // Where the sensor sits.
+    sensor: Place,
+}
+
+export enum Quantity {
+    power,
+    cadence,
+    heart,
+}
+
+// The dot of a reading on its way along the wire of this quantity.
+export struct Bead {
+    at: Place,
+    of: Quantity,
+}
+
+export component WireLine {
+    in property <Wire> wire;
+    in property <color> colour;
+    // Whether the sensor stands still.
+    in property <bool> kept: true;
+    x: 0;
+    y: 0;
+    Drawn {
+        stroke: root.wire.line;
+        colour: root.wire.cut ? Tokens.absent : root.colour;
+        weight: Tokens.wire;
+        round: false;
+        kept: root.kept;
+    }
+    Ring {
+        place: root.wire.sensor;
+        colour: root.wire.cut ? Tokens.quiet : root.colour;
+    }
+}
+
+export component BeadDot {
+    in property <Bead> bead;
+    x: 0;
+    y: 0;
+    Dot {
+        place: root.bead.at;
+        size: Tokens.bead + 2 * Tokens.bead-moat;
+        colour: Tokens.ground;
+    }
+    Dot {
+        place: root.bead.at;
+        size: Tokens.bead;
+        colour: root.bead.of == Quantity.power ? Tokens.power : root.bead.of == Quantity.cadence ? Tokens.cadence : Tokens.heart;
+    }
+}
+
+// A text in lines, the first one on the baseline of the spot.
+export component Lines {
+    in property <[string]> lines;
+    in property <Spot> spot;
+    in property <length> pitch;
+    in property <int> weight: Tokens.book;
+    in property <color> colour: Tokens.ivory;
+    x: 0;
+    y: 0;
+    for line[i] in root.lines: Letters {
+        edge: root.spot.x;
+        base: root.spot.y + i * root.pitch;
+        size: root.spot.size;
+        right: root.spot.right;
+        text: line;
+        weight: root.weight;
+        colour: root.colour;
+    }
+}
+
+// That the trainer may still brake, on a plate as high as its lines. Without a line there is none.
+export component Doubt {
+    in property <[string]> lines;
+    in property <Box> area;
+    // From either side of the plate to the words.
+    in property <length> beside;
+    out property <length> foot: root.area.y + plate.height;
+    x: 0;
+    y: 0;
+    plate := Rectangle {
+        x: root.area.x;
+        y: root.area.y;
+        width: root.area.width;
+        height: DoubtLayout.first + (root.lines.length - 1) * DoubtLayout.pitch + DoubtLayout.foot;
+        visible: root.lines.length > 0;
+        border-radius: Tokens.plate;
+        background: Tokens.ivory;
+    }
+    Lines {
+        lines: root.lines;
+        spot: { x: root.area.x + root.beside, y: root.area.y + DoubtLayout.first, size: Tokens.word };
+        pitch: DoubtLayout.pitch;
+        weight: Tokens.bold;
+        colour: Tokens.ground;
+    }
+}

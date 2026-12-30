@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Threshold Delta 3 × 6</name>
+    <description>Three short over-unders of 2 minutes at 93 % and 1 minute at 102 % of FTP, a first taste of riding either side of threshold.</description>
+    <sportType>bike</sportType>
+    <category>threshold</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="120" Power="0.93"/>
+        <SteadyState Duration="60" Power="1.02"/>
+        <SteadyState Duration="120" Power="0.93"/>
+        <SteadyState Duration="60" Power="1.02"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="120" Power="0.93"/>
+        <SteadyState Duration="60" Power="1.02"/>
+        <SteadyState Duration="120" Power="0.93"/>
+        <SteadyState Duration="60" Power="1.02"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="120" Power="0.93"/>
+        <SteadyState Duration="60" Power="1.02"/>
+        <SteadyState Duration="120" Power="0.93"/>
+        <SteadyState Duration="60" Power="1.02"/>
+        <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

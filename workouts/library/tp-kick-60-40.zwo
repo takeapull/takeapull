@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Kick 40</name>
+    <description>Forty minutes of steady tempo with a 30-second surge just above FTP every 8 minutes, to practise settling back into pace after an acceleration.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.72"/>
+        <SteadyState Duration="450" Power="0.78"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="450" Power="0.78"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="450" Power="0.78"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="450" Power="0.78"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <SteadyState Duration="450" Power="0.78"/>
+        <SteadyState Duration="30" Power="1.03"/>
+        <Cooldown Duration="600" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

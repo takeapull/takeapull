@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Anaerobic Pull 8 × 30s</name>
+    <description>Eight 30-second efforts at 140 % of FTP with four minutes easy after each, a gentle anaerobic hour.</description>
+    <sportType>bike</sportType>
+    <category>anaerobic</category>
+    <workout>
+        <Warmup Duration="900" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="7" OnDuration="30" OnPower="1.40" OffDuration="240" OffPower="0.50"/>
+        <SteadyState Duration="30" Power="1.40"/>
+        <Cooldown Duration="780" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

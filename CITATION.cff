@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use Take a Pull, its 3D models or its motion research in your work, please cite it like this."
+title: "Take a Pull"
+abstract: "An open-source, local-first app for structured training on smart trainers, with 3D models of riders and research on how people move on a bike."
+type: software
+authors:
+  - family-names: "Chuguevskiy"
+    given-names: "Nikita"
+    website: "https://github.com/nchuguevskiy"
+repository-code: "https://github.com/takeapull/takeapull"
+license: GPL-3.0-or-later
+keywords:
+  - cycling
+  - smart trainer
+  - structured training
+  - motion of cyclists
+references:
+  - type: data
+    notes: "The motion research in research/ is derived from this dataset."
+    title: "Dataset of Motion Capture of Cyclists"
+    authors:
+      - family-names: "Kyriakou"
+        given-names: "Panayiotis"
+      - family-names: "Chrysanthou"
+        given-names: "Yiorgos"
+      - family-names: "Kyriakou"
+        given-names: "Marios"
+    year: 2024
+    doi: "10.5281/zenodo.10668611"
+    license: CC-BY-4.0

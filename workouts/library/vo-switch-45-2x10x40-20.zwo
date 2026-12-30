@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>VO2 Max Switch 2 × 10 × 40/20</name>
+    <description>Two 10-minute sets of 40 seconds on and 20 off, where the short recoveries make the work add up quickly.</description>
+    <sportType>bike</sportType>
+    <category>vo2max</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="20" PowerLow="1.05" PowerHigh="1.05"/>
+        <Warmup Duration="100" PowerLow="0.70" PowerHigh="0.70"/>
+        <IntervalsT Repeat="10" OnDuration="40" OnPower="1.12" OffDuration="20" OffPower="0.50"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="10" OnDuration="40" OnPower="1.12" OffDuration="20" OffPower="0.50"/>
+        <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

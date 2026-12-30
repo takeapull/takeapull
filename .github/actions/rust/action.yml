@@ -1,0 +1,38 @@
+# The Rust of ci.yml and release.yml. The version is here and nowhere else, so that a new Rust with new lints turns no run
+# red by itself.
+#
+# To raise it: write the new number below. Then, with the same number, run on your own computer
+#   rustup toolchain install 1.101.0 --profile minimal --component rustfmt,clippy
+#   cargo +1.101.0 clippy --workspace --all-targets -- -D warnings
+#   cargo +1.101.0 test --workspace
+# and push the number together with what these made you change.
+#
+# rust-toolchain.toml stays at "stable": whoever builds the app takes the Rust that he has. guide.yml does not come here
+# either, because it follows the page.
+name: Rust
+description: Installs the one version of Rust that the workflows use
+inputs:
+  components:
+    description: What is needed besides the compiler, such as "rustfmt, clippy"
+    default: ""
+  targets:
+    description: Systems to build for besides the one that this runs on
+    default: ""
+runs:
+  using: composite
+  steps:
+    - id: version
+      shell: bash
+      run: echo "is=1.101.0" >> "$GITHUB_OUTPUT"
+    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+      with:
+        toolchain: ${{ steps.version.outputs.is }}
+        components: ${{ inputs.components }}
+        targets: ${{ inputs.targets }}
+    # Otherwise rust-toolchain.toml would choose, and install the newest one after all.
+    - shell: bash
+      env:
+        VERSION: ${{ steps.version.outputs.is }}
+      run: |
+        echo "RUSTUP_TOOLCHAIN=$VERSION" >> "$GITHUB_ENV"
+        RUSTUP_TOOLCHAIN=$VERSION rustc --version

@@ -1,0 +1,15 @@
+# What stays with you
+
+**Your rides, your settings and your plan stay on your disk, all of them.** There is no account, no telemetry, no crash report and no server of ours. [building.md](building.md#updating-and-removing) says in which folder they are, and how to remove them.
+
+**A trainer that brakes, or may still do so, is written down there too.** As long as the app has a load on it, and after that if it did not confirm that it let go, `doubt.json` keeps the Bluetooth id by which your computer knows it, and two times: since when, and when the ride ended. So the app can warn you if you close it and open it again, or if it was cut off in the middle of a ride. The file goes when the trainer has let go, or when you say after a test that the pedals turn freely. An hour after the ride nothing uses it any more, and the next start removes it. If the app was cut off, that is an hour after the next start, and after a day there is no warning at all. The empty file `doubt.lock` beside it stays: by its lock a second program sees that the first one is still riding. Neither leaves your disk.
+
+**One question goes out by itself, and only after you have said yes:** is there a newer version? The app asks you first, and until you answer nobody is asked. After a yes the window asks GitHub once a day at most and never during a ride; the command line never asks. GitHub sees your internet address, as with any page you open, and has [its own rules](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for that. Nothing about you, your trainer or your rides goes along: [the whole request](design.md#a-newer-version). To change your answer: *Settings*, "Look for new versions".
+
+**A trainer report goes out only if you send it.** After a test the app can show you the whole report, and "Send nothing" leaves it at that: the window writes no copy to your disk, and your settings keep only whether this trainer has passed it. The key beside it opens our form on GitHub in your browser. An address is sent as soon as it is opened, so from that moment GitHub has what is in it. That is the whole report as long as the address has no more than 6,000 characters, on Windows 2,000. If it would be longer, only make, model and result are in it, and the report goes to your clipboard for you to paste. It is public once you submit the form, like every issue, under the name of your GitHub account. `takeapull check` in a terminal does the same with Enter and `n`, and writes the report to your disk as well. The report of a simulated trainer cannot be sent. [What it holds, and what not](test-your-trainer.md#what-is-in-the-report).
+
+**Your name stands in the table of trainers** only if you give us one in the form. To have it taken out, open [an issue](https://github.com/takeapull/takeapull/issues). Older versions of the table, and copies that others made, can still show it.
+
+**No ride is donated today.** The app cannot do it yet, and nothing is collected for it. [What is planned](dataset.md#what-is-taken-out-on-the-device) is open to read.
+
+A question that is not for everybody goes [to us in private](../SECURITY.md).

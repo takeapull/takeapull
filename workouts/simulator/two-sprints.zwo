@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What the simulator of Take a Pull rides first, written by hand. It is not in the open library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Two sprints</name>
+    <description>Five minutes to see what a ride looks like: half a minute easy, a sprint out of the saddle, a rest, and one more sprint that is longer and harder.</description>
+    <sportType>bike</sportType>
+    <category>sprint</category>
+    <workout>
+        <Warmup Duration="30" PowerLow="0.65" PowerHigh="0.65"/>
+        <SteadyState Duration="15" Power="1.60"/>
+        <SteadyState Duration="30" Power="0.45"/>
+        <SteadyState Duration="45" Power="0.65"/>
+        <SteadyState Duration="45" Power="0.50"/>
+        <SteadyState Duration="30" Power="0.90"/>
+        <SteadyState Duration="20" Power="1.80"/>
+        <Cooldown Duration="85" PowerLow="0.58" PowerHigh="0.58"/>
+    </workout>
+</workout_file>

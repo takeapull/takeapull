@@ -1,0 +1,536 @@
+// The check of a trainer in three guided minutes: before it, on the bike, the questions after it, the result and the report.
+// `src/check` fills it, and `src/screen.rs` what it has in common with the ride.
+
+import { Tokens } from "tokens.slint";
+import { CheckLayout, FirstLayout, LaunchLayout, Layout, SettingsLayout, Spot, Place } from "layout.slint";
+import { BeadDot, Doubt, Drawn, DrawnFrom, Kept, Letters, Lines, Next, Ring, Ruler, Stroke, Value, WireLine, Word } from "parts.slint";
+import { KeyPad, Kind, SmallKey } from "keys.slint";
+import { Number, NumberView } from "number.slint";
+import { Reading, Rider, Riding } from "ride.slint";
+import { Lockup } from "top.slint";
+import { Stands } from "pause.slint";
+import { Anew } from "anew.slint";
+
+export enum CheckPage {
+    before,
+    ride,
+    // A question after the ride, with the rider still on the bike.
+    question,
+    result,
+    report,
+}
+
+// The keys on the keyboard that the screens beside the ride have.
+export enum CheckShortcut {
+    enter,
+    escape,
+    y,
+    n,
+    r,
+}
+
+// The name of a part of the check, where that begins.
+export struct CheckPart {
+    text: string,
+    left: length,
+    // The one that is ridden now, and on the result one that the trainer did.
+    bright: bool,
+    // What it has shown, on the result, and whether that is to be read: not where all is well or nothing was tried.
+    showed: string,
+    tells: bool,
+}
+
+export struct CheckKey {
+    text: string,
+    shortcut: string,
+    kind: Kind,
+    left: length,
+    width: length,
+    // Its click is none before the pointer has moved on this page.
+    careful: bool,
+}
+
+// A line of the report: what it is about, if it says so, and the rest of it.
+export struct ReportLine {
+    key: string,
+    text: string,
+    left: length,
+    base: length,
+}
+
+export global Check {
+    in property <CheckPage> page;
+    // The rider is on the bike, so nobody leaves the app by a slip.
+    out property <bool> rides: root.page == CheckPage.ride || root.page == CheckPage.question;
+
+    // What to do, in one line or in two, and what there is to say of it. `doubt` stands on a plate: the trainer may still brake.
+    in property <string> over;
+    in property <string> under;
+    in property <[string]> said;
+    in property <[string]> more;
+    in property <[string]> doubt;
+
+    // Which part it is and how long it still is. Nothing if nobody can say.
+    in property <string> part;
+    in property <string> left;
+    // The rhythm to reach. Mostly there is none.
+    in property <string> aim;
+    in property <string> rhythm: "Cadence";
+    in property <string> rhythm-unit: "rpm";
+    // What any key does.
+    in property <string> way;
+
+    in property <[CheckPart]> parts;
+    in property <Stroke> plan;
+    in property <Stroke> short-ticks;
+    in property <Stroke> long-ticks;
+    in property <length> weight;
+    in property <Place> now;
+    // The upright line through "now", as if that were at 0.
+    in property <Stroke> dashes;
+    // What the trainer did of the plan, on the result. There `plan` is the rest of it.
+    in property <Stroke> done;
+
+    // What the trainer is called. Nothing on the simulator.
+    in property <string> trainer;
+    in property <string> easy;
+    in property <string> highest;
+    in property <string> highest-for;
+
+    in property <string> verdict;
+    in property <[string]> why;
+    in property <[string]> last;
+    in property <string> note;
+
+    in property <[ReportLine]> report;
+    // Which page of it this is, if it has more than one, and whether there is one before it.
+    in property <string> which;
+    in property <bool> turns-back;
+    in property <[string]> sends;
+
+    in property <[CheckKey]> keys;
+    // The key at this place of them, or the one with this key on the keyboard.
+    callback press(int);
+    callback by-key(CheckShortcut);
+    // Any key or a click on the ride.
+    callback stop();
+    callback copy();
+    callback turn-back();
+}
+
+// That the trainer may still brake.
+component Plate inherits Doubt {
+    in property <length> top: CheckLayout.plate.y;
+    lines: Check.doubt;
+    area: { x: CheckLayout.plate.x, y: root.top, width: CheckLayout.plate.width };
+    beside: CheckLayout.plate-beside;
+}
+
+// What there is to say of what to do, and under it in smaller letters what else there is to know.
+component Said {
+    in property <Spot> spot;
+    x: 0;
+    y: 0;
+    Lines {
+        lines: Check.said;
+        spot: root.spot;
+        pitch: CheckLayout.said-pitch;
+    }
+    Lines {
+        lines: Check.more;
+        spot: { x: root.spot.x, y: root.spot.y + (Check.said.length - 1) * CheckLayout.said-pitch + CheckLayout.more-under, size: CheckLayout.more.size, right: root.spot.right };
+        pitch: CheckLayout.more-pitch;
+        colour: Tokens.label;
+    }
+}
+
+// What to do. It stands where the ride has the clock and the next step.
+component Advice {
+    x: 0;
+    y: 0;
+    Word {
+        spot: LaunchLayout.headline-over;
+        text: Check.over;
+        weight: Tokens.bold;
+    }
+    Word {
+        spot: LaunchLayout.headline;
+        text: Check.under;
+        weight: Tokens.bold;
+    }
+    plate := Plate { }
+    Said {
+        spot: { x: CheckLayout.said.x, y: Check.doubt.length > 0 ? plate.foot + CheckLayout.said-under-plate : CheckLayout.said.y, size: CheckLayout.said.size, right: true };
+    }
+}
+
+// The names of the parts over the plan.
+component Parts {
+    in property <length> base: Layout.words.y;
+    x: 0;
+    y: 0;
+    for part in Check.parts: Letters {
+        edge: part.left;
+        base: root.base;
+        text: part.text;
+        weight: part.bright ? Tokens.bold : Tokens.book;
+        colour: part.bright ? Tokens.ivory : Tokens.label;
+    }
+}
+
+component Keys {
+    in property <length> top;
+    x: 0;
+    y: 0;
+    for key[i] in Check.keys: KeyPad {
+        x: key.left;
+        y: root.top;
+        width: key.width;
+        kind: key.kind;
+        text: key.text;
+        shortcut: key.shortcut;
+        careful: key.careful;
+        done => { Check.press(i); }
+    }
+}
+
+// The rider, the wire of the rhythm and its dots.
+component Cyclist {
+    x: 0;
+    y: 0;
+    Rider { }
+    Kept {
+        area: Layout.kept-wires;
+        WireLine {
+            wire: Riding.cadence-wire;
+            colour: Tokens.cadence;
+        }
+    }
+}
+
+component Rhythm inherits Reading {
+    name: Check.rhythm;
+    unit: Check.rhythm-unit;
+    figure: Riding.cadence;
+    colour: Tokens.cadence;
+    label-spot: Layout.cadence-label;
+    spot: Layout.cadence;
+    silent-spot: Layout.cadence-silent;
+}
+
+// How long the part still is. Nothing where nobody can say.
+component Left {
+    in property <Spot> spot;
+    x: 0;
+    y: 0;
+    if Check.left != "": Value {
+        spot: root.spot;
+        text: Check.left;
+        unit: "left";
+        gap: Layout.unit-gap;
+        colour: Tokens.ivory;
+    }
+}
+
+// The rhythm to reach.
+component Aim {
+    in property <Spot> label-spot;
+    in property <Spot> spot;
+    x: 0;
+    y: 0;
+    if Check.aim != "": Word {
+        spot: root.label-spot;
+        text: "At least";
+        colour: Tokens.label;
+    }
+    if Check.aim != "": Value {
+        spot: root.spot;
+        text: Check.aim;
+        unit: Check.rhythm-unit;
+        unit-size: Tokens.note;
+        gap: Layout.small-unit-gap;
+        colour: Tokens.ivory;
+    }
+}
+
+component Dots {
+    x: 0;
+    y: 0;
+    for bead in Riding.beads: BeadDot {
+        bead: bead;
+    }
+}
+
+// As the launch with a trainer that is awake.
+component Before {
+    x: 0;
+    y: 0;
+    // the rider is where it would say more
+    Lockup { mute: true; }
+    Drawn {
+        stroke: Check.plan;
+        colour: Tokens.power;
+        weight: Check.weight;
+    }
+    Ruler {
+        short: Check.short-ticks;
+        long: Check.long-ticks;
+    }
+    Cyclist { }
+    if Check.trainer != "": Word {
+        spot: LaunchLayout.trainer-label;
+        text: "Trainer";
+        colour: Tokens.label;
+    }
+    if Check.trainer != "": Word {
+        spot: LaunchLayout.trainer;
+        text: Check.trainer;
+        weight: Tokens.bold;
+    }
+    NumberView {
+        name: "Easy for you";
+        text: Check.easy;
+        unit: "W";
+        number: Number.easy;
+        label-spot: Layout.target-label;
+        spot: Layout.target;
+        less: SettingsLayout.ftp-less;
+        more: SettingsLayout.ftp-more;
+    }
+    will := Word {
+        spot: LaunchLayout.note;
+        text: "The highest will be";
+        colour: Tokens.label;
+    }
+    highest := Letters {
+        edge: will.end + Layout.time-gap;
+        base: LaunchLayout.note.y;
+        boxed: true;
+        text: Check.highest;
+    }
+    Letters {
+        edge: highest.end;
+        base: LaunchLayout.note.y;
+        boxed: true;
+        text: Check.highest-for;
+        colour: Tokens.label;
+    }
+    Rhythm { }
+    Advice { }
+    Parts { }
+    Keys { top: Layout.keys; }
+    Dots { }
+}
+
+// Which part it is and how long still where the ride has the power, and what to do on the right.
+component Straight {
+    x: 0;
+    y: 0;
+    Kept {
+        area: Layout.kept-left;
+        Word {
+            spot: Layout.power-label;
+            text: Check.part;
+            colour: Tokens.label;
+        }
+        Left {
+            spot: Layout.power;
+        }
+        Aim {
+            label-spot: Layout.target-label;
+            spot: Layout.target;
+        }
+        Rhythm {
+            trace: Riding.cadence-trace;
+        }
+    }
+    Kept {
+        area: CheckLayout.kept-right;
+        Advice { }
+    }
+}
+
+// On the bike, and for the questions after that.
+component OnTheBike {
+    // Nothing goes on any more once there is a question.
+    property <bool> goes-on: Check.page == CheckPage.ride;
+    x: 0;
+    y: 0;
+    Kept {
+        area: Layout.kept-workout;
+        if root.goes-on: Drawn {
+            stroke: Check.dashes;
+            x: Check.now.x + Check.dashes.x;
+            colour: Tokens.quiet;
+            weight: Tokens.wire;
+            round: false;
+        }
+        Drawn {
+            stroke: Check.plan;
+            colour: Tokens.absent;
+            weight: Check.weight;
+        }
+        if root.goes-on: DrawnFrom {
+            stroke: Check.plan;
+            // an upright at "now" is behind it with its whole width
+            cut: Check.now.x + Check.weight;
+            colour: Tokens.quiet;
+            weight: Check.weight;
+        }
+        Ruler {
+            short: Check.short-ticks;
+            long: Check.long-ticks;
+        }
+        if root.goes-on: Ring {
+            place: Check.now;
+            size: Tokens.now;
+            dot: Tokens.now-dot;
+            weight: Tokens.tick;
+            colour: Tokens.power;
+        }
+        Parts { }
+    }
+    Cyclist { }
+    Straight { }
+    Dots { }
+    if root.goes-on: Stands {
+        area: CheckLayout.kept-testing;
+        state: "Testing";
+        way: Check.way;
+        note: Anew.simulated ? "Simulated" : "";
+    }
+    if !root.goes-on && Anew.simulated: Letters {
+        edge: Layout.paused.x;
+        base: Layout.paused.y;
+        text: "Simulated";
+        colour: Tokens.label;
+    }
+    Keys { top: Layout.keys; }
+}
+
+component Result {
+    x: 0;
+    y: 0;
+    Lockup { }
+    Word {
+        spot: CheckLayout.result-trainer;
+        text: Check.trainer;
+        colour: Tokens.label;
+    }
+    Word {
+        spot: CheckLayout.verdict;
+        text: Check.verdict;
+        weight: Tokens.bold;
+    }
+    Lines {
+        lines: Check.why;
+        spot: CheckLayout.why;
+        pitch: CheckLayout.why-pitch;
+    }
+    Plate { top: CheckLayout.result-plate; }
+    Parts { base: CheckLayout.part-names; }
+    for part in Check.parts: Letters {
+        edge: part.left;
+        base: CheckLayout.part-words;
+        size: Tokens.small;
+        text: part.showed;
+        colour: part.tells ? Tokens.ivory : Tokens.label;
+    }
+    // the plan lies on the ground, in front of the ticks
+    Ruler {
+        short: Check.short-ticks;
+        long: Check.long-ticks;
+    }
+    Drawn {
+        stroke: Check.plan;
+        colour: Tokens.quiet;
+        weight: Check.weight;
+    }
+    Drawn {
+        stroke: Check.done;
+        colour: Tokens.power;
+        weight: Check.weight;
+    }
+    Word {
+        spot: CheckLayout.note;
+        text: Check.note;
+    }
+    Lines {
+        lines: Check.last;
+        spot: { x: CheckLayout.last.x, y: Check.last.length > 1 ? CheckLayout.last-over : CheckLayout.last.y, size: CheckLayout.last.size };
+        pitch: CheckLayout.last-pitch;
+    }
+    Keys { top: FirstLayout.keys; }
+}
+
+component Report {
+    x: 0;
+    y: 0;
+    Lockup { }
+    head := Word {
+        spot: CheckLayout.report-head;
+        text: "The whole report";
+        weight: Tokens.bold;
+    }
+    which := Next {
+        after: head.end;
+        gap: CheckLayout.report-head-gap;
+        base: CheckLayout.report-head.y;
+        text: Check.which;
+        colour: Tokens.label;
+    }
+    Next {
+        after: which.end;
+        gap: CheckLayout.report-head-gap;
+        base: CheckLayout.report-head.y;
+        text: Check.note;
+        colour: Tokens.label;
+    }
+    copy := SmallKey {
+        x: Layout.words.x - self.width;
+        y: CheckLayout.copy;
+        text: "Copy";
+        pressed => { Check.copy(); }
+    }
+    if Check.turns-back: SmallKey {
+        x: copy.x - CheckLayout.copy-gap - self.width;
+        y: CheckLayout.copy;
+        text: "Previous page";
+        pressed => { Check.turn-back(); }
+    }
+    for line in Check.report: Rectangle {
+        x: 0;
+        y: 0;
+        width: 0;
+        height: 0;
+        key := Letters {
+            edge: line.left;
+            base: line.base;
+            size: CheckLayout.report.size;
+            text: line.key;
+            colour: Tokens.label;
+        }
+        Letters {
+            edge: line.key == "" ? line.left : key.end + CheckLayout.report-gap;
+            base: line.base;
+            size: CheckLayout.report.size;
+            boxed: line.key != "";
+            text: line.text;
+        }
+    }
+    Lines {
+        lines: Check.sends;
+        spot: CheckLayout.sends;
+        pitch: CheckLayout.sends-pitch;
+    }
+    Keys { top: FirstLayout.keys; }
+}
+
+export component CheckScreen {
+    width: Layout.width;
+    height: Layout.height;
+    if Check.page == CheckPage.before: Before { }
+    if Check.rides: OnTheBike { }
+    if Check.page == CheckPage.result: Result { }
+    if Check.page == CheckPage.report: Report { }
+}

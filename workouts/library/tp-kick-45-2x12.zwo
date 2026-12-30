@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Kick 2 × 12</name>
+    <description>Two 12-minute tempo blocks with a 20-second spin-up to FTP every 4 minutes, to keep the legs quick while the power is moderate.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.72"/>
+        <SteadyState Duration="220" Power="0.77"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="100"/>
+        <SteadyState Duration="220" Power="0.77"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="100"/>
+        <SteadyState Duration="220" Power="0.77"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="100"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="220" Power="0.77"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="100"/>
+        <SteadyState Duration="220" Power="0.77"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="100"/>
+        <SteadyState Duration="220" Power="0.77"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="100"/>
+        <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

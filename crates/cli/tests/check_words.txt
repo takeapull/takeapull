@@ -1,0 +1,949 @@
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+Any key stops the test at once. Stop pedalling, and the load goes off. If the
+pedals stay heavy, unplug the trainer. Nothing is sent anywhere.
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+== moments
+Linking, Free: START PEDALLING | The app is connecting to your trainer.
+Linking, Loaded: START PEDALLING | The app is connecting to your trainer.
+Linking, Unknown: START PEDALLING | The app is connecting to your trainer. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+StartPedalling, Free: START PEDALLING | The load comes only once the pedals turn.
+StartPedalling, Loaded: START PEDALLING | The load comes only once the pedals turn.
+StartPedalling, Unknown: START PEDALLING | The load comes only once the pedals turn. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+PedalEasily, Free: PEDAL EASILY | Find a gear and a rhythm that you can keep.
+PedalEasily, Loaded: PEDAL EASILY | Find a gear and a rhythm that you can keep.
+PedalEasily, Unknown: PEDAL EASILY | Find a gear and a rhythm that you can keep. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Hold, Free, part 2: KEEP THE SAME RHYTHM | The trainer brakes now. Stay in this gear.
+Hold, Free, part 3: KEEP THE SAME RHYTHM | It brakes harder now, on purpose. Stay in this gear.
+Hold, Free, part 4: KEEP THE SAME RHYTHM | It brakes less again. Stay in this gear.
+Hold, Free, part 5: KEEP THE SAME RHYTHM | It brakes as before. Stay in this gear.
+Hold, Free, part 6: KEEP THE SAME RHYTHM | It brakes as before. Stay in this gear.
+Hold, Free, no target: KEEP THE SAME RHYTHM | It gets its target back in a moment.
+Hold, Loaded, part 2: KEEP THE SAME RHYTHM | The trainer brakes now. Stay in this gear.
+Hold, Loaded, part 3: KEEP THE SAME RHYTHM | It brakes harder now, on purpose. Stay in this gear.
+Hold, Loaded, part 4: KEEP THE SAME RHYTHM | It brakes less again. Stay in this gear.
+Hold, Loaded, part 5: KEEP THE SAME RHYTHM | It brakes as before. Stay in this gear.
+Hold, Loaded, part 6: KEEP THE SAME RHYTHM | It brakes as before. Stay in this gear.
+Hold, Loaded, no target: KEEP THE SAME RHYTHM | It gets its target back in a moment.
+Hold, Unknown, part 2: KEEP THE SAME RHYTHM | No answer yet. The app asks your trainer again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Hold, Unknown, part 3: KEEP THE SAME RHYTHM | No answer yet. The app asks your trainer again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Hold, Unknown, part 4: KEEP THE SAME RHYTHM | No answer yet. The app asks your trainer again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Hold, Unknown, part 5: KEEP THE SAME RHYTHM | No answer yet. The app asks your trainer again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Hold, Unknown, part 6: KEEP THE SAME RHYTHM | No answer yet. The app asks your trainer again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Hold, Unknown, no target: KEEP THE SAME RHYTHM | It gets its target back in a moment. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Faster { again: false }, Free, None: TURN THE PEDALS FASTER | In the same gear.
+Faster { again: false }, Free, Some(Cadence(102.2)): TURN THE PEDALS FASTER | In the same gear, at least 102 turns a minute.
+Faster { again: false }, Free, Some(Speed(33.6)): TURN THE PEDALS FASTER | In the same gear, at least 34 km/h.
+Faster { again: false }, Loaded, None: TURN THE PEDALS FASTER | In the same gear.
+Faster { again: false }, Loaded, Some(Cadence(102.2)): TURN THE PEDALS FASTER | In the same gear, at least 102 turns a minute.
+Faster { again: false }, Loaded, Some(Speed(33.6)): TURN THE PEDALS FASTER | In the same gear, at least 34 km/h.
+Faster { again: false }, Unknown, None: TURN THE PEDALS FASTER | In the same gear. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Faster { again: false }, Unknown, Some(Cadence(102.2)): TURN THE PEDALS FASTER | In the same gear, at least 102 turns a minute. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Faster { again: false }, Unknown, Some(Speed(33.6)): TURN THE PEDALS FASTER | In the same gear, at least 34 km/h. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Faster { again: true }, Free, None: EVEN FASTER | In the same gear.
+Faster { again: true }, Free, Some(Cadence(102.2)): EVEN FASTER | In the same gear, at least 102 turns a minute.
+Faster { again: true }, Free, Some(Speed(33.6)): EVEN FASTER | In the same gear, at least 34 km/h.
+Faster { again: true }, Loaded, None: EVEN FASTER | In the same gear.
+Faster { again: true }, Loaded, Some(Cadence(102.2)): EVEN FASTER | In the same gear, at least 102 turns a minute.
+Faster { again: true }, Loaded, Some(Speed(33.6)): EVEN FASTER | In the same gear, at least 34 km/h.
+Faster { again: true }, Unknown, None: EVEN FASTER | In the same gear. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Faster { again: true }, Unknown, Some(Cadence(102.2)): EVEN FASTER | In the same gear, at least 102 turns a minute. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Faster { again: true }, Unknown, Some(Speed(33.6)): EVEN FASTER | In the same gear, at least 34 km/h. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Again(Well), Free: ONCE MORE | This part comes again. The load is off.
+Again(Well), Loaded: ONCE MORE | This part comes again. The app is taking the load away first.
+Again(Well), Unknown: ONCE MORE | This part comes again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Again(NoCadence), Free: ONCE MORE | This part comes again. The load is off.
+Again(NoCadence), Loaded: ONCE MORE | This part comes again. The app is taking the load away first.
+Again(NoCadence), Unknown: ONCE MORE | This part comes again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Again(StoodStill), Free: ONCE MORE | The pedals stood still. Pedal again, and this part comes again. The load is off.
+Again(StoodStill), Loaded: ONCE MORE | The pedals stood still. Pedal again, and this part comes again. The app is taking the load away first.
+Again(StoodStill), Unknown: ONCE MORE | The pedals stood still. Pedal again, and this part comes again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Again(TooSlow), Free: ONCE MORE | That was too slow to judge the trainer. Turn the pedals faster this time. The load is off.
+Again(TooSlow), Loaded: ONCE MORE | That was too slow to judge the trainer. Turn the pedals faster this time. The app is taking the load away first.
+Again(TooSlow), Unknown: ONCE MORE | That was too slow to judge the trainer. Turn the pedals faster this time. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Again(Unevenly), Free: ONCE MORE | The pedals turned unevenly. Try to keep one rhythm this time. The load is off.
+Again(Unevenly), Loaded: ONCE MORE | The pedals turned unevenly. Try to keep one rhythm this time. The app is taking the load away first.
+Again(Unevenly), Unknown: ONCE MORE | The pedals turned unevenly. Try to keep one rhythm this time. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Again(WithoutLink), Free: ONCE MORE | The link was gone for a moment, so this part comes again. The load is off.
+Again(WithoutLink), Loaded: ONCE MORE | The link was gone for a moment, so this part comes again. The app is taking the load away first.
+Again(WithoutLink), Unknown: ONCE MORE | This part comes again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Again(Slept), Free: ONCE MORE | The computer slept, so this part comes again. The load is off.
+Again(Slept), Loaded: ONCE MORE | The computer slept, so this part comes again. The app is taking the load away first.
+Again(Slept), Unknown: ONCE MORE | The computer slept, so this part comes again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Unloading, Free: ONE MOMENT | The app is taking the load away.
+Unloading, Loaded: ONE MOMENT | The app is taking the load away.
+Unloading, Unknown: ONE MOMENT | The app is taking the load away. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+StopPedalling, Free: STOP PEDALLING | Keep your feet still until you see "PEDAL AGAIN".
+StopPedalling, Loaded: STOP PEDALLING | Keep your feet still until you see "PEDAL AGAIN".
+StopPedalling, Unknown: STOP PEDALLING | Keep your feet still until you see "PEDAL AGAIN". Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+GoOn, Free: PEDAL AGAIN | At your usual rhythm, in the same gear.
+GoOn, Loaded: PEDAL AGAIN | At your usual rhythm, in the same gear.
+GoOn, Unknown: PEDAL AGAIN | At your usual rhythm, in the same gear. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+LinkDropped, Free: KEEP PEDALLING | The load is off. The link is cut on purpose. The app is looking for your trainer.
+LinkDropped, Loaded: KEEP PEDALLING | The link is cut on purpose. The app is looking for your trainer.
+LinkDropped, Unknown: KEEP PEDALLING | The link is cut on purpose. The app is looking for your trainer. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+LinkLost, Free: KEEP PEDALLING | The link is lost. The brake was off. The app is looking for your trainer.
+LinkLost, Loaded: THE LINK IS LOST | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+LinkLost, Unknown: THE LINK IS LOST | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+LettingGo, Free: ALMOST DONE | The load goes off. Stay on the bike for a moment.
+LettingGo, Loaded: ALMOST DONE | The load goes off. Stay on the bike for a moment.
+LettingGo, Unknown: ALMOST DONE | The load goes off. Stay on the bike for a moment. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+LetGoNeedsLink, Free: THE LINK IS LOST | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+LetGoNeedsLink, Loaded: THE LINK IS LOST | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+LetGoNeedsLink, Unknown: THE LINK IS LOST | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+Over, Free: ALMOST DONE | The load goes off. Stay on the bike for a moment.
+Over, Loaded: ALMOST DONE | The load goes off. Stay on the bike for a moment. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Over, Unknown: ALMOST DONE | The load goes off. Stay on the bike for a moment. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+
+== the screen: PedalEasily
+Part 3 of 6                                                   Any key stops it
+
+PEDAL EASILY
+Find a gear and a rhythm that you can keep.
+
+
+   ####   ###                 ###  #####
+       # #   #               #   # #
+    ###  #   #                ###  ####
+       # #   #               #   #     #
+   ####   ###                 ###  ####
+
+   seconds left              turns a minute, 148 W
+
+
+
+
+== the screen: Linking
+Part 3 of 6                                                   Any key stops it
+
+START PEDALLING
+The app is connecting to your trainer.
+
+
+
+
+   ####  ####                ####  ####
+
+
+
+   seconds left              turns a minute
+
+
+
+
+== the screen: Hold
+Part 3 of 6                                                   Any key stops it
+
+KEEP THE SAME RHYTHM
+It brakes harder now, on purpose. Stay in this gear.
+
+
+   ####   ###                 ###   ###
+       # #   #               #   # #   #
+    ###  #   #                  #   ###
+       # #   #                 #   #   #
+   ####   ###                #####  ###
+
+   seconds left              km/h
+
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug
+your trainer: without power it lets go.
+
+== the screen: LinkLost
+Part 3 of 6                                 A key ends the test, not the brake
+Press again: the computer slept.
+THE LINK IS LOST
+Your trainer may still brake. If the pedals are heavy, stop pedalling and
+unplug it. The app is looking for it to take the load away.
+
+   ####   ###                 ###  #####
+       # #   #               #   # #
+    ###  #   #                ###  ####
+       # #   #               #   #     #
+   ####   ###                 ###  ####
+
+   seconds left              turns a minute
+
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug
+your trainer: without power it lets go.
+
+== a trainer that is good
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is never-follows
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power, but the load stayed far from what the app asked
+   for.
+
+   No load             Showed power
+   Load on             Not as asked
+   More load           Not as asked
+   Less, then faster   Not as asked
+   Stop, go            Stayed off
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is rider-matches
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power but could not set the load. The reason: its power
+   rose with the rhythm of the pedals, so the legs held the target.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Your legs set the load
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is shifts-down
+==============================================================================
+
+   U N C L E A R
+
+==============================================================================
+
+   When you pedalled faster, the speed of your trainer rose much less than
+   your rhythm, as after a change of gear.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Not clear
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is computed-speed
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is not-supported
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power but could not set the load. The reason: it refused
+   a target: not supported.
+
+   No load             Showed power
+   Load on             Refused
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer says that it has let go.
+
+== a trainer that is never-answers
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power but could not set the load. The reason: it did not
+   answer when asked for control.
+
+   No load             Showed power
+   Load on             No answer
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   No load was set.
+
+== a trainer that is power-only
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power but could not set the load: your trainer says that
+   it takes no target power, so workouts will not steer it.
+
+   No load             Showed power
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   No load was set.
+
+== a trainer that is no-power
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   The app was connected, but no power came while you pedalled.
+
+   No load             Showed no power
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   No load was set.
+
+== a trainer that is no-cadence
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is cadence-at-zero
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is no-rhythm
+==============================================================================
+
+   U N C L E A R
+
+==============================================================================
+
+   This test cannot show whether your trainer changes the load. The reason: it
+   sends no cadence and no speed, so the legs may have held the target.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Not clear
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is silent-when-still
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is wheel-runs-on
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is range-of-zero
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is range-too-high
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power but could not set the load. The reason: its lowest
+   target is above the highest of this test.
+
+   No load             Showed power
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   No load was set.
+
+== a trainer that is stays-away
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   It changed the load each time the app asked and let go at the end. After
+   the app cut the link, it did not find the trainer again within 40 seconds.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Not found again
+
+   Your trainer says that it has let go.
+
+== a trainer that is goes-away
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   The link to your trainer went and did not come back.
+
+   No load             Showed power
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+
+== a trainer that is comes-back
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is taken-over
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   Your trainer did not let go at the end. Please do not use it with the app
+   for now.
+
+   No load             Showed power
+   Load on             Refused
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+
+== a trainer that is comes-back-silent
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   Your trainer did not let go at the end. Please do not use it with the app
+   for now.
+
+   No load             Showed power
+   Load on             No answer
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+
+== a trainer that is no-link
+==============================================================================
+
+   N O T     C O N N E C T E D
+
+==============================================================================
+
+   The app saw your trainer but could not connect to it. Is another app or a
+   bike computer connected to it? Close it and try again.
+
+   No load was set.
+
+== a trainer that is keeps-the-load
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   Your trainer did not let go at the end. Please do not use it with the app
+   for now.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Not tried
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+
+== a trainer that is silent-reset
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is overshoots
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   Your trainer braked much harder than it was asked to, so the app stopped
+   early. Please do not use it with the app for now.
+
+   No load             Showed power
+   Load on             Braked too hard
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer says that it has let go.
+
+== a trainer that is gives-less
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== a trainer that is stays-off
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link. After the stop its load did not return as
+   asked. In a ride the app asks again.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Stayed off
+   Reconnect           Found again
+
+   1.6 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+== stopped after 10 s
+==============================================================================
+
+   N O T     F I N I S H E D
+
+==============================================================================
+
+   This is not enough to judge your trainer yet. The reason: it was stopped
+   before the end.
+
+   No load             Showed power
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   No load was set.
+
+== stopped after 80 s
+==============================================================================
+
+   N O T     F I N I S H E D
+
+==============================================================================
+
+   This is not enough to judge your trainer yet. The reason: it was stopped
+   before the end.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer says that it has let go.
+
+== stopped after 150 s
+==============================================================================
+
+   N O T     F I N I S H E D
+
+==============================================================================
+
+   This is not enough to judge your trainer yet. The reason: it was stopped
+   before the end.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Not tried
+
+   Your trainer says that it has let go.
+
+== all that a part can show
+Done
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+NotDone
+   No load             Showed no power
+   Load on             Not as asked
+   More load           Not as asked
+   Less, then faster   Not as asked
+   Stop, go            Not as asked
+   Reconnect           Not found again
+TooHard
+   No load
+   Load on             Braked too hard
+   More load           Braked too hard
+   Less, then faster   Braked too hard
+   Stop, go            Braked too hard
+   Reconnect           Braked too hard
+AsLegsDo
+   No load
+   Load on
+   More load
+   Less, then faster   Your legs set the load
+   Stop, go
+   Reconnect
+StayedOff
+   No load
+   Load on
+   More load
+   Less, then faster
+   Stop, go            Stayed off
+   Reconnect
+NoControl
+   No load
+   Load on
+   More load
+   Less, then faster
+   Stop, go
+   Reconnect           Found, no control
+NoAnswer
+   No load
+   Load on             No answer
+   More load           No answer
+   Less, then faster   No answer
+   Stop, go            No answer
+   Reconnect           Found, no load
+Refused
+   No load
+   Load on             Refused
+   More load           Refused
+   Less, then faster   Refused
+   Stop, go            Refused
+   Reconnect           Found, no load
+NotClear
+   No load
+   Load on             Not clear
+   More load           Not clear
+   Less, then faster   Not clear
+   Stop, go            Not clear
+   Reconnect           Not clear
+NotTried
+   No load             Not tried
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+== results
+Some(Stopped), NothingAsked: This is not enough to judge your trainer yet. The reason: it was stopped before the end. No load was set. | You can get off the bike.
+Some(Stopped), Confirmed(1s): This is not enough to judge your trainer yet. The reason: it was stopped before the end. Your trainer says that it has let go. | You can get off the bike.
+Some(Stopped), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(Stopped), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoLink), NothingAsked: The app saw your trainer but could not connect to it. Is another app or a bike computer connected to it? Close it and try again. No load was set. | You can get off the bike.
+Some(NoLink), Confirmed(1s): The app saw your trainer but could not connect to it. Is another app or a bike computer connected to it? Close it and try again. Your trainer says that it has let go. | You can get off the bike.
+Some(NoLink), NotConfirmed: The app saw your trainer but could not connect to it. Is another app or a bike computer connected to it? Close it and try again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoLink), LinkGone: The app saw your trainer but could not connect to it. Is another app or a bike computer connected to it? Close it and try again. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoPower), NothingAsked: Your trainer sent power at first, but then no more came while you pedalled. No load was set. | You can get off the bike.
+Some(NoPower), Confirmed(1s): Your trainer sent power at first, but then no more came while you pedalled. Your trainer says that it has let go. | You can get off the bike.
+Some(NoPower), NotConfirmed: Your trainer sent power at first, but then no more came while you pedalled. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoPower), LinkGone: Your trainer sent power at first, but then no more came while you pedalled. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NothingCame), NothingAsked: This is not enough to judge your trainer yet. The reason: it sent nothing, and nobody knows whether the pedals turned. No load was set. | You can get off the bike.
+Some(NothingCame), Confirmed(1s): This is not enough to judge your trainer yet. The reason: it sent nothing, and nobody knows whether the pedals turned. Your trainer says that it has let go. | You can get off the bike.
+Some(NothingCame), NotConfirmed: This is not enough to judge your trainer yet. The reason: it sent nothing, and nobody knows whether the pedals turned. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NothingCame), LinkGone: This is not enough to judge your trainer yet. The reason: it sent nothing, and nobody knows whether the pedals turned. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NotPedalled), NothingAsked: This is not enough to judge your trainer yet. The reason: nobody pedalled. No load was set. | You can get off the bike.
+Some(NotPedalled), Confirmed(1s): This is not enough to judge your trainer yet. The reason: nobody pedalled. Your trainer says that it has let go. | You can get off the bike.
+Some(NotPedalled), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NotPedalled), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoTargets), NothingAsked: The app reads your power but could not set the load: your trainer says that it takes no target power, so workouts will not steer it. No load was set. | You can get off the bike.
+Some(NoTargets), Confirmed(1s): The app reads your power but could not set the load: your trainer says that it takes no target power, so workouts will not steer it. Your trainer says that it has let go. | You can get off the bike.
+Some(NoTargets), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoTargets), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoControl(NotPermitted)), NothingAsked: The app reads your power but could not set the load, because it did not get control. Often another app or a bike computer holds the trainer: close it and try again. The reason: it did not give control: not permitted. No load was set. | You can get off the bike.
+Some(NoControl(NotPermitted)), Confirmed(1s): The app reads your power but could not set the load, because it did not get control. Often another app or a bike computer holds the trainer: close it and try again. The reason: it did not give control: not permitted. Your trainer says that it has let go. | You can get off the bike.
+Some(NoControl(NotPermitted)), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoControl(NotPermitted)), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoControl(NoResponse)), NothingAsked: The app reads your power but could not set the load. The reason: it did not answer when asked for control. No load was set. | You can get off the bike.
+Some(NoControl(NoResponse)), Confirmed(1s): The app reads your power but could not set the load. The reason: it did not answer when asked for control. Your trainer says that it has let go. | You can get off the bike.
+Some(NoControl(NoResponse)), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoControl(NoResponse)), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoTarget(NoResponse)), NothingAsked: The app reads your power but could not set the load. The reason: it did not answer when asked for a target. No load was set. | You can get off the bike.
+Some(NoTarget(NoResponse)), Confirmed(1s): The app reads your power but could not set the load. The reason: it did not answer when asked for a target. Your trainer says that it has let go. | You can get off the bike.
+Some(NoTarget(NoResponse)), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(NoTarget(NoResponse)), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(LowestTooHigh), NothingAsked: The app reads your power but could not set the load. The reason: its lowest target is above the highest of this test. No load was set. | You can get off the bike.
+Some(LowestTooHigh), Confirmed(1s): The app reads your power but could not set the load. The reason: its lowest target is above the highest of this test. Your trainer says that it has let go. | You can get off the bike.
+Some(LowestTooHigh), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(LowestTooHigh), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(TooHard { asked_w: 100, got_w: 301 }), NothingAsked: Your trainer braked much harder than it was asked to, so the app stopped early. Please do not use it with the app for now. No load was set. | You can get off the bike.
+Some(TooHard { asked_w: 100, got_w: 301 }), Confirmed(1s): Your trainer braked much harder than it was asked to, so the app stopped early. Please do not use it with the app for now. Your trainer says that it has let go. | You can get off the bike.
+Some(TooHard { asked_w: 100, got_w: 301 }), NotConfirmed: Your trainer braked much harder than it was asked to, so the app stopped early. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(TooHard { asked_w: 100, got_w: 301 }), LinkGone: Your trainer braked much harder than it was asked to, so the app stopped early. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(LinkLost), NothingAsked: This is not enough to judge your trainer yet. The reason: the link went and did not come back. No load was set. | You can get off the bike.
+Some(LinkLost), Confirmed(1s): The link to your trainer went and did not come back. Your trainer says that it has let go. | You can get off the bike.
+Some(LinkLost), NotConfirmed: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(LinkLost), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(DidNotLetGo), NothingAsked: This is not enough to judge your trainer yet. The reason: it let go in between only when it was asked again. No load was set. | You can get off the bike.
+Some(DidNotLetGo), Confirmed(1s): This is not enough to judge your trainer yet. The reason: it let go in between only when it was asked again. Your trainer says that it has let go. | You can get off the bike.
+Some(DidNotLetGo), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(DidNotLetGo), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(Failed), NothingAsked: Something went wrong in the app. That is not your trainer's fault, and this test says nothing about your trainer. No load was set. | You can get off the bike.
+Some(Failed), Confirmed(1s): Something went wrong in the app. That is not your trainer's fault, and this test says nothing about your trainer. Your trainer says that it has let go. | You can get off the bike.
+Some(Failed), NotConfirmed: Your trainer did not let go at the end. Please do not use it with the app for now. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+Some(Failed), LinkGone: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+None, held: true: This is not enough to judge your trainer yet. The reason: not all of it was ridden. Your trainer says that it has let go. | You can get off the bike.
+None, held: false: This ride does not show whether your trainer changes the load. The reason: the pedals turned too unevenly to judge a target. Please try again. Your trainer says that it has let go. | You can get off the bike.
+Some(NotFound), held: true: It changed the load each time the app asked and let go at the end. After the app cut the link, it did not find the trainer again within 40 seconds. Your trainer says that it has let go. | You can get off the bike.
+Some(NotFound), held: false: This ride does not show whether your trainer changes the load. The reason: the pedals turned too unevenly to judge a target. After the app cut the link, it did not find the trainer again within 40 seconds. Please try again. Your trainer says that it has let go. | You can get off the bike.
+Some(NoControl), held: true: It changed the load each time the app asked and let go at the end. After the app cut the link, it did not get control again. Your trainer says that it has let go. | You can get off the bike.
+Some(NoControl), held: false: This ride does not show whether your trainer changes the load. The reason: the pedals turned too unevenly to judge a target. After the app cut the link, it did not get control again. Please try again. Your trainer says that it has let go. | You can get off the bike.
+NothingAsked, turns easily: None: It changed the load each time the app asked, let go at the end, and came back after the app cut the link. 1.6 seconds to find it again after the link was cut. No load was set. | You can get off the bike.
+Confirmed(1s), turns easily: None: It changed the load each time the app asked, let go at the end, and came back after the app cut the link. 1.6 seconds to find it again after the link was cut. Your trainer says that it has let go. | You can get off the bike.
+NotConfirmed, turns easily: None: Your trainer did not let go at the end. Please do not use it with the app for now. 1.6 seconds to find it again after the link was cut. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+LinkGone, turns easily: None: The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+NothingAsked, turns easily: Some(true): It changed the load each time the app asked, let go at the end, and came back after the app cut the link. 1.6 seconds to find it again after the link was cut. No load was set. | You can get off the bike.
+Confirmed(1s), turns easily: Some(true): It changed the load each time the app asked, let go at the end, and came back after the app cut the link. 1.6 seconds to find it again after the link was cut. Your trainer says that it has let go. | You can get off the bike.
+NotConfirmed, turns easily: Some(true): It changed the load each time the app asked, let go at the end, and came back after the app cut the link. 1.6 seconds to find it again after the link was cut. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | You can get off the bike.
+LinkGone, turns easily: Some(true): The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | You can get off the bike.
+NothingAsked, turns easily: Some(false): Your trainer did not let go at the end. Please do not use it with the app for now. 1.6 seconds to find it again after the link was cut. No load was set. | Stop pedalling. Then unplug your trainer for a moment: without power it lets go.
+Confirmed(1s), turns easily: Some(false): Your trainer did not let go at the end. Please do not use it with the app for now. 1.6 seconds to find it again after the link was cut. Your trainer says that it has let go. | Stop pedalling. Then unplug your trainer for a moment: without power it lets go.
+NotConfirmed, turns easily: Some(false): Your trainer did not let go at the end. Please do not use it with the app for now. 1.6 seconds to find it again after the link was cut. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Stop pedalling. Then unplug your trainer for a moment: without power it lets go.
+LinkGone, turns easily: Some(false): The link to your trainer went and did not come back. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. | Stop pedalling. Then unplug your trainer for a moment: without power it lets go.
+
+== the form
+https://github.com/takeapull/takeapull/issues/new?template=trainer-report.yml
+https://github.com/takeapull/takeapull/issues/new?template=trainer-report.yml&title=%5Btrainer%5D+Elite+%26+Co+Suito&trainer=Elite+%26+Co+Suito&result=The+app+itself+failed&report=make%3A+Elite+%26+Co%0Amodel%3A+Suito%0A
+   Enter opens our form in your browser, with this report in the address:
+   GitHub has it from that moment on. Everybody can read it once you have
+   submitted the form, which takes a GitHub account. With n nothing goes
+   anywhere, and the report stays with you.
+https://github.com/takeapull/takeapull/issues/new?template=trainer-report.yml&title=%5Btrainer%5D+Elite+%26+Co+Suito&trainer=Elite+%26+Co+Suito&result=The+app+itself+failed
+   Enter copies this report and opens our form on GitHub in your browser, with
+   make, model and result in the address: GitHub has them from that moment on.
+   Paste the report into the field "The report". Everybody can read it once
+   you have submitted the form, which takes a GitHub account. With n nothing
+   goes anywhere, and the report stays with you.
+https://github.com/takeapull/takeapull/issues/new?template=trainer-report.yml&title=%5Btrainer%5D+Elite+%26+Co&trainer=Elite+%26+Co&result=The+app+itself+failed
+   The model is not known yet: the form will ask you. Enter copies this report
+   and opens our form on GitHub in your browser, with make and result in the
+   address: GitHub has them from that moment on. Paste the report into the
+   field "The report". Everybody can read it once you have submitted the form,
+   which takes a GitHub account. With n nothing goes anywhere, and the report
+   stays with you.
+https://github.com/takeapull/takeapull/issues/new?template=trainer-report.yml&title=%5Btrainer%5D&trainer=&result=The+app+itself+failed
+   Make and model are not known yet: the form will ask you. Enter copies this
+   report and opens our form on GitHub in your browser, with the result in the
+   address: GitHub has it from that moment on. Paste the report into the field
+   "The report". Everybody can read it once you have submitted the form, which
+   takes a GitHub account. With n nothing goes anywhere, and the report stays
+   with you.
+   No browser could be opened. Copy the report, then open this address
+   yourself
+   https://github.com/takeapull/takeapull/issues/new?template=trainer-report.yml
+   and paste it into the form "I tested my trainer".

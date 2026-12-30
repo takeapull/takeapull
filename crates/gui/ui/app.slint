@@ -1,0 +1,518 @@
+import { Tokens, Type } from "tokens.slint";
+import { Anew } from "anew.slint";
+import { Calendar, CalendarScreen, Traced } from "calendar.slint";
+import { Check, CheckPage, CheckScreen, CheckShortcut } from "check.slint";
+import { Clip } from "clip.slint";
+import { AskLayout, CalendarLayout, CheckLayout, FirstLayout, LaunchLayout, Layout, ProgressLayout, SettingsLayout, SummaryLayout } from "layout.slint";
+import { Files, FilesOver } from "files.slint";
+import { First, FirstScreen } from "first.slint";
+import { FullScreen, QuitKey } from "full-screen.slint";
+import { Hand } from "keys.slint";
+import { Away, Launch, LaunchScreen } from "launch.slint";
+import { Machine } from "machine.slint";
+import { News, Notice } from "news.slint";
+import { Number, Numbers } from "number.slint";
+import { Pause } from "pause.slint";
+import { Minutes, RulerName } from "parts.slint";
+import { Measured, Progress, ProgressScreen } from "progress.slint";
+import { RideScreen, Riding } from "ride.slint";
+import { Settings, SettingsScreen } from "settings.slint";
+import { Summary, SummaryScreen } from "summary.slint";
+import { Title } from "title.slint";
+import { Room, Rooms, Sensors } from "top.slint";
+
+export {
+    Anew, Calendar, CalendarLayout, Check, CheckLayout, CheckShortcut, Files, First, FirstLayout, FullScreen, Hand, Launch, LaunchLayout, Layout, Machine, Measured, Minutes, News, Number, Numbers, Pause, Progress, ProgressLayout, Riding, Room, Rooms, RulerName, Sensors, Settings, SettingsLayout, Summary,
+    SummaryLayout, Title, Tokens, Traced, Type
+}
+
+export enum Scene {
+    first,
+    launch,
+    ride,
+    summary,
+    calendar,
+    progress,
+    settings,
+    check,
+}
+
+export component App inherits Window {
+    title: Anew.simulated ? "Take a Pull · Simulated" : "Take a Pull";
+    background: Tokens.ground;
+    // So small it can get, or as small as its screen is.
+    in property <length> least-width: 1000px;
+    in property <length> least-height: 600px;
+    min-width: root.least-width;
+    min-height: root.least-height;
+    preferred-width: 1600px;
+    preferred-height: 1000px;
+
+    // The screen that is there.
+    in property <Scene> scene;
+
+    // The window, or the screen that it is on, is another one.
+    callback resized();
+    property <length> dot: 1phx;
+    changed width => { root.resized(); }
+    changed height => { root.resized(); }
+    changed dot => { root.resized(); }
+
+    // Where the design begins in the window, on a whole pixel of the screen.
+    out property <length> left: round((self.width - Layout.width) / 2phx) * 1phx;
+    out property <length> top: round((self.height - Layout.height) / 2phx) * 1phx;
+
+    // A key that had the keyboard may be gone with its screen.
+    property <bool> paused: Riding.paused;
+    changed paused => { root.listen(); }
+    // "Go on" goes as soon as the trainer has gone. A key that is held at that moment stays down.
+    property <bool> trainer-gone: Pause.gone;
+    changed trainer-gone => {
+        if root.trainer-gone {
+            keys.focus();
+        }
+    }
+    property <CheckPage> check-page: Check.page;
+    changed check-page => { root.listen(); }
+    changed scene => { root.listen(); }
+    property <int> typed: Numbers.typed;
+    changed typed => { root.listen(); }
+    // Something of an open list goes away with it.
+    property <bool> list: Settings.trainer.open || Settings.heart.open;
+    property <bool> can-forget: Settings.trainer.can-forget || Settings.heart.can-forget;
+    property <int> open: (root.list ? 1 : 0) + (root.can-forget ? 1 : 0);
+    changed open => {
+        if !Settings.keeps {
+            root.listen();
+        }
+        Settings.keeps = false;
+    }
+    // A small key may go away with what it was there for.
+    property <bool> deaf: Sensors.deaf;
+    changed deaf => { root.listen(); }
+    property <bool> offers: Anew.offers;
+    changed offers => {
+        if !root.offers {
+            root.listen();
+        }
+    }
+    property <bool> opens: Anew.opens;
+    changed opens => {
+        if root.opens {
+            root.listen();
+        }
+    }
+    property <string> question: Summary.question;
+    changed question => { root.listen(); }
+    property <Away> away: Launch.away;
+    changed away => { root.listen(); }
+    property <bool> checks: Launch.checks && Launch.awake;
+    changed checks => {
+        if !root.checks {
+            root.listen();
+        }
+    }
+    property <bool> looking: First.looking;
+    changed looking => {
+        if !root.looking {
+            root.listen();
+        }
+    }
+    property <bool> can-remove: First.other != "";
+    changed can-remove => {
+        if !root.can-remove {
+            root.listen();
+        }
+    }
+    // What a click opens leaves the keyboard to the screen, so that Enter answers nothing. Whoever came to it with the keyboard
+    // stays on it, and has the answers after it.
+    property <bool> unfolded: News.unfolded;
+    changed unfolded => {
+        if root.unfolded {
+            root.covered = true;
+        }
+        if !root.unfolded || !Hand.keyboard {
+            root.listen();
+        }
+    }
+    // The second click of a double one is meant for the panel, also when the first has put that away. So for a moment what was
+    // under it takes none: on a ride it would be a pause.
+    property <bool> covered;
+    Timer {
+        interval: Tokens.second-click;
+        running: root.covered && !News.unfolded;
+        triggered => { root.covered = false; }
+    }
+    property <bool> noticed: News.there;
+    changed noticed => {
+        if !root.noticed {
+            root.listen();
+        }
+    }
+    // A large headline stands in the place of the clock.
+    property <bool> advises: root.scene == Scene.launch && Launch.refused == "" && !Launch.awake;
+    // In a window that fills the screen the key to quit is in the corner, but not on a ride. A wide screen has room for both.
+    property <length> before-quit: FullScreen.on ? max(0px, root.left + AskLayout.right + Layout.quit + 2 * Layout.quit-margin - root.width) : 0px;
+    // The question of the app and the newer version end so far before the margin.
+    property <length> aside: root.advises ? Launch.over-wide + AskLayout.headline-gap : root.scene == Scene.ride ? 0px : root.before-quit;
+    // The key to quit goes with that.
+    property <bool> fills: FullScreen.on;
+    changed fills => {
+        if FullScreen.focused {
+            FullScreen.focused = false;
+            root.listen();
+        }
+    }
+    public function listen() {
+        Pause.skip-down = false;
+        Pause.end-down = false;
+        keys.focus();
+    }
+
+    // The places of the app have a key each wherever their row is.
+    function to-room(text: string) -> bool {
+        if text == "1" {
+            Rooms.go(Room.today);
+        } else if text == "2" {
+            Rooms.go(Room.calendar);
+        } else if text == "3" {
+            Rooms.go(Room.progress);
+        } else if text == "4" {
+            Rooms.go(Room.settings);
+        } else {
+            return false;
+        }
+        true
+    }
+
+    // The keys that each system has for it. Slint calls the key with the four leaves "control" on a Mac, and Ctrl "meta".
+    pure function is-full-screen(text: string, modifiers: KeyboardModifiers) -> bool {
+        Platform.os == OperatingSystemType.macos ? modifiers.control && modifiers.meta && (text == "f" || text == "F") : text == Key.F11
+    }
+
+    // The keys of the summary: a digit says how hard it was, and 0 is 10.
+    function after-ride(text: string, repeat: bool, with-control: bool) -> EventResult {
+        if repeat {
+            return reject;
+        }
+        if text == Key.Return || text == Key.Escape {
+            Summary.done();
+            return accept;
+        }
+        // Cmd or Ctrl and a digit goes to another place of the app on other screens, and is no answer here
+        if with-control {
+            return reject;
+        }
+        if text == "f" || text == "F" {
+            Summary.show-file();
+            return accept;
+        }
+        if text.is-float() {
+            Summary.choose(text == "0" ? 10 : text.to-float());
+            return accept;
+        }
+        reject
+    }
+
+    // The keys of the calendar: they go from day to day, and the day in hand has its own.
+    function in-calendar(text: string, repeat: bool) -> EventResult {
+        if text == Key.LeftArrow || text == Key.RightArrow {
+            Calendar.go(text == Key.LeftArrow ? -1 : 1);
+            return accept;
+        }
+        if text == Key.UpArrow || text == Key.DownArrow {
+            Calendar.weeks(text == Key.UpArrow ? -1 : 1);
+            return accept;
+        }
+        if text == Key.PageUp || text == Key.PageDown {
+            Calendar.page(text == Key.PageUp ? -1 : 1);
+            return accept;
+        }
+        if repeat {
+            return reject;
+        }
+        if text == Key.Escape {
+            Rooms.go(Room.today);
+            return accept;
+        }
+        if text == Key.Return {
+            Calendar.enter();
+            return accept;
+        }
+        if text == "t" || text == "T" {
+            Calendar.today();
+            return accept;
+        }
+        if text == "r" || text == "R" {
+            Calendar.remove();
+            return accept;
+        }
+        reject
+    }
+
+    function in-progress(text: string) -> EventResult {
+        if text == Key.LeftArrow || text == Key.RightArrow {
+            Progress.go(text == Key.LeftArrow ? -1 : 1);
+            return accept;
+        }
+        if text == Key.Escape {
+            Rooms.go(Room.today);
+            return accept;
+        }
+        reject
+    }
+
+    // Beside the ride its keys are a few. On it every key stops the check, also one that is never heard of here, so the window
+    // sees to that by itself: `stop_by_key`.
+    function in-check(text: string, repeat: bool) -> EventResult {
+        if Check.page == CheckPage.ride {
+            return accept;
+        }
+        if repeat {
+            return reject;
+        }
+        if text == Key.Return {
+            Check.by-key(CheckShortcut.enter);
+            return accept;
+        }
+        if text == Key.Escape {
+            Check.by-key(CheckShortcut.escape);
+            return accept;
+        }
+        if text == "y" || text == "Y" {
+            Check.by-key(CheckShortcut.y);
+            return accept;
+        }
+        if text == "n" || text == "N" {
+            Check.by-key(CheckShortcut.n);
+            return accept;
+        }
+        if text == "r" || text == "R" {
+            Check.by-key(CheckShortcut.r);
+            return accept;
+        }
+        reject
+    }
+
+    // For somebody who asks for it with a key.
+    public function copy(text: string) {
+        clip.copy(text);
+    }
+    clip := Clip { }
+
+    // Another page has come, and the pointer has not moved on it yet.
+    public function rest() {
+        Hand.rest(pointer.mouse-x, pointer.mouse-y);
+    }
+
+    forward-focus: keys;
+    // it hears of every move of the pointer before what is under it
+    pointer := TouchArea {
+        changed mouse-x => {
+            Hand.move();
+            Hand.goes(self.mouse-x, self.mouse-y);
+        }
+        changed mouse-y => {
+            Hand.move();
+            Hand.goes(self.mouse-x, self.mouse-y);
+        }
+        keys := FocusScope {
+            capture-key-pressed(event) => {
+                Hand.keyboard = true;
+                Hand.rides = root.scene == Scene.ride;
+                if root.is-full-screen(event.text, event.modifiers) {
+                    if !event.repeat {
+                        FullScreen.change();
+                    }
+                    return accept;
+                }
+                if News.unfolded && event.text == Key.Escape {
+                    News.unfolded = false;
+                    return accept;
+                }
+                reject
+            }
+            key-pressed(event) => {
+                if News.unfolded && event.text == Key.Return {
+                    return accept;
+                }
+                // any key ends the title, and does what it does on the first screen
+                if Title.runs && !event.repeat {
+                    Title.end();
+                }
+                if root.scene == Scene.summary {
+                    return root.after-ride(event.text, event.repeat, event.modifiers.control || event.modifiers.meta);
+                }
+                if root.scene == Scene.check {
+                    return root.in-check(event.text, event.repeat);
+                }
+                if root.scene == Scene.launch {
+                    if event.text == Key.Return && !event.repeat {
+                        Launch.begin();
+                        return accept;
+                    }
+                    if event.text == Key.Escape && !Launch.first {
+                        Launch.look-around();
+                        return accept;
+                    }
+                    return reject;
+                }
+                if root.scene != Scene.ride && event.modifiers.control && root.to-room(event.text) {
+                    return accept;
+                }
+                if root.scene != Scene.ride && event.modifiers.control && (event.text == "o" || event.text == "O") {
+                    if !event.repeat {
+                        First.open();
+                    }
+                    return accept;
+                }
+                if root.scene == Scene.calendar {
+                    return root.in-calendar(event.text, event.repeat);
+                }
+                if root.scene == Scene.progress {
+                    return root.in-progress(event.text);
+                }
+                if root.scene == Scene.settings {
+                    if event.text == Key.Escape {
+                        Settings.back();
+                        return accept;
+                    }
+                    return reject;
+                }
+                if root.scene == Scene.first {
+                    if event.text == Key.Return && !event.repeat {
+                        First.start();
+                        return accept;
+                    }
+                    if event.text == Key.LeftArrow || event.text == Key.RightArrow {
+                        First.go(event.text == Key.LeftArrow ? -1 : 1);
+                        return accept;
+                    }
+                    if event.text == Key.PageUp || event.text == Key.PageDown {
+                        First.page(event.text == Key.PageUp ? -1 : 1);
+                        return accept;
+                    }
+                    if event.text == Key.Home || event.text == Key.End {
+                        First.to-end(event.text == Key.End);
+                        return accept;
+                    }
+                    if event.text == Key.Escape {
+                        First.home();
+                        return accept;
+                    }
+                    if First.other != "" && (event.text == "r" || event.text == "R") {
+                        if !event.repeat {
+                            First.remove();
+                        }
+                        return accept;
+                    }
+                    return reject;
+                }
+                if event.text == " " {
+                    if !event.repeat {
+                        Riding.pause();
+                    }
+                    return accept;
+                }
+                if Riding.waits && event.text == Key.Escape {
+                    Pause.end();
+                    return accept;
+                }
+                // the rest is said by the keys of a pause, so it works while they are there
+                if !Riding.paused {
+                    return reject;
+                }
+                if event.text == "e" || event.text == "E" {
+                    Pause.end-down = true;
+                    return accept;
+                }
+                if event.text == "s" || event.text == "S" {
+                    Pause.skip-down = true;
+                    return accept;
+                }
+                if event.text == "-" || event.text == "\u{2212}" {
+                    Pause.make-harder(-1);
+                    return accept;
+                }
+                if event.text == "+" || event.text == "=" {
+                    Pause.make-harder(1);
+                    return accept;
+                }
+                reject
+            }
+            key-released(event) => {
+                if event.text == "e" || event.text == "E" {
+                    Pause.end-down = false;
+                    return accept;
+                }
+                if event.text == "s" || event.text == "S" {
+                    Pause.skip-down = false;
+                    return accept;
+                }
+                reject
+            }
+
+            if root.scene == Scene.ride: RideScreen {
+                x: root.left;
+                y: root.top;
+            }
+            if root.scene == Scene.first: FirstScreen {
+                x: root.left;
+                y: root.top;
+            }
+            if root.scene == Scene.launch: LaunchScreen {
+                aside: root.before-quit;
+                x: root.left;
+                y: root.top;
+            }
+            if root.scene == Scene.summary: SummaryScreen {
+                x: root.left;
+                y: root.top;
+            }
+            if root.scene == Scene.calendar: CalendarScreen {
+                x: root.left;
+                y: root.top;
+            }
+            if root.scene == Scene.progress: ProgressScreen {
+                x: root.left;
+                y: root.top;
+            }
+            if root.scene == Scene.settings: SettingsScreen {
+                x: root.left;
+                y: root.top;
+            }
+            if root.scene == Scene.check: CheckScreen {
+                x: root.left;
+                y: root.top;
+            }
+            // a click anywhere stops it, with any button and as soon as that is down
+            if root.scene == Scene.check && Check.page == CheckPage.ride: TouchArea {
+                pointer-event(event) => {
+                    if event.kind == PointerEventKind.down {
+                        Check.stop();
+                    }
+                }
+            }
+            // a click beside it puts it away, and does nothing else
+            if News.unfolded || root.covered: TouchArea {
+                clicked => { News.unfolded = false; }
+            }
+            if News.there: Notice {
+                x: root.left;
+                y: root.top;
+                edge: AskLayout.right - root.aside;
+                top: root.scene == Scene.ride || root.scene == Scene.launch ? AskLayout.over-rider : root.scene == Scene.summary ? AskLayout.on-row : AskLayout.over-row;
+            }
+            // the ride has a way out of its own, and so has the check as long as somebody is on the bike
+            if FullScreen.on && root.scene != Scene.ride && !(root.scene == Scene.check && Check.rides): QuitKey {
+                x: root.width - self.width - Layout.quit-margin;
+                y: Layout.quit-margin;
+                visible: !Title.runs || root.left + Title.edge >= self.x + self.width;
+            }
+            if Files.over: FilesOver {
+                left: root.left;
+                top: root.top;
+            }
+        }
+    }
+}

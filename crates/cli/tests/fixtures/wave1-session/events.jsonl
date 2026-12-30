@@ -1,0 +1,4 @@
+{"t_s":21,"type":"pause","value_from":null,"value_to":null,"ref":"manual"}
+{"t_s":31,"type":"resume","value_from":10.0,"value_to":null,"ref":"manual"}
+{"t_s":71,"type":"step_skip","value_from":1.0,"value_to":2.0,"ref":null}
+{"t_s":161,"type":"stop","value_from":null,"value_to":null,"ref":"completed"}

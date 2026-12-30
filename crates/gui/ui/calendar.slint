@@ -1,0 +1,323 @@
+// The calendar: what was ridden and what is put on the days to come, five weeks at a glance, and the day in hand.
+
+import { Tokens } from "tokens.slint";
+import { CalendarLayout, FirstLayout, Layout } from "layout.slint";
+import { Drawn, DrawnFrom, Letters, Next, Ring, Stroke, Word } from "parts.slint";
+import { KeyPad, Kind, Pressable } from "keys.slint";
+import { Room, TopRow } from "top.slint";
+
+// What the line of a day is.
+export enum Traced {
+    nothing,
+    planned,
+    // Planned, and the day is over.
+    missed,
+    ridden,
+}
+
+export struct CalendarDay {
+    date: string,
+    today: bool,
+    chosen: bool,
+    // How much is on it if it is more than one thing, or how long that is where the line does not say it.
+    beside: string,
+    kind: Traced,
+    plan: Stroke,
+    ridden: Stroke,
+    // How far the plan is behind the rider.
+    ridden-to: length,
+}
+
+export global Calendar {
+    in property <[CalendarDay]> days;
+
+    // The day in hand: its date, what its workout asks, and what came of it.
+    in property <string> day;
+    in property <bool> has-facts;
+    in property <string> intensity;
+    in property <string> load;
+    in property <string> minutes;
+    in property <string> said;
+    in property <string> lost;
+    // Which of the things on this day it is, if there are several.
+    in property <string> count;
+    // What would go from today if this came in its place.
+    in property <string> replaces;
+    in property <string> headline;
+    in property <length> headline-size;
+    // Nothing is on that day.
+    in property <bool> nothing;
+    // Nothing lies before this page.
+    in property <bool> first;
+    // What Enter does, and what R does.
+    in property <string> main;
+    in property <string> other;
+
+    callback pick(int);
+    callback go(int);
+    callback weeks(int);
+    callback page(int);
+    callback scroll(length);
+    callback today();
+    callback enter();
+    callback remove();
+}
+
+component DayView {
+    in property <CalendarDay> day;
+    in property <int> place;
+    // How far it is from the first cell.
+    property <length> right: mod(root.place, 7) * CalendarLayout.cell.width;
+    property <length> down: floor(root.place / 7) * CalendarLayout.row;
+    x: 0;
+    y: 0;
+
+    date := Letters {
+        edge: CalendarLayout.date.x + root.right;
+        base: CalendarLayout.date.y + root.down;
+        size: CalendarLayout.date.size;
+        text: root.day.date;
+        weight: root.day.today ? Tokens.bold : Tokens.book;
+        colour: root.day.today ? Tokens.ivory : Tokens.label;
+    }
+    property <length> after: date.end;
+    property <length> ring: Tokens.small-now + CalendarLayout.date-gap;
+    if root.day.today: Ring {
+        place: { x: root.after + root.ring - Tokens.small-now / 2, y: CalendarLayout.now + root.down };
+        size: Tokens.small-now;
+        dot: Tokens.small-now-dot;
+        colour: Tokens.power;
+    }
+    Next {
+        base: CalendarLayout.date.y + root.down;
+        size: CalendarLayout.date.size;
+        after: root.after + (root.day.today ? root.ring : 0px);
+        gap: CalendarLayout.date-gap;
+        point: true;
+        text: root.day.beside;
+    }
+
+    if root.day.kind != Traced.nothing: Drawn {
+        stroke: root.day.plan;
+        colour: root.day.kind == Traced.planned ? Tokens.ivory : root.day.kind == Traced.missed ? Tokens.quiet : Tokens.absent;
+        weight: Tokens.wire;
+    }
+    if root.day.kind == Traced.ridden: DrawnFrom {
+        stroke: root.day.plan;
+        cut: root.day.ridden-to;
+        colour: Tokens.quiet;
+        weight: Tokens.wire;
+    }
+    if root.day.kind == Traced.ridden: Drawn {
+        stroke: root.day.ridden;
+        colour: Tokens.ground;
+        weight: Tokens.wire + 2 * Tokens.moat;
+    }
+    if root.day.kind == Traced.ridden: Drawn {
+        stroke: root.day.ridden;
+        colour: Tokens.power;
+        weight: Tokens.wire;
+    }
+
+    Rectangle {
+        x: CalendarLayout.cell.x + root.right;
+        y: CalendarLayout.cell.y + root.down;
+        width: CalendarLayout.cell.width;
+        height: CalendarLayout.cell.height;
+        border-radius: Tokens.plate;
+        border-width: root.day.chosen ? Tokens.outline : 0px;
+        border-color: Tokens.ivory;
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { Calendar.pick(root.place); }
+        }
+    }
+}
+
+component Fact {
+    in property <length> after;
+    in property <string> name;
+    in property <string> text;
+    out property <length> end: value.end;
+    x: 0;
+    y: 0;
+    name := Next {
+        base: CalendarLayout.label.y;
+        after: root.after;
+        gap: CalendarLayout.facts-gap;
+        text: root.name;
+        colour: Tokens.label;
+    }
+    value := Next {
+        base: CalendarLayout.label.y;
+        after: name.end;
+        gap: root.name == "" ? CalendarLayout.facts-gap : CalendarLayout.fact-gap;
+        text: root.text;
+        weight: Tokens.bold;
+        colour: Tokens.ivory;
+    }
+}
+
+// Turns the page.
+component Turn inherits Pressable {
+    in property <bool> back;
+    width: Layout.choice-height;
+    height: Layout.choice-height;
+    radius: Layout.choice-height / 2;
+    Rectangle {
+        x: root.in;
+        y: root.in;
+        width: root.width - 2 * root.in;
+        height: root.height - 2 * root.in;
+        border-radius: self.width / 2;
+        background: Tokens.surface;
+    }
+    // its middle is a little on the side to which it points
+    Path {
+        x: (root.width - self.width) / 2 + (root.back ? -1 : 1) * CalendarLayout.chevron-aside;
+        width: CalendarLayout.chevron.x;
+        height: CalendarLayout.chevron.y;
+        commands: root.back ? "M 1 0 L 0 1 L 1 2" : "M 0 0 L 1 1 L 0 2";
+        stroke: root.waits ? Tokens.quiet : Tokens.ivory;
+        stroke-width: Tokens.wire;
+        stroke-line-cap: LineCap.round;
+        stroke-line-join: LineJoin.round;
+    }
+}
+
+component Foot {
+    property <length> right: FirstLayout.start-key + Layout.key-width;
+    property <length> after: day.end;
+    x: 0;
+    y: 0;
+    day := Word {
+        spot: CalendarLayout.label;
+        text: Calendar.day;
+        colour: Tokens.label;
+    }
+    if Calendar.has-facts: Rectangle {
+        intensity := Fact {
+            after: root.after;
+            name: "Intensity";
+            text: Calendar.intensity;
+        }
+        load := Fact {
+            after: intensity.end;
+            name: "Load";
+            text: Calendar.load;
+        }
+        time := Fact {
+            after: load.end;
+            text: Calendar.minutes;
+        }
+        unit := Next {
+            base: CalendarLayout.label.y;
+            after: time.end;
+            gap: CalendarLayout.unit-gap;
+            text: "min";
+        }
+        Next {
+            base: CalendarLayout.label.y;
+            after: unit.end;
+            gap: Layout.name-gap;
+            point: true;
+            text: Calendar.count;
+        }
+    }
+    if !Calendar.has-facts: Rectangle {
+        said := Next {
+            base: CalendarLayout.label.y;
+            after: root.after;
+            gap: Layout.name-gap;
+            point: true;
+            text: Calendar.said;
+        }
+        lost := Next {
+            base: CalendarLayout.label.y;
+            after: said.end;
+            gap: Layout.name-gap;
+            point: true;
+            text: Calendar.lost;
+        }
+        count := Next {
+            base: CalendarLayout.label.y;
+            after: lost.end;
+            gap: Layout.name-gap;
+            point: true;
+            text: Calendar.count;
+        }
+        Next {
+            base: CalendarLayout.label.y;
+            after: count.end;
+            gap: Layout.name-gap;
+            point: true;
+            text: Calendar.replaces;
+        }
+    }
+    Word {
+        spot: FirstLayout.name;
+        size: Calendar.headline-size;
+        text: Calendar.headline;
+        weight: Tokens.bold;
+        colour: Calendar.nothing ? Tokens.quiet : Tokens.ivory;
+    }
+    // a long word makes it wider, so the other key goes by it and it is there without a word too
+    main := KeyPad {
+        x: root.right - self.width;
+        y: FirstLayout.keys;
+        visible: Calendar.main != "";
+        waits: Calendar.main == "";
+        text: Calendar.main;
+        shortcut: "Enter";
+        done => { Calendar.enter(); }
+    }
+    if Calendar.other != "": KeyPad {
+        x: (Calendar.main == "" ? root.right : main.x - FirstLayout.keys-gap) - self.width;
+        y: FirstLayout.keys;
+        kind: Kind.waiting;
+        text: Calendar.other;
+        shortcut: "R";
+        done => { Calendar.remove(); }
+    }
+}
+
+export component CalendarScreen {
+    width: Layout.width;
+    height: Layout.height;
+    TopRow { here: Room.calendar; }
+    for name[i] in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]: Letters {
+        edge: CalendarLayout.weekday.x + i * CalendarLayout.cell.width;
+        base: CalendarLayout.weekday.y;
+        size: CalendarLayout.weekday.size;
+        text: name;
+        colour: Tokens.quiet;
+    }
+    Turn {
+        x: CalendarLayout.back.x;
+        y: CalendarLayout.back.y;
+        back: true;
+        waits: Calendar.first;
+        pressed => { Calendar.page(-1); }
+    }
+    Turn {
+        x: CalendarLayout.on.x;
+        y: CalendarLayout.on.y;
+        pressed => { Calendar.page(1); }
+    }
+    TouchArea {
+        x: 0;
+        y: CalendarLayout.cell.y;
+        width: root.width;
+        height: 5 * CalendarLayout.row;
+        scroll-event(event) => {
+            Calendar.scroll(-event.delta-y);
+            accept
+        }
+        for day[i] in Calendar.days: DayView {
+            y: -CalendarLayout.cell.y;
+            day: day;
+            place: i;
+        }
+    }
+    Foot { }
+}

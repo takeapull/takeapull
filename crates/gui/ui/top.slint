@@ -1,0 +1,207 @@
+// The top row of every screen that is not the ride: the name of the app, the places in it, and the sensors. On the simulator
+// it says so in place of them.
+
+import { Tokens } from "tokens.slint";
+import { FirstLayout, Layout } from "layout.slint";
+import { Dot, Letters, Word } from "parts.slint";
+import { Pressable, SmallKey } from "keys.slint";
+import { Anew } from "anew.slint";
+
+export enum Room {
+    today,
+    calendar,
+    progress,
+    settings,
+}
+
+// What the sensors are heard with.
+export enum Radio {
+    on,
+    off,
+    // The system does not let the app use it.
+    refused,
+    // This computer has none.
+    missing,
+}
+
+// What is connected.
+export global Sensors {
+    in property <bool> trainer;
+    in property <bool> cadence;
+    in property <bool> heart;
+    in property <Radio> radio;
+    // Nothing can be heard, and why.
+    out property <bool> deaf: root.radio != Radio.on;
+    out property <string> why: root.radio == Radio.refused ? "Bluetooth is not allowed" : root.radio == Radio.missing ? "There is no Bluetooth" : "Bluetooth is off";
+    // The page of the system on which that can be changed: where it is, and the word of the key to it. No two systems with Linux
+    // agree on such a page.
+    out property <string> way: root.radio == Radio.refused && Platform.os == OperatingSystemType.macos ? "Under Privacy & Security, Bluetooth" : "";
+    out property <string> help: Platform.os == OperatingSystemType.linux || (root.radio != Radio.off && root.radio != Radio.refused) ? "" : Platform.os == OperatingSystemType.macos ? "Open System Settings" : "Open Windows Settings";
+}
+
+export global Rooms {
+    // Goes to another place of the app. "Today" is also the way back to the workout of today.
+    callback go(Room);
+}
+
+// That the watts are made up, and the way to a trainer that is not.
+component Simulated {
+    in property <bool> mute;
+    x: 0;
+    y: 0;
+    word := Word {
+        spot: FirstLayout.simulated;
+        text: "Simulated";
+        colour: Tokens.label;
+    }
+    key := SmallKey {
+        x: word.end + FirstLayout.own-trainer-gap;
+        y: FirstLayout.top-row - self.height / 2;
+        text: "Use my trainer";
+        waits: Anew.opens;
+        pressed => { Anew.open(); }
+    }
+    if Anew.trouble != "" && !root.mute: Letters {
+        edge: key.x + key.width + FirstLayout.own-trainer-gap;
+        base: FirstLayout.simulated.y;
+        text: Anew.trouble;
+    }
+}
+
+export component Lockup {
+    // What went wrong with the way out of the simulator is said elsewhere.
+    in property <bool> mute;
+    x: 0;
+    y: 0;
+    Word {
+        spot: FirstLayout.app;
+        text: "take a pull";
+        weight: Tokens.bold;
+    }
+    for x[i] in FirstLayout.marks: Dot {
+        place: { x: x, y: FirstLayout.top-row };
+        size: FirstLayout.mark;
+        // the leader
+        colour: i == FirstLayout.marks.length - 1 ? Tokens.power : Tokens.ivory;
+    }
+    if Anew.simulated: Simulated {
+        mute: root.mute;
+    }
+}
+
+component Sensor {
+    in property <length> edge: FirstLayout.sensors.x;
+    in property <string> name;
+    in property <color> colour;
+    in property <bool> known;
+    out property <length> dot-x: root.edge - name.reach + name.lead - FirstLayout.sensor-dot-gap;
+    x: 0;
+    y: 0;
+    name := Letters {
+        edge: root.edge;
+        base: FirstLayout.sensors.y;
+        right: true;
+        text: root.name;
+        colour: Tokens.label;
+    }
+    Rectangle {
+        x: root.dot-x - self.width / 2;
+        y: FirstLayout.top-row - self.height / 2;
+        width: FirstLayout.sensor-dot;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: root.known ? root.colour : transparent;
+        border-width: root.known ? 0px : Tokens.outline;
+        border-color: Tokens.quiet;
+    }
+}
+
+component Three {
+    x: 0;
+    y: 0;
+    heart := Sensor {
+        name: "Heart rate";
+        colour: Tokens.heart;
+        known: Sensors.heart;
+    }
+    cadence := Sensor {
+        edge: heart.dot-x - FirstLayout.sensors-gap;
+        name: "Cadence";
+        colour: Tokens.cadence;
+        known: Sensors.cadence;
+    }
+    Sensor {
+        edge: cadence.dot-x - FirstLayout.sensors-gap;
+        name: "Trainer";
+        colour: Tokens.power;
+        known: Sensors.trainer;
+    }
+}
+
+// Without Bluetooth it does not matter which sensors there are. The settings say it beside the sensors, where the key to the
+// system is, and there the three stay.
+component Deaf inherits Pressable {
+    x: FirstLayout.sensors.x + Layout.choice-beside - self.width;
+    y: FirstLayout.top-row - self.height / 2;
+    width: word.reach - word.lead + 2 * Layout.choice-beside;
+    height: Layout.choice-height;
+    radius: Tokens.filter;
+    pressed => { Rooms.go(Room.settings); }
+    word := Letters {
+        edge: Layout.choice-beside;
+        base: FirstLayout.sensors.y - root.y;
+        text: Sensors.why;
+        weight: Tokens.bold;
+    }
+}
+
+component RoomKey inherits Pressable {
+    in property <Room> room;
+    in property <Room> here;
+    in property <bool> away;
+    property <bool> own: root.room == root.here;
+    waits: root.own && !root.away;
+    y: FirstLayout.top-row - self.height / 2;
+    // as wide as the word and as much beside it as beside any other
+    width: word.reach - word.lead + 2 * Layout.choice-beside;
+    height: Layout.choice-height;
+    radius: Tokens.filter;
+    pressed => { Rooms.go(root.room); }
+    word := Letters {
+        edge: Layout.choice-beside;
+        base: FirstLayout.sensors.y - root.y;
+        text: root.text;
+        weight: root.own ? Tokens.bold : Tokens.book;
+        colour: root.own ? Tokens.ivory : Tokens.label;
+    }
+}
+
+export component TopRow {
+    in property <Room> here;
+    // "Today" leads back to the workout of today.
+    in property <bool> away;
+    // The name of the app is not there yet.
+    in property <bool> nameless;
+    x: 0;
+    y: 0;
+
+    if !root.nameless: Lockup { }
+
+    property <bool> deaf: !Anew.simulated && Sensors.deaf && root.here != Room.settings;
+    if !Anew.simulated && !root.deaf: Three { }
+
+    for own[i] in [
+        { room: Room.today, text: "Today" },
+        { room: Room.calendar, text: "Calendar" },
+        { room: Room.progress, text: "Progress" },
+        { room: Room.settings, text: "Settings" },
+    ]: RoomKey {
+        // the last one ends at the margin, bold or not
+        x: !Anew.simulated ? FirstLayout.rooms[i] - Layout.choice-beside : own.room == Room.settings ? FirstLayout.sensors.x + Layout.choice-beside - self.width : FirstLayout.rooms[i] + FirstLayout.rooms-aside - Layout.choice-beside;
+        room: own.room;
+        here: root.here;
+        away: root.away;
+        text: own.text;
+    }
+    if root.deaf: Deaf { }
+}

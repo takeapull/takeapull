@@ -1,0 +1,33 @@
+# License gate for the permissive crates (license "MIT OR Apache-2.0").
+#
+# scripts/check-licenses.sh runs cargo-deny once per permissive crate, with
+# that crate as the only root, so the check covers exactly that crate and its
+# full dependency tree, dev-dependencies included. A permissive crate that
+# pulls in a GPL workspace crate or a copyleft third-party crate fails here.
+# The GPL crates are not checked against this list. See "Licenses" in
+# CLAUDE.md.
+
+[graph]
+all-features = true
+
+[licenses]
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "BSL-1.0",
+    "CC0-1.0",
+    "Unlicense",
+]
+confidence-threshold = 0.93
+unused-allowed-license = "allow"
+# Check dev- and build-dependencies too, not only what ships.
+include-dev = true
+include-build = true

@@ -1,0 +1,11 @@
+Take a Pull
+Copyright (c) 2026 Nikita Chuguevskiy and Take a Pull contributors
+https://github.com/takeapull/takeapull
+
+The app is free software under the GNU General Public License, version 3 or later: see LICENSE.
+The libraries takeapull-core, takeapull-formats and takeapull-commons are under the MIT licence or the
+Apache License 2.0, at your choice: see LICENSE-MIT and LICENSE-APACHE.
+
+The licences do not cover the name "Take a Pull", the logo and the app icon as signs of an app. For the app
+this is an additional term under section 7(e) of the GPL. The rule is in
+https://github.com/takeapull/takeapull/blob/main/docs/name-and-logo.md

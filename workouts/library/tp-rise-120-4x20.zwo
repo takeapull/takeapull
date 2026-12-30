@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Rise 4 × 20</name>
+    <description>Four 20-minute efforts that each step up halfway, the second pair higher and finishing at a quicker cadence, for a structured long tempo day.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.72"/>
+        <SteadyState Duration="600" Power="0.76"/>
+        <SteadyState Duration="600" Power="0.81"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="600" Power="0.76"/>
+        <SteadyState Duration="600" Power="0.81"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="600" Power="0.78"/>
+        <SteadyState Duration="600" Power="0.84" Cadence="92"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="600" Power="0.78"/>
+        <SteadyState Duration="600" Power="0.84" Cadence="92"/>
+        <Cooldown Duration="900" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

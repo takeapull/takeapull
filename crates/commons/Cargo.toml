@@ -1,0 +1,11 @@
+[package]
+name = "takeapull-commons"
+description = "Watt Commons schema, what is taken out on the device, and donation bundle"
+license = "MIT OR Apache-2.0"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

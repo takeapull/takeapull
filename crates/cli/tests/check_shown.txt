@@ -1,0 +1,582 @@
+== good, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+KEEP THE SAME RHYTHM. It brakes harder now, on purpose. Stay in this gear.
+KEEP THE SAME RHYTHM. It brakes less again. Stay in this gear.
+TURN THE PEDALS FASTER. In the same gear, at least 0 turns a minute.
+STOP PEDALLING. Keep your feet still until you see "PEDAL AGAIN".
+PEDAL AGAIN. At your usual rhythm, in the same gear.
+KEEP PEDALLING. The link is cut on purpose. The app is looking for your trainer.
+KEEP THE SAME RHYTHM. It gets its target back in a moment.
+ALMOST DONE. The load goes off.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   0.0 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+   You can get off the bike.
+
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+
+== shifts-down, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+KEEP THE SAME RHYTHM. It brakes harder now, on purpose. Stay in this gear.
+KEEP THE SAME RHYTHM. It brakes less again. Stay in this gear.
+TURN THE PEDALS FASTER. In the same gear, at least 0 turns a minute.
+STOP PEDALLING. Keep your feet still until you see "PEDAL AGAIN".
+PEDAL AGAIN. At your usual rhythm, in the same gear.
+KEEP PEDALLING. The link is cut on purpose. The app is looking for your trainer.
+KEEP THE SAME RHYTHM. It gets its target back in a moment.
+ALMOST DONE. The load goes off.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+==============================================================================
+
+   U N C L E A R
+
+==============================================================================
+
+   When you pedalled faster, the speed of your trainer rose much less than
+   your rhythm, as after a change of gear.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Not clear
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   0.0 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+   Did you change gear while you pedalled faster? Press y or n: 
+   You can get off the bike.
+
+   The lighter gear may have kept the load the same, and not your trainer.
+   Ride the whole test once more in one gear, and the app may be able to tell.
+   Try once more? Press y or n: 
+The simulated trainer was left without a load.
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+KEEP THE SAME RHYTHM. It brakes harder now, on purpose. Stay in this gear.
+KEEP THE SAME RHYTHM. It brakes less again. Stay in this gear.
+TURN THE PEDALS FASTER. In the same gear, at least 0 turns a minute.
+STOP PEDALLING. Keep your feet still until you see "PEDAL AGAIN".
+PEDAL AGAIN. At your usual rhythm, in the same gear.
+KEEP PEDALLING. The link is cut on purpose. The app is looking for your trainer.
+KEEP THE SAME RHYTHM. It gets its target back in a moment.
+ALMOST DONE. The load goes off.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+==============================================================================
+
+   U N C L E A R
+
+==============================================================================
+
+   When you pedalled faster, the speed of your trainer rose much less than
+   your rhythm, as after a change of gear.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Not clear
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   0.0 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+   Did you change gear while you pedalled faster? Press y or n: 
+   You can get off the bike.
+
+   The gear was changed again while the pedals turned faster. It stays unclear
+   whether your trainer changes the load when the app asks.
+
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+
+== no-rhythm, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+KEEP THE SAME RHYTHM. It brakes harder now, on purpose. Stay in this gear.
+KEEP THE SAME RHYTHM. It brakes less again. Stay in this gear.
+STOP PEDALLING. Keep your feet still until you see "PEDAL AGAIN".
+PEDAL AGAIN. At your usual rhythm, in the same gear.
+KEEP PEDALLING. The link is cut on purpose. The app is looking for your trainer.
+KEEP THE SAME RHYTHM. It gets its target back in a moment.
+ALMOST DONE. The load goes off.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+==============================================================================
+
+   U N C L E A R
+
+==============================================================================
+
+   This test cannot show whether your trainer changes the load. The reason: it
+   sends no cadence and no speed, so the legs may have held the target.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Not clear
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   0.0 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+   You can get off the bike.
+
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+
+== not-supported, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+ALMOST DONE. The load goes off.
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power but could not set the load. The reason: it refused
+   a target: not supported.
+
+   No load             Showed power
+   Load on             Refused
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer says that it has let go.
+
+   You can get off the bike.
+
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+
+== range-too-high, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+ALMOST DONE. The load goes off.
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   The app reads your power but could not set the load. The reason: its lowest
+   target is above the highest of this test.
+
+   No load             Showed power
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   No load was set.
+
+   You can get off the bike.
+
+   Press any key for the report. 
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+
+== no-link, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+ALMOST DONE. The load goes off.
+==============================================================================
+
+   N O T     C O N N E C T E D
+
+==============================================================================
+
+   The app saw your trainer but could not connect to it. Is another app or a
+   bike computer connected to it? Close it and try again.
+
+   No load was set.
+
+   You can get off the bike.
+
+   Then that is all for today. No report was made, and nothing was sent.
+The simulated trainer was left without a load.
+
+== stays-away, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+KEEP THE SAME RHYTHM. It brakes harder now, on purpose. Stay in this gear.
+KEEP THE SAME RHYTHM. It brakes less again. Stay in this gear.
+TURN THE PEDALS FASTER. In the same gear, at least 0 turns a minute.
+STOP PEDALLING. Keep your feet still until you see "PEDAL AGAIN".
+PEDAL AGAIN. At your usual rhythm, in the same gear.
+KEEP PEDALLING. The link is cut on purpose. The app is looking for your trainer.
+ALMOST DONE. The load goes off.
+==============================================================================
+
+   W O R K S     I N     P A R T
+
+==============================================================================
+
+   It changed the load each time the app asked and let go at the end. After
+   the app cut the link, it did not find the trainer again within 0 seconds.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Not found again
+
+   Your trainer says that it has let go.
+
+   You can get off the bike.
+
+   The app does not know the model of your trainer. Type make and model as
+   they are printed on it, and please no serial number.
+   Make and model, or Enter to leave it out: 
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+
+== comes-back, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+THE LINK IS LOST. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+ONE MOMENT. The app is taking the load away. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+ONE MOMENT. The app is taking the load away.
+ONCE MORE. The link was gone for a moment, so this part comes again. The load is off.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+KEEP THE SAME RHYTHM. It brakes harder now, on purpose. Stay in this gear.
+KEEP THE SAME RHYTHM. It brakes less again. Stay in this gear.
+TURN THE PEDALS FASTER. In the same gear, at least 0 turns a minute.
+STOP PEDALLING. Keep your feet still until you see "PEDAL AGAIN".
+PEDAL AGAIN. At your usual rhythm, in the same gear.
+KEEP PEDALLING. The link is cut on purpose. The app is looking for your trainer.
+KEEP THE SAME RHYTHM. It gets its target back in a moment.
+ALMOST DONE. The load goes off.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+==============================================================================
+
+   W O R K S
+
+==============================================================================
+
+   It changed the load each time the app asked, let go at the end, and came
+   back after the app cut the link.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Found again
+
+   0.0 seconds to find it again after the link was cut.
+
+   Your trainer says that it has let go.
+
+   You can get off the bike.
+
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+
+== goes-away, code 1
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+THE LINK IS LOST. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   The link to your trainer went and did not come back.
+
+   No load             Showed power
+   Load on             Not tried
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+
+   The app does not know the model of your trainer. Type make and model as
+   they are printed on it, and please no serial number.
+   Make and model, or Enter to leave it out: 
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+The simulated trainer was left with a load of 0 W.
+
+== keeps-the-load, code 1
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+KEEP THE SAME RHYTHM. It brakes harder now, on purpose. Stay in this gear.
+KEEP THE SAME RHYTHM. It brakes less again. Stay in this gear.
+TURN THE PEDALS FASTER. In the same gear, at least 0 turns a minute.
+STOP PEDALLING. Keep your feet still until you see "PEDAL AGAIN".
+PEDAL AGAIN. At your usual rhythm, in the same gear.
+KEEP PEDALLING. The link is cut on purpose. The app is looking for your trainer.
+ONE MOMENT. The app is taking the load away. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+THE LINK IS LOST. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it. The app is looking for it to take the load away.
+ONE MOMENT. The app is taking the load away. Your trainer may still brake. If the pedals are heavy, stop pedalling and unplug it.
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   Your trainer did not let go at the end. Please do not use it with the app
+   for now.
+
+   No load             Showed power
+   Load on             Braked
+   More load           Braked harder
+   Less, then faster   Same load when faster
+   Stop, go            Braked again
+   Reconnect           Not tried
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+
+   The app does not know the model of your trainer. Type make and model as
+   they are printed on it, and please no serial number.
+   Make and model, or Enter to leave it out: 
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+
+   Your trainer may still brake. If the pedals are heavy, stop pedalling and
+   unplug it.
+The simulated trainer was left with a load of 0 W.
+
+== overshoots, code 0
+
+TEST YOUR TRAINER
+About three minutes on the bike show whether it works with Take a Pull.
+A simulated rider turns the pedals. Any key stops the test at once. Its report
+cannot be sent.
+
+Which power is easy for you, in watts? From 0 to 0, or Enter for 0: Easy is 0 W. The highest will be 0 W, for 0 seconds.
+
+START PEDALLING. The app is connecting to your trainer.
+START PEDALLING. The first 0 seconds are without load.
+PEDAL EASILY. Find a gear and a rhythm that you can keep.
+KEEP THE SAME RHYTHM. The trainer brakes now. Stay in this gear.
+If the pedals stay heavy and nothing here helps, stop pedalling and unplug your trainer: without power it lets go.
+ALMOST DONE. The load goes off.
+==============================================================================
+
+   D O E S     N O T     W O R K
+
+==============================================================================
+
+   Your trainer braked much harder than it was asked to, so the app stopped
+   early. Please do not use it with the app for now.
+
+   No load             Showed power
+   Load on             Braked too hard
+   More load           Not tried
+   Less, then faster   Not tried
+   Stop, go            Not tried
+   Reconnect           Not tried
+
+   Your trainer says that it has let go.
+
+   You can get off the bike.
+
+This is the whole report, from the first line of dashes to the second:
+
+   ------------------------ the report begins here ------------------------
+   ------------------------- the report ends here -------------------------
+
+   It is in the file trainer-report.txt, in your home folder.
+   This is the report of a simulated trainer, so it cannot be sent.
+The simulated trainer was left without a load.
+

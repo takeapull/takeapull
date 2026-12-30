@@ -1,0 +1,606 @@
+// The ride screen. What it shows is in `Riding`, which `src/screen.rs` fills; where, in `Layout`.
+
+import { Tokens } from "tokens.slint";
+import { AskLayout, Layout, Place, Spot } from "layout.slint";
+import { Pause, PauseLayer, Stands } from "pause.slint";
+import { Anew } from "anew.slint";
+import { News } from "news.slint";
+import { Bead, BeadDot, Doubt, Drawn, Filled, Hollow, HollowFigure, Kept, Letters, MinuteRuler, Minutes, Ring, Stroke, Value, Wire, WireLine, Word } from "parts.slint";
+
+// What the trainer does with the target.
+export enum Brake {
+    holds,
+    // It gives no control, or does not take a target.
+    refuses,
+    // It does not answer, and may hold any target or none.
+    silent,
+}
+
+// What a sensor reads. If it is lost, for how long nothing has come from it, and nothing if there was never one.
+export struct Figure {
+    text: string,
+    lost: bool,
+    silent: string,
+    // Only that of the power has one, as long as the rider is off the target.
+    hollow: Hollow,
+    // Only that of the power.
+    brake: Brake,
+}
+
+// The last readings of a sensor, up to now.
+export struct Readings {
+    line: Stroke,
+    now: Place,
+    // Whether there is a reading now.
+    known: bool,
+}
+
+// The zones of a figure: how high the bar of each is, and how many of them are lit.
+export struct Crest {
+    // Without it nothing is there.
+    there: bool,
+    lost: bool,
+    heights: [length],
+    lit: int,
+    name: string,
+}
+
+export global Riding {
+    // Nobody has pedalled yet.
+    in property <bool> waits;
+    in property <bool> paused;
+    // The window is closed and waits for the trainer. The ride is over, and no figure changes any more.
+    in property <bool> letting-go;
+    in property <Figure> power;
+    in property <Figure> cadence;
+    in property <Figure> heart;
+    // What the target is called, and in a step without one the mean power so far.
+    in property <string> target-name;
+    in property <string> target;
+    // The sign of a ramp, as if it stood at 0: of the step under way, and of the next one. A level step has none.
+    in property <Stroke> target-lean;
+    in property <Stroke> next-lean;
+    // The name of the step, and how long it still is.
+    in property <string> step;
+    in property <string> time;
+    in property <string> time-unit;
+    // The power of the next step, or what else is to be said of it.
+    in property <string> next-power;
+    in property <string> next-unit;
+    in property <string> next-time;
+    // Up, down or level: a piece of the line itself.
+    in property <Stroke> next-form;
+    // The last seconds of a step: what comes next stands on a plate.
+    in property <bool> changing;
+    // The beginning of a ride, when the hint is there.
+    in property <bool> beginning;
+
+    in property <Wire> power-wire;
+    in property <Wire> cadence-wire;
+    in property <Wire> heart-wire;
+    // The part of it that does not move with the arm.
+    in property <Stroke> heart-rest;
+    in property <[Bead]> beads;
+    // While the rider is off the target the wire of the power comes in beside this line.
+    in property <Stroke> target-line;
+    in property <Readings> cadence-trace;
+    in property <Readings> heart-trace;
+    in property <Crest> power-crest;
+    in property <Crest> heart-crest;
+
+    // The workout: the blocks of its steps, and that of the step that is ridden now.
+    in property <Stroke> blocks;
+    in property <Stroke> present;
+    // What has been ridden.
+    in property <Stroke> done;
+    // The end of it, right of an upright.
+    in property <Stroke> end;
+    in property <length> end-from;
+    in property <Place> now;
+    // How long the ride is by now, without its pauses, and the work in kilojoules.
+    in property <string> ridden;
+    in property <string> work;
+    // The upright line over "now", as if that were at 0.
+    in property <Stroke> dashes;
+    in property <Minutes> minutes;
+    // The tick of "now", as if it were at 0, and where it is.
+    in property <Stroke> now-tick;
+    in property <length> tick-at;
+
+    in property <image> rider;
+    in property <Place> rider-at;
+    // How much larger he is shown than he was drawn, until he is drawn for the window as it is now.
+    in property <float> rider-grown: 1;
+
+    // Space, a click, or the key.
+    callback pause();
+}
+
+component Label inherits Word {
+    colour: Tokens.label;
+}
+
+// For how long nothing has come from a sensor.
+component Silent {
+    in property <Spot> spot;
+    in property <string> time;
+    x: 0;
+    y: 0;
+    words := Letters {
+        edge: root.spot.right ? root.spot.x - time.reach - Layout.small-unit-gap : root.spot.x;
+        base: root.spot.y;
+        size: root.spot.size;
+        right: root.spot.right;
+        text: "No signal";
+    }
+    time := Letters {
+        edge: root.spot.right ? root.spot.x : root.spot.x - words.lead + words.reach + Layout.small-unit-gap;
+        base: root.spot.y;
+        size: root.spot.size;
+        right: root.spot.right;
+        boxed: true;
+        text: root.time;
+        weight: Tokens.bold;
+    }
+}
+
+// The rider. The picture has the pixels of the screen, so it is not scaled once it is there.
+export component Rider inherits Image {
+    x: Riding.rider-at.x;
+    y: Riding.rider-at.y;
+    width: self.source.width * 1phx * Riding.rider-grown;
+    height: self.source.height * 1phx * Riding.rider-grown;
+    source: Riding.rider;
+}
+
+// Label, value and the line of the last readings.
+export component Reading {
+    in property <string> name;
+    in property <string> unit;
+    in property <Figure> figure;
+    in property <color> colour;
+    in property <Readings> trace;
+    in property <Spot> label-spot;
+    in property <Spot> spot;
+    // Where it says that it is lost.
+    in property <Spot> silent-spot;
+    // Where the ink of the label begins and ends.
+    out property <length> begins: root.label-spot.right ? label.edge - label.reach + label.lead : label.edge;
+    out property <length> named: label.end;
+    x: 0;
+    y: 0;
+    label := Label {
+        spot: root.label-spot;
+        text: root.name;
+    }
+    property <bool> hollow: root.figure.hollow.edge != "";
+    if root.hollow: HollowFigure {
+        hollow: root.figure.hollow;
+        colour: Riding.letting-go ? Tokens.quiet : root.colour;
+    }
+    Value {
+        spot: root.spot;
+        absent: root.hollow;
+        text: root.figure.text;
+        unit: root.unit;
+        gap: Layout.unit-gap;
+        colour: root.figure.lost || Riding.letting-go ? Tokens.quiet : root.colour;
+        weight: root.figure.lost ? Tokens.book : Tokens.bold;
+    }
+    if root.figure.silent != "": Silent {
+        spot: root.silent-spot;
+        time: root.figure.silent;
+    }
+    if root.trace.known: Drawn {
+        stroke: root.trace.line;
+        colour: root.colour;
+        weight: Tokens.wire;
+    }
+    if root.trace.known: Ring {
+        place: root.trace.now;
+        size: Tokens.small-now;
+        dot: Tokens.small-now-dot;
+        colour: root.colour;
+    }
+}
+
+// What comes next.
+component Coming {
+    in property <color> colour;
+    // The last seconds before the next step: on a plate, which begins and ends a little beyond the row.
+    property <length> next-edge: Layout.next.x - (Riding.changing ? Layout.next-plate-beyond : 0px);
+    property <color> next-colour: Riding.changing ? Tokens.ground : root.colour;
+    x: 0;
+    y: 0;
+    label := Label {
+        spot: Layout.next-label;
+        text: "Next";
+    }
+    Drawn {
+        stroke: Riding.next-lean;
+        x: Layout.next-label.x - label.reach + label.lead - Layout.lean-gap - Layout.lean.width + self.stroke.x;
+        colour: root.colour;
+        weight: Tokens.wire;
+    }
+    if Riding.changing: Rectangle {
+        x: next-form.x - Layout.next-plate-beyond - Riding.next-form.x;
+        y: Layout.next-plate.y;
+        width: Layout.next.x - self.x;
+        height: Layout.next-plate.height;
+        border-radius: Tokens.plate;
+        background: Tokens.ivory;
+    }
+    next-time := Letters {
+        edge: root.next-edge;
+        base: Layout.next.y;
+        size: Layout.next.size;
+        right: true;
+        text: Riding.next-time;
+        weight: Tokens.bold;
+        colour: root.next-colour;
+    }
+    next-power := Value {
+        property <length> edge: root.next-edge - (Riding.next-time == "" ? 0px : next-time.reach + Layout.next-gap);
+        spot: { x: self.edge, y: Layout.next.y, size: Layout.next.size, right: true };
+        text: Riding.next-power;
+        unit: Riding.next-unit;
+        unit-size: Tokens.note;
+        gap: Layout.small-unit-gap;
+        colour: root.next-colour;
+        unit-colour: Riding.changing ? Tokens.ground : Tokens.quiet;
+    }
+    next-form := Drawn {
+        stroke: Riding.next-form;
+        x: next-power.edge - next-power.reach - Layout.next-form-gap - Layout.next-form.width + Riding.next-form.x;
+        colour: root.next-colour;
+        weight: Tokens.line;
+    }
+}
+
+// How long the step still is, and what comes next.
+export component Clock {
+    in property <color> colour;
+    // Something else stands in the place of what comes next.
+    in property <bool> covered;
+    // The question at the right end of the row ends so far before the margin.
+    in property <length> aside;
+    x: 0;
+    y: 0;
+    Label {
+        spot: News.asking ? {
+            x: Layout.step-label.x - root.aside - News.wide - AskLayout.step-gap,
+            y: AskLayout.step,
+            size: Layout.step-label.size,
+            right: true,
+        } : Layout.step-label;
+        text: Riding.step;
+    }
+    Value {
+        spot: Layout.time;
+        text: Riding.time;
+        unit: Riding.time-unit;
+        gap: Layout.unit-gap;
+        colour: root.colour;
+    }
+    if !root.covered: Coming {
+        colour: root.colour;
+    }
+}
+
+// The time and the work so far, in one row with its middle over "now".
+component SoFarOverNow {
+    property <length> wide: time.reach - time.lead + 2 * Layout.now-gap + point.reach + work.reach + Layout.now-unit-gap + unit.reach;
+    property <length> left: clamp(Riding.now.x - root.wide / 2, Layout.now-words.x, Layout.now-words-end - root.wide);
+    // on a whole pixel of the screen, and nothing in the row moves by itself
+    x: round(root.left / 1phx) * 1phx;
+    y: 0;
+    time := Letters {
+        edge: 0;
+        base: Layout.now-words.y;
+        size: Layout.now-words.size;
+        text: Riding.ridden;
+        weight: Tokens.bold;
+    }
+    point := Letters {
+        edge: time.end + Layout.now-gap;
+        base: Layout.now-words.y;
+        size: Layout.now-words.size;
+        boxed: true;
+        text: "·";
+        colour: Tokens.quiet;
+    }
+    work := Letters {
+        edge: point.edge + point.reach + Layout.now-gap;
+        base: Layout.now-words.y;
+        size: Layout.now-words.size;
+        boxed: true;
+        text: Riding.work;
+        weight: Tokens.bold;
+    }
+    unit := Letters {
+        edge: work.edge + work.reach + Layout.now-unit-gap;
+        base: Layout.now-words.y;
+        boxed: true;
+        text: "kJ";
+        colour: Tokens.quiet;
+    }
+}
+
+// The zones of a figure beside its name: bars that are highest where the rider is.
+component CrestBars {
+    in property <Crest> crest;
+    // The end of the ink of the name, or, at the right of the screen, its beginning.
+    in property <length> beside;
+    in property <length> base;
+    in property <bool> right;
+    in property <color> colour;
+    property <color> lit: Riding.letting-go ? Tokens.quiet : root.colour;
+    property <length> wide: (root.crest.heights.length - 1) * Layout.crest-pitch + Tokens.crest-bar;
+    property <length> begins: root.right ? root.beside - Layout.crest-gap - root.wide : root.beside + Layout.crest-gap;
+    // on a whole pixel of the screen, so that the bars are sharp
+    property <length> left: round(root.begins / 1phx) * 1phx;
+    x: 0;
+    y: 0;
+    for own[i] in root.crest.heights: Rectangle {
+        x: root.left + i * Layout.crest-pitch;
+        y: root.base - Layout.crest-over - self.height / 2;
+        width: Tokens.crest-bar;
+        height: own;
+        border-radius: self.width / 2;
+        background: i < root.crest.lit ? root.lit : root.crest.lost ? Tokens.absent : Tokens.quiet;
+    }
+    Letters {
+        edge: root.right ? root.left - Layout.crest-name-gap : root.left + root.wide + Layout.crest-name-gap;
+        base: root.base;
+        right: root.right;
+        text: root.crest.name;
+        weight: Tokens.bold;
+        colour: root.lit;
+    }
+}
+
+// What has been ridden, from one upright to another.
+component DoneLine {
+    in property <Stroke> line;
+    in property <length> from;
+    in property <length> to;
+    x: root.from;
+    y: 0;
+    width: root.to - root.from;
+    height: Layout.height;
+    Rectangle {
+        clip: true;
+        Rectangle {
+            x: -root.from;
+            y: 0;
+            Drawn {
+                stroke: root.line;
+                colour: Tokens.power;
+                weight: Tokens.line;
+                round: false;
+            }
+        }
+    }
+}
+
+export component RideScreen {
+    width: Layout.width;
+    height: Layout.height;
+    // Time stands still.
+    property <bool> still: Riding.paused || Riding.letting-go;
+    // Letting go of the trainer has its own words.
+    property <bool> in-doubt: Pause.may-brake && !Riding.letting-go;
+    // The plan waits then, and before the ride has begun.
+    property <color> plan-colour: root.still || Riding.waits ? Tokens.quiet : Tokens.ivory;
+
+    TouchArea {
+        clicked => {
+            if !Riding.paused {
+                Riding.pause();
+            }
+        }
+    }
+
+    // The workout, under everything.
+    Kept {
+        area: Layout.kept-workout;
+        if !root.still: Drawn {
+            // Slint has dashes too, but not such that grow with the window
+            stroke: Riding.dashes;
+            x: Riding.now.x + Riding.dashes.x;
+            colour: Tokens.quiet;
+            weight: Tokens.wire;
+            round: false;
+        }
+        Filled {
+            shape: Riding.blocks;
+            colour: Tokens.absent;
+        }
+        Filled {
+            shape: Riding.present;
+            colour: Tokens.present;
+        }
+        DoneLine {
+            line: Riding.done;
+            to: Riding.end-from;
+        }
+        MinuteRuler { own: Riding.minutes; }
+        Drawn {
+            stroke: Riding.now-tick;
+            x: Riding.tick-at + self.stroke.x;
+            colour: Tokens.power;
+            weight: Tokens.tick;
+        }
+    }
+
+    Kept {
+        area: { x: Riding.end-from - Layout.end-room, y: Layout.kept-workout.y, width: Layout.kept-end, height: Layout.kept-workout.height };
+        DoneLine {
+            line: Riding.end;
+            from: Riding.end-from;
+            to: root.width;
+        }
+        Ring {
+            place: Riding.now;
+            size: Tokens.now;
+            dot: Tokens.now-dot;
+            weight: Tokens.tick;
+            colour: Tokens.power;
+        }
+    }
+
+    // a pause has words of its own there
+    if !root.still && !Riding.waits: SoFarOverNow { }
+
+    Rider {
+        opacity: Riding.paused ? Tokens.rider-paused : 1;
+        animate opacity { duration: Tokens.fade; }
+    }
+
+    Kept {
+        area: Layout.kept-wires;
+        Drawn {
+            stroke: Riding.target-line;
+            colour: Tokens.ivory;
+            weight: Tokens.wire;
+            round: false;
+        }
+        WireLine {
+            wire: Riding.power-wire;
+            colour: Tokens.power;
+        }
+        WireLine {
+            wire: Riding.cadence-wire;
+            colour: Tokens.cadence;
+        }
+    }
+    WireLine {
+        wire: Riding.heart-wire;
+        colour: Tokens.heart;
+        kept: false;
+    }
+    // Left: what is given.
+    Kept {
+        area: Layout.kept-left;
+        if Riding.power-crest.there: CrestBars {
+            crest: Riding.power-crest;
+            beside: power.named;
+            base: Layout.power-label.y;
+            colour: Tokens.power;
+        }
+        power := Reading {
+            name: "Power";
+            unit: "W";
+            figure: Riding.power;
+            colour: Tokens.power;
+            label-spot: Layout.power-label;
+            spot: Layout.power;
+            silent-spot: Layout.power-silent;
+        }
+        target := Label {
+            spot: Layout.target-label;
+            text: Riding.target-name;
+        }
+        Drawn {
+            stroke: Riding.target-lean;
+            x: target.end + Layout.lean-gap + self.stroke.x;
+            colour: root.plan-colour;
+            weight: Tokens.wire;
+        }
+        Value {
+            spot: Layout.target;
+            text: Riding.target;
+            unit: "W";
+            unit-size: Tokens.note;
+            gap: Layout.small-unit-gap;
+            colour: root.plan-colour;
+        }
+        Reading {
+            name: "Cadence";
+            unit: "rpm";
+            figure: Riding.cadence;
+            colour: Tokens.cadence;
+            trace: Riding.cadence-trace;
+            label-spot: Layout.cadence-label;
+            spot: Layout.cadence;
+            silent-spot: Layout.cadence-silent;
+        }
+    }
+
+    // Longer than the place of what is given.
+    if Riding.letting-go || Riding.power.brake != Brake.holds: Letters {
+        edge: Layout.brake.x;
+        base: Layout.brake.y;
+        size: Layout.brake.size;
+        text: Riding.letting-go ? "Letting go of the trainer" : Riding.power.brake == Brake.silent ? "The trainer does not answer" : "The trainer does not follow";
+    }
+
+    // Right: how long still, what comes next, and the heart.
+    Kept {
+        area: News.asking ? Layout.kept-right-asked : Layout.kept-right;
+        Drawn {
+            stroke: Riding.heart-rest;
+            colour: Tokens.heart;
+            weight: Tokens.wire;
+            round: false;
+        }
+        Clock {
+            colour: root.plan-colour;
+            covered: root.in-doubt;
+        }
+        if root.in-doubt: Doubt {
+            lines: Pause.doubt;
+            area: Layout.doubt;
+            beside: Layout.doubt-beside;
+        }
+        if Riding.heart-crest.there: CrestBars {
+            crest: Riding.heart-crest;
+            beside: heart.begins;
+            base: Layout.heart-label.y;
+            right: true;
+            colour: Tokens.heart;
+        }
+        heart := Reading {
+            name: "Heart rate";
+            unit: "bpm";
+            figure: Riding.heart;
+            colour: Tokens.heart;
+            trace: Riding.heart-trace;
+            label-spot: Layout.heart-label;
+            spot: Layout.heart;
+            silent-spot: Layout.heart-silent;
+        }
+    }
+
+    // Over all wires.
+    for bead in Riding.beads: BeadDot {
+        bead: bead;
+    }
+
+    if Riding.beginning && !root.still: hint := Letters {
+        edge: Layout.hint.x - (self.reach - self.lead) / 2;
+        base: Layout.hint.y;
+        size: Layout.hint.size;
+        text: Pause.feels ? "To pause: stop pedalling, press Space, or click" : "To pause: press Space, or click";
+        colour: Tokens.label;
+    }
+    if Anew.simulated && (Riding.letting-go || !(Riding.waits || Riding.paused)): Letters {
+        edge: Layout.paused.x;
+        base: Layout.paused.y;
+        text: Pause.note;
+        colour: Tokens.label;
+    }
+    if Pause.unsaved && !Riding.paused && !Anew.simulated: Letters {
+        edge: Layout.paused.x;
+        base: Layout.paused.y;
+        text: "This ride is not being saved. You can try again at the end.";
+        colour: Tokens.label;
+    }
+    // nobody can begin any more, or go on
+    if Riding.waits && !Riding.letting-go: Stands {
+        state: "Ready";
+        way: Pause.gone ? Pause.looks : Anew.simulated ? "It begins by itself" : "Pedal to begin";
+        note: Anew.simulated ? Pause.note : "";
+    }
+    if Riding.paused && !Riding.letting-go: PauseLayer { }
+}

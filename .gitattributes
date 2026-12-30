@@ -1,0 +1,7 @@
+# The same bytes on every system. Git for Windows would otherwise give every line another end, and the tests that compare
+# files byte by byte, the scripts and the fixtures would not be what they are elsewhere.
+* text=auto eol=lf
+*.der binary
+*.f32 binary
+*.fit binary
+*.glb binary

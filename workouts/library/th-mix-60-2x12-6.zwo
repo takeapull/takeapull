@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Threshold Mix 2 × 12 + 6</name>
+    <description>Two 12-minute efforts at 96 % of FTP, then a 6-minute rise from 93 to 103 %, so the workout ends on its strongest minutes.</description>
+    <sportType>bike</sportType>
+    <category>threshold</category>
+    <workout>
+        <Warmup Duration="300" PowerLow="0.50" PowerHigh="0.50"/>
+        <Warmup Duration="300" PowerLow="0.60" PowerHigh="0.60"/>
+        <Warmup Duration="240" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="720" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="720" Power="0.96"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <Ramp Duration="360" PowerLow="0.93" PowerHigh="1.03"/>
+        <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

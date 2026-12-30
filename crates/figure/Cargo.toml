@@ -1,0 +1,17 @@
+[package]
+name = "takeapull-figure"
+description = "The moving rider: where every bone is, for any riding pose, any moment of a ride and any change between poses"
+license = "GPL-3.0-or-later"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+# Numbers are read as exactly as they are written: the tests compare frames bit by bit.
+serde_json = { workspace = true, features = ["float_roundtrip"] }

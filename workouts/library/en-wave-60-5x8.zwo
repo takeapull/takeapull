@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Wave 5 × 8</name>
+    <description>Five waves of 3 minutes at upper endurance with a quicker cadence, each after 5 minutes of easier riding, to practise changing pace and pedalling speed.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.45" PowerHigh="0.62"/>
+        <Warmup Duration="30" PowerLow="0.62" PowerHigh="0.62" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.62" PowerHigh="0.62"/>
+        <Warmup Duration="30" PowerLow="0.62" PowerHigh="0.62" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.62" PowerHigh="0.62"/>
+        <SteadyState Duration="300" Power="0.65"/>
+        <SteadyState Duration="180" Power="0.75" Cadence="95"/>
+        <SteadyState Duration="300" Power="0.65"/>
+        <SteadyState Duration="180" Power="0.75" Cadence="95"/>
+        <SteadyState Duration="300" Power="0.65"/>
+        <SteadyState Duration="180" Power="0.75" Cadence="95"/>
+        <SteadyState Duration="300" Power="0.65"/>
+        <SteadyState Duration="180" Power="0.75" Cadence="95"/>
+        <SteadyState Duration="300" Power="0.65"/>
+        <SteadyState Duration="180" Power="0.75" Cadence="95"/>
+        <SteadyState Duration="300" Power="0.65"/>
+        <Cooldown Duration="300" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

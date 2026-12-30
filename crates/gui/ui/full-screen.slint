@@ -1,0 +1,63 @@
+// The window fills the screen, or it is one with a frame. `src/stage/filling.rs` and `src/window/filling.rs` do that.
+
+import { Tokens } from "tokens.slint";
+import { Layout, SettingsLayout } from "layout.slint";
+import { Letters, Word } from "parts.slint";
+import { Choice, ChoiceKey, Pressable } from "keys.slint";
+
+export global FullScreen {
+    in property <bool> on;
+    // On and off.
+    in property <[Choice]> switches;
+    callback choose(int);
+    // The keys that a system has for it.
+    callback change();
+    callback quit();
+
+    // The key to quit has the keyboard.
+    in-out property <bool> focused;
+}
+
+// Without a frame there is no cross to close the window, so there is one here, where a frame has it.
+export component QuitKey inherits Pressable {
+    width: Layout.quit;
+    height: Layout.quit;
+    radius: Layout.quit / 2;
+    beyond: Layout.quit-margin;
+    text: "Quit";
+    pressed => { FullScreen.quit(); }
+    changed focused => { FullScreen.focused = self.focused; }
+    Rectangle {
+        x: root.in;
+        y: root.in;
+        width: root.width - 2 * root.in;
+        height: root.height - 2 * root.in;
+        border-radius: self.width / 2;
+        background: Tokens.surface;
+    }
+    Path {
+        width: Layout.quit-sign;
+        height: Layout.quit-sign;
+        viewbox-width: 1;
+        viewbox-height: 1;
+        commands: "M 0 0 L 1 1 M 1 0 L 0 1";
+        stroke: Tokens.ivory;
+        stroke-width: Tokens.wire;
+        stroke-line-cap: round;
+    }
+}
+
+export component FullScreenOnSettings {
+    x: 0;
+    y: 0;
+    Word {
+        spot: SettingsLayout.full-screen;
+        text: "Full screen";
+        colour: Tokens.label;
+    }
+    for own[i] in FullScreen.switches: ChoiceKey {
+        y: SettingsLayout.switches;
+        choice: own;
+        pressed => { FullScreen.choose(i); }
+    }
+}

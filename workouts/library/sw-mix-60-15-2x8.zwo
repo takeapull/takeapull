@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sweet Spot Mix 15 + 2 × 8</name>
+    <description>A 15-minute sweet-spot hold followed by two 8-minute blocks of 30-second lifts to FTP, steady first and lively after.</description>
+    <sportType>bike</sportType>
+    <category>sweet_spot</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="900" Power="0.89"/>
+        <SteadyState Duration="240" Power="0.50"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="180" Power="0.50"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="90" Power="0.86"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <Cooldown Duration="600" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Pull 2 × 20</name>
+    <description>Two 20-minute efforts at 85 % of FTP, a plain tempo benchmark to repeat every few weeks at the same power and compare heart rate and feel.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <tags><tag name="benchmark"/></tags>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="1" OnDuration="1200" OnPower="0.85" OffDuration="300" OffPower="0.50"/>
+        <SteadyState Duration="1200" Power="0.85"/>
+        <Cooldown Duration="300" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Wave 4 × 8</name>
+    <description>Four gentle waves on an easy endurance base, a short ride that keeps the legs turning over without strain.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.45" PowerHigh="0.62"/>
+        <SteadyState Duration="300" Power="0.64"/>
+        <SteadyState Duration="180" Power="0.73"/>
+        <SteadyState Duration="300" Power="0.64"/>
+        <SteadyState Duration="180" Power="0.73"/>
+        <SteadyState Duration="300" Power="0.64"/>
+        <SteadyState Duration="180" Power="0.73"/>
+        <SteadyState Duration="300" Power="0.64"/>
+        <SteadyState Duration="180" Power="0.73"/>
+        <SteadyState Duration="120" Power="0.64"/>
+        <Cooldown Duration="300" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

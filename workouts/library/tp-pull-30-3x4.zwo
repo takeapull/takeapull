@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Pull 3 × 4</name>
+    <description>Three 4-minute tempo efforts with easy riding between them in half an hour, a first ride on a trainer that shows what holding a target feels like.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.45" PowerHigh="0.65"/>
+        <IntervalsT Repeat="2" OnDuration="240" OnPower="0.80" OffDuration="180" OffPower="0.55"/>
+        <SteadyState Duration="240" Power="0.80"/>
+        <Cooldown Duration="240" PowerLow="0.55" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,313 @@
+// After the ride: whether it was what the plan asked, the ride over the plan, the heart under it, and the way out.
+
+import { Tokens } from "tokens.slint";
+import { FirstLayout, Layout, SummaryLayout } from "layout.slint";
+import { Drawn, Filled, Letters, MinuteRuler, Minutes, Next, Stroke, Word } from "parts.slint";
+import { Choice, ChoiceKey, KeyPad, Kind } from "keys.slint";
+import { Number, NumberInRow } from "number.slint";
+import { SoFar, Told } from "pause.slint";
+import { Lockup } from "top.slint";
+
+export global Summary {
+    // The workout and its ruler are on their way from the ride, and nothing else is there.
+    in property <bool> rises;
+
+    in property <Stroke> blocks;
+    in property <Stroke> ridden;
+    in property <Minutes> minutes;
+
+    // Without a heart rate its line is that of a wire on which nothing comes.
+    in property <bool> has-heart;
+    in property <Stroke> heart-line;
+    in property <string> heart;
+    in property <Told> weighted;
+    in property <Told> intensity;
+    in property <Told> work;
+    in property <Told> load;
+    // The settings had no maximum heart rate when the page was opened. This is what was set on it, if anything.
+    in property <bool> asks-max-heart;
+    in property <string> max-heart;
+
+    // How hard it was, from 1 to 10, and what that means, if anybody asks.
+    in property <bool> asks: true;
+    in property <[Choice]> efforts;
+    in property <string> effort-word;
+    in property <length> effort-word-left;
+    // The number that the pointer or the keyboard is on, from 0, or -1.
+    in-out property <int> effort-at: -1;
+    // What is asked of a ride that did not go to plan. Of any other there is nothing.
+    in property <string> question;
+    in property <length> question-left;
+    in property <[Choice]> reasons;
+
+    in property <string> name;
+    in property <string> day;
+    // Where the ride was cut short, of how much, if it was.
+    in property <string> ended;
+    in property <string> whole;
+    // How long it was, if nothing else says that.
+    in property <string> length;
+    in property <string> headline;
+    in property <length> headline-size;
+    in property <string> file;
+    // There is none, and the key does something about that.
+    in property <bool> file-lost;
+    // There is no file and never was one.
+    in property <bool> file-waits;
+    in property <string> file-key: "Show file";
+    // What there is to say of a trainer that may still hold a load. Mostly there is nothing.
+    in property <string> trainer;
+
+    callback choose(int);
+    callback say-why(int);
+    callback done();
+    callback show-file();
+}
+
+// It is there until the page is left, so that it can be put right. Nothing moves once it is set.
+component MaxHeart {
+    in property <length> after;
+    property <bool> set: Summary.max-heart != "";
+    x: 0;
+    y: 0;
+    asked := Letters {
+        visible: !root.set;
+        edge: root.after + SummaryLayout.ask-before;
+        base: SummaryLayout.numbers.y;
+        boxed: true;
+        text: "Maximum heart rate?";
+        colour: Tokens.label;
+    }
+    Letters {
+        visible: root.set;
+        edge: asked.edge;
+        base: SummaryLayout.numbers.y;
+        boxed: true;
+        text: "Maximum heart rate";
+        colour: Tokens.label;
+    }
+    NumberInRow {
+        after: asked.end;
+        base: SummaryLayout.numbers.y;
+        text: Summary.max-heart;
+        unit: "bpm";
+        number: Number.max-heart;
+    }
+    Letters {
+        edge: asked.edge + asked.lead;
+        base: SummaryLayout.ask-why;
+        size: Tokens.small;
+        text: root.set ? "Zones from the next ride on" : "Heart rate zones need it. A guess will do";
+        colour: Tokens.label;
+    }
+}
+
+component Numbers {
+    x: 0;
+    y: 0;
+    name := Word {
+        spot: SummaryLayout.numbers;
+        text: "Heart rate";
+        colour: Tokens.label;
+    }
+    figure := Next {
+        base: SummaryLayout.numbers.y;
+        after: name.end;
+        gap: Layout.fact-gap;
+        text: Summary.heart;
+        weight: Summary.has-heart ? Tokens.bold : Tokens.book;
+        colour: Summary.has-heart ? Tokens.heart : Tokens.quiet;
+    }
+    unit := Next {
+        base: SummaryLayout.numbers.y;
+        after: figure.end;
+        gap: Layout.fact-unit-gap;
+        text: "bpm";
+    }
+    if !Summary.has-heart: Next {
+        base: SummaryLayout.numbers.y;
+        after: unit.end;
+        gap: Layout.name-gap;
+        point: true;
+        text: "no signal on this ride";
+    }
+    if Summary.asks-max-heart: MaxHeart {
+        after: unit.end;
+    }
+
+    load := SoFar {
+        spot: SummaryLayout.numbers-right;
+        told: Summary.load;
+    }
+    work := SoFar {
+        spot: SummaryLayout.numbers-right;
+        edge: load.edge - load.reach - Layout.facts-gap;
+        told: Summary.work;
+    }
+    intensity := SoFar {
+        spot: SummaryLayout.numbers-right;
+        edge: work.edge - work.reach - Layout.facts-gap;
+        told: Summary.intensity;
+    }
+    SoFar {
+        spot: SummaryLayout.numbers-right;
+        edge: intensity.edge - intensity.reach - Layout.facts-gap;
+        told: Summary.weighted;
+    }
+}
+
+component Effort {
+    x: 0;
+    y: 0;
+    init => { Summary.effort-at = -1; }
+    Word {
+        spot: SummaryLayout.effort;
+        text: "Effort";
+        colour: Tokens.label;
+    }
+    for effort[i] in Summary.efforts: ChoiceKey {
+        y: SummaryLayout.efforts;
+        choice: effort;
+        pressed => { Summary.choose(i + 1); }
+        changed ringed => {
+            if self.ringed {
+                Summary.effort-at = i;
+            } else if Summary.effort-at == i {
+                Summary.effort-at = -1;
+            }
+        }
+    }
+    // There is no room for this beside a question, and it only takes its place while a hand is on the numbers.
+    if Summary.question == "" || Summary.effort-at >= 0: Letters {
+        edge: Summary.effort-word-left;
+        base: SummaryLayout.effort.y;
+        text: Summary.effort-word;
+        colour: Tokens.quiet;
+    }
+}
+
+component Why {
+    x: 0;
+    y: 0;
+    if Summary.effort-at < 0: Letters {
+        edge: Summary.question-left;
+        base: SummaryLayout.effort.y;
+        text: Summary.question;
+        colour: Tokens.label;
+    }
+    for reason[i] in Summary.reasons: ChoiceKey {
+        y: SummaryLayout.efforts;
+        choice: reason;
+        pressed => { Summary.say-why(i); }
+    }
+}
+
+component Foot {
+    x: 0;
+    y: 0;
+    name := Word {
+        spot: SummaryLayout.label;
+        text: Summary.name;
+        colour: Tokens.label;
+    }
+    day := Next {
+        base: SummaryLayout.label.y;
+        after: name.end;
+        gap: Layout.name-gap;
+        point: true;
+        text: Summary.day;
+    }
+    Next {
+        base: SummaryLayout.label.y;
+        after: day.end;
+        gap: Layout.name-gap;
+        point: true;
+        text: Summary.length;
+    }
+    if Summary.ended != "": Rectangle {
+        said := Next {
+            base: SummaryLayout.label.y;
+            after: day.end;
+            gap: Layout.name-gap;
+            point: true;
+            text: "ended at";
+        }
+        ended := Next {
+            base: SummaryLayout.label.y;
+            after: said.end;
+            gap: Layout.time-gap;
+            text: Summary.ended;
+            weight: Tokens.bold;
+            colour: Tokens.ivory;
+        }
+        Next {
+            base: SummaryLayout.label.y;
+            after: ended.end;
+            gap: Layout.time-gap;
+            text: "of " + Summary.whole;
+        }
+    }
+    Word {
+        spot: FirstLayout.name;
+        size: Summary.headline-size;
+        text: Summary.headline;
+        weight: Tokens.bold;
+    }
+    Word {
+        spot: SummaryLayout.trainer;
+        text: Summary.trainer;
+        colour: Tokens.ivory;
+    }
+    Word {
+        spot: SummaryLayout.file;
+        text: Summary.file;
+        colour: Summary.file-lost ? Tokens.ivory : Tokens.label;
+    }
+    KeyPad {
+        x: FirstLayout.others-key;
+        y: FirstLayout.keys;
+        kind: Kind.waiting;
+        text: Summary.file-key;
+        shortcut: "F";
+        waits: Summary.file-waits;
+        done => { Summary.show-file(); }
+    }
+    KeyPad {
+        x: FirstLayout.start-key;
+        y: FirstLayout.keys;
+        text: "Done";
+        shortcut: "Enter";
+        done => { Summary.done(); }
+    }
+}
+
+export component SummaryScreen {
+    width: Layout.width;
+    height: Layout.height;
+    Filled {
+        shape: Summary.blocks;
+        colour: Tokens.absent;
+        kept: !Summary.rises;
+    }
+    Drawn {
+        stroke: Summary.ridden;
+        colour: Tokens.power;
+        weight: Tokens.line;
+        round: false;
+        kept: !Summary.rises;
+    }
+    MinuteRuler { own: Summary.minutes; }
+    if !Summary.rises: Rectangle {
+        Lockup { }
+        Drawn {
+            stroke: Summary.heart-line;
+            colour: Summary.has-heart ? Tokens.heart : Tokens.absent;
+            weight: Tokens.wire;
+            round: Summary.has-heart;
+        }
+        Numbers { }
+        if Summary.asks: Effort { }
+        if Summary.question != "": Why { }
+        Foot { }
+    }
+}

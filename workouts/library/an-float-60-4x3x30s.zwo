@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Anaerobic Float 4 × 3 × 30s</name>
+    <description>Four sets of three 30-second efforts at 124 % of FTP with 90-second floats, a steady way to stack short hard efforts.</description>
+    <sportType>bike</sportType>
+    <category>anaerobic</category>
+    <workout>
+        <Warmup Duration="900" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="2" OnDuration="30" OnPower="1.24" OffDuration="90" OffPower="0.60"/>
+        <SteadyState Duration="30" Power="1.24"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="2" OnDuration="30" OnPower="1.24" OffDuration="90" OffPower="0.60"/>
+        <SteadyState Duration="30" Power="1.24"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="2" OnDuration="30" OnPower="1.24" OffDuration="90" OffPower="0.60"/>
+        <SteadyState Duration="30" Power="1.24"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <IntervalsT Repeat="2" OnDuration="30" OnPower="1.24" OffDuration="90" OffPower="0.60"/>
+        <SteadyState Duration="30" Power="1.24"/>
+        <Cooldown Duration="720" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The icon of macos/icon.swift: four riders behind one another, the leader in the wind. -->
+  <path fill="#0c0c0e" d="M314 100h396a214 214 0 0 1 214 214v396a214 214 0 0 1-214 214H314a214 214 0 0 1-214-214V314a214 214 0 0 1 214-214z"/>
+  <g fill="#0c0c0e" stroke="none">
+    <circle cx="368" cy="512" r="190" fill="#f3f2eb"/>
+    <circle cx="454" cy="512" r="220"/>
+    <circle cx="454" cy="512" r="190" fill="#f3f2eb"/>
+    <circle cx="540" cy="512" r="220"/>
+    <circle cx="540" cy="512" r="190" fill="#f3f2eb"/>
+    <circle cx="656" cy="512" r="250"/>
+    <circle cx="656" cy="512" r="190" fill="#c6f432"/>
+  </g>
+  <rect x="102.5" y="102.5" width="819" height="819" rx="211.5" fill="none" stroke="#f3f2eb" stroke-opacity="0.18" stroke-width="5"/>
+</svg>

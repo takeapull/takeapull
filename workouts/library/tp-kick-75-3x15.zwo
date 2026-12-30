@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Kick 3 × 15</name>
+    <description>Three 15-minute blocks at low tempo, each with three 30-second lifts to FTP, a moderate session with regular changes of rhythm.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <SteadyState Duration="270" Power="0.76"/>
+        <SteadyState Duration="30" Power="1.00"/>
+        <Cooldown Duration="600" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

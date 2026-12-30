@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Kick 6 × 20s</name>
+    <description>Steady endurance riding broken every 6 minutes 40 by a 20-second seated acceleration to FTP at a high cadence.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="240" PowerLow="0.50" PowerHigh="0.50"/>
+        <Warmup Duration="180" PowerLow="0.58" PowerHigh="0.58"/>
+        <Warmup Duration="180" PowerLow="0.64" PowerHigh="0.64"/>
+        <SteadyState Duration="380" Power="0.69"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="105"/>
+        <SteadyState Duration="380" Power="0.69"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="105"/>
+        <SteadyState Duration="380" Power="0.69"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="105"/>
+        <SteadyState Duration="380" Power="0.69"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="105"/>
+        <SteadyState Duration="380" Power="0.69"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="105"/>
+        <SteadyState Duration="380" Power="0.69"/>
+        <SteadyState Duration="20" Power="1.00" Cadence="105"/>
+        <SteadyState Duration="300" Power="0.66"/>
+        <Cooldown Duration="300" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

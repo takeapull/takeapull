@@ -1,0 +1,223 @@
+// Progress: the best power for every time on the left, and what the same power costs the heart on the right.
+
+import { Tokens } from "tokens.slint";
+import { Layout, Place, ProgressLayout } from "layout.slint";
+import { Drawn, Letters, Next, Ring, Ruler, RulerName, Stroke, Value } from "parts.slint";
+import { Hand, KeyRing } from "keys.slint";
+import { Room, TopRow } from "top.slint";
+
+// One half of the screen, without its lines.
+export struct Measured {
+    label: string,
+    // Up to when that is, if it is not of now.
+    until: string,
+    // There is something to show. If not, there is a wire on which nothing comes.
+    known: bool,
+    figure: string,
+    // What is said of it: first the number, then the rest.
+    strong: string,
+    rest: string,
+    note: string,
+    short-ticks: Stroke,
+    long-ticks: Stroke,
+    names: [RulerName],
+    wire: Stroke,
+}
+
+export global Progress {
+    in property <Measured> best;
+    // These weeks, those before them, and the time in hand.
+    in property <Stroke> now;
+    in property <Stroke> before;
+    in property <Stroke> upright;
+    in property <Place> at;
+
+    in property <Measured> heart;
+    in property <Stroke> heart-line;
+    // Every ride, and what is cleared around it.
+    in property <Stroke> dots;
+    in property <Stroke> around;
+    // Where the line ends, and whether that is now.
+    in property <Place> today;
+    in property <bool> goes-on;
+
+    callback go(int);
+    // From the left end of the ruler.
+    callback pick(length);
+}
+
+component Half {
+    in property <Measured> own;
+    in property <length> left;
+    in property <string> unit;
+    in property <color> colour;
+    // The keys that go from one figure to the next, if there are any.
+    in property <string> shortcut;
+    x: 0;
+    y: 0;
+    label := Letters {
+        edge: root.left;
+        base: ProgressLayout.label;
+        text: root.own.label;
+        colour: Tokens.label;
+    }
+    until := Next {
+        base: ProgressLayout.label;
+        after: label.end;
+        gap: Layout.name-gap;
+        point: true;
+        text: root.own.until;
+    }
+    shortcut := Next {
+        base: ProgressLayout.label;
+        after: until.end;
+        gap: Layout.name-gap;
+        size: Tokens.small;
+        text: root.own.known ? root.shortcut : "";
+    }
+    // the words are the stop of the keyboard, and the arrows go on in it
+    if shortcut.text != "": Rectangle {
+        x: root.left - Layout.choice-beside;
+        y: ProgressLayout.label - Layout.choice-word;
+        width: shortcut.end - root.left + 2 * Layout.choice-beside;
+        height: Layout.choice-height;
+        words := FocusScope {
+            focus-on-click: false;
+        }
+        if Hand.keyboard && words.has-focus: KeyRing {
+            width: parent.width;
+            height: parent.height;
+        }
+    }
+    Value {
+        spot: { x: root.left, y: ProgressLayout.figure, size: Tokens.large };
+        text: root.own.figure;
+        weight: root.own.known ? Tokens.bold : Tokens.book;
+        colour: root.own.known ? root.colour : Tokens.quiet;
+        unit: root.unit;
+        gap: Layout.unit-gap;
+    }
+    strong := Letters {
+        edge: root.left;
+        base: ProgressLayout.said;
+        text: root.own.strong;
+        weight: Tokens.bold;
+    }
+    if root.own.strong != "": Next {
+        base: ProgressLayout.said;
+        after: strong.end;
+        gap: ProgressLayout.said-gap;
+        text: root.own.rest;
+        colour: Tokens.label;
+    }
+    if root.own.strong == "": Letters {
+        edge: root.left;
+        base: ProgressLayout.said;
+        text: root.own.rest;
+        colour: Tokens.label;
+    }
+    if !root.own.known: Drawn {
+        stroke: root.own.wire;
+        colour: Tokens.absent;
+        weight: Tokens.wire;
+        round: false;
+    }
+    @children
+    Ruler {
+        short: root.own.short-ticks;
+        long: root.own.long-ticks;
+    }
+    for name in root.own.names: Letters {
+        edge: name.edge;
+        base: ProgressLayout.names;
+        size: Tokens.small;
+        text: name.text;
+        colour: Tokens.label;
+    }
+    Letters {
+        edge: root.left;
+        base: ProgressLayout.note;
+        size: Tokens.small;
+        text: root.own.note;
+        colour: Tokens.label;
+    }
+}
+
+export component ProgressScreen {
+    width: Layout.width;
+    height: Layout.height;
+    TopRow { here: Room.progress; }
+
+    Half {
+        own: Progress.best;
+        left: ProgressLayout.best.x;
+        unit: "W";
+        shortcut: "← →";
+        colour: Tokens.power;
+        if Progress.best.known: Drawn {
+            stroke: Progress.upright;
+            colour: Tokens.quiet;
+            weight: Tokens.wire;
+            round: false;
+        }
+        Drawn {
+            stroke: Progress.before;
+            colour: Tokens.quiet;
+            weight: Tokens.line;
+        }
+        Drawn {
+            stroke: Progress.now;
+            colour: Tokens.ground;
+            weight: Tokens.line + 2 * Tokens.moat;
+        }
+        Drawn {
+            stroke: Progress.now;
+            colour: Tokens.power;
+            weight: Tokens.line;
+        }
+    }
+    if Progress.best.known: Ring {
+        place: Progress.at;
+        size: Tokens.now;
+        dot: Tokens.now-dot;
+        weight: Tokens.tick;
+        colour: Tokens.power;
+    }
+    if Progress.best.known: TouchArea {
+        x: ProgressLayout.best.x;
+        y: ProgressLayout.best.y;
+        width: ProgressLayout.best.width;
+        height: ProgressLayout.names - self.y;
+        mouse-cursor: pointer;
+        clicked => { Progress.pick(self.mouse-x); }
+    }
+
+    Half {
+        own: Progress.heart;
+        left: ProgressLayout.heart.x;
+        unit: "bpm";
+        colour: Tokens.heart;
+        Drawn {
+            stroke: Progress.heart-line;
+            colour: Tokens.heart;
+            weight: Tokens.line;
+        }
+        Drawn {
+            stroke: Progress.around;
+            colour: Tokens.ground;
+            weight: Tokens.bead + 2 * Tokens.bead-moat;
+        }
+        Drawn {
+            stroke: Progress.dots;
+            colour: Tokens.heart;
+            weight: Tokens.bead;
+        }
+    }
+    if Progress.heart.known && Progress.goes-on: Ring {
+        place: Progress.today;
+        size: Tokens.now;
+        dot: Tokens.now-dot;
+        weight: Tokens.tick;
+        colour: Tokens.heart;
+    }
+}

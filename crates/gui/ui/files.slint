@@ -1,0 +1,45 @@
+// Files that somebody holds over the window. `src/stage/files.rs` fills it.
+
+import { Tokens } from "tokens.slint";
+import { FilesLayout, FirstLayout, Layout } from "layout.slint";
+import { Word } from "parts.slint";
+
+export global Files {
+    // Some are there, and one of them at least is a workout.
+    in property <bool> over;
+    in property <bool> opens;
+}
+
+// It takes the whole window, because files can be dropped anywhere on it.
+export component FilesOver inherits Rectangle {
+    // Where the design begins in the window.
+    in property <length> left;
+    in property <length> top;
+    background: Tokens.ground;
+    // an outline is a vessel
+    if Files.opens: Rectangle {
+        x: FilesLayout.inset;
+        y: FilesLayout.inset;
+        width: root.width - 2 * FilesLayout.inset;
+        height: root.height - 2 * FilesLayout.inset;
+        border-radius: Tokens.key;
+        border-width: Tokens.outline;
+        border-color: Tokens.ivory;
+    }
+    Rectangle {
+        x: root.left;
+        y: root.top;
+        width: Layout.width;
+        height: Layout.height;
+        Word {
+            spot: FilesLayout.what;
+            text: Files.opens ? "Drop to open" : "No workout file";
+            weight: Tokens.bold;
+        }
+        Word {
+            spot: FilesLayout.which;
+            text: Files.opens ? ".zwo, .erg and .mrc" : "Take a Pull opens .zwo, .erg and .mrc";
+            colour: Tokens.label;
+        }
+    }
+}

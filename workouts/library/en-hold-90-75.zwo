@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Endurance Hold 75</name>
+    <description>Seventy-five minutes at one moderate power with nothing to watch for, a ride to spend with a film.</description>
+    <sportType>bike</sportType>
+    <category>endurance</category>
+    <workout>
+        <Warmup Duration="480" PowerLow="0.45" PowerHigh="0.63"/>
+        <SteadyState Duration="4500" Power="0.66"/>
+        <Cooldown Duration="420" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

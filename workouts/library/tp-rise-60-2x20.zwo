@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Rise 2 × 20</name>
+    <description>Two 20-minute staircases from mid-tempo to the bottom of sweet spot, the hardest tempo hour here.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.75"/>
+        <SteadyState Duration="300" Power="0.83"/>
+        <SteadyState Duration="300" Power="0.86"/>
+        <SteadyState Duration="300" Power="0.89"/>
+        <SteadyState Duration="300" Power="0.92"/>
+        <SteadyState Duration="300" Power="0.50"/>
+        <SteadyState Duration="300" Power="0.83"/>
+        <SteadyState Duration="300" Power="0.86"/>
+        <SteadyState Duration="300" Power="0.89"/>
+        <SteadyState Duration="300" Power="0.92"/>
+        <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Sweet Spot Pull 2 × 25</name>
+    <description>Two 25-minute efforts high in sweet spot, long enough that pacing the first half calmly decides the second.</description>
+    <sportType>bike</sportType>
+    <category>sweet_spot</category>
+    <workout>
+        <Warmup Duration="360" PowerLow="0.50" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <Warmup Duration="30" PowerLow="0.70" PowerHigh="0.70" Cadence="105"/>
+        <Warmup Duration="90" PowerLow="0.70" PowerHigh="0.70"/>
+        <IntervalsT Repeat="1" OnDuration="1500" OnPower="0.92" OffDuration="300" OffPower="0.50"/>
+        <SteadyState Duration="1500" Power="0.92"/>
+        <Cooldown Duration="600" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written for the Take a Pull tests: a short workout to ride on the simulator. -->
+<workout_file>
+    <author>Take a Pull tests</author>
+    <name>Three minutes</name>
+    <description>A ramp, two short efforts and a cool-down.</description>
+    <sportType>bike</sportType>
+    <workout>
+        <Warmup Duration="60" PowerLow="0.50" PowerHigh="0.75"/>
+        <IntervalsT Repeat="2" OnDuration="30" OffDuration="15" OnPower="1.05" OffPower="0.50"/>
+        <Cooldown Duration="30" PowerLow="0.60" PowerHigh="0.45"/>
+    </workout>
+</workout_file>

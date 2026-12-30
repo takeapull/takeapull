@@ -1,0 +1,203 @@
+// A newer version of the app: whether the app may look for one, that there is one, and the switch for it. Both stand in the
+// same pill, over the screen. `src/newer` and `src/stage/news.rs` fill it.
+
+import { Ink, Tokens, Type } from "tokens.slint";
+import { AskLayout, Layout, SettingsLayout } from "layout.slint";
+import { Letters, Word } from "parts.slint";
+import { Choice, ChoiceKey, Pressable, SmallKey } from "keys.slint";
+
+export global News {
+    // The number of the newer version. Nothing if there is none, or nobody wants to know.
+    in property <string> version;
+    out property <string> is-out: "Version " + root.version + " is out";
+    // On and off.
+    in property <[Choice]> switches;
+    out property <bool> asks: root.switches.length > 0 && root.switches[0].chosen;
+    out property <bool> never: root.switches.length > 1 && root.switches[1].chosen;
+
+    // The page of the version, in the browser.
+    callback open();
+    callback choose(int);
+
+    // Nobody has said yet whether the app may look, and here it asks.
+    in property <bool> asking;
+    // Nobody has answered to that version yet, and here the app tells of it. Never both.
+    in property <bool> telling;
+    // The panel with the answers is there.
+    in-out property <bool> unfolded;
+    callback answer(bool);
+    // Nothing more of that version, but on the settings.
+    callback skip();
+    out property <bool> there: root.asking || root.telling;
+    out property <string> title: root.asking ? "Look for new versions?" : root.is-out;
+    property <Ink> ink: Type.ink(root.title, Tokens.bold);
+    // How wide the pill is.
+    out property <length> wide: (root.ink.width - root.ink.left - root.ink.right) * Tokens.asked + 2 * AskLayout.beside;
+}
+
+component Pill inherits Pressable {
+    width: News.wide;
+    height: AskLayout.height;
+    radius: AskLayout.height / 2;
+    text: News.title;
+    pressed => { News.unfolded = !News.unfolded; }
+    Rectangle {
+        x: root.in;
+        y: root.in;
+        width: root.width - 2 * root.in;
+        height: root.height - 2 * root.in;
+        border-radius: root.radius - root.in;
+        background: Tokens.question;
+    }
+    Letters {
+        edge: AskLayout.beside;
+        base: AskLayout.word;
+        size: Tokens.asked;
+        text: root.text;
+        weight: Tokens.bold;
+    }
+}
+
+// Both are alike: the app does not say which one it would like.
+component Answer inherits Pressable {
+    // The one on the left.
+    in property <bool> yes;
+    width: (AskLayout.width - 2 * AskLayout.inset - AskLayout.keys-gap) / 2;
+    height: AskLayout.key-height;
+    radius: AskLayout.key-height / 2;
+    text: News.asking ? (root.yes ? "Yes" : "No") : root.yes ? "What is new" : "Skip it";
+    pressed => {
+        if News.asking {
+            News.answer(root.yes);
+        } else if root.yes {
+            News.open();
+        } else {
+            News.skip();
+        }
+    }
+    Rectangle {
+        x: root.in;
+        y: root.in;
+        width: root.width - 2 * root.in;
+        height: root.height - 2 * root.in;
+        border-radius: root.radius - root.in;
+        border-width: Tokens.outline;
+        border-color: Tokens.ivory;
+    }
+    Letters {
+        edge: (root.width - self.reach + self.lead) / 2;
+        base: AskLayout.key-word;
+        text: root.text;
+        weight: Tokens.bold;
+    }
+}
+
+component Panel {
+    property <[string]> lines: News.asking ? [
+        "Once a day at most, and never during a",
+        "ride, the app asks GitHub for the newest",
+        "version. GitHub sees your internet address,",
+        "as with any page.",
+    ] : [
+        "The page on GitHub says what is new and",
+        "has the download. The app installs nothing.",
+    ];
+    property <length> said: root.lines.length * AskLayout.line;
+    width: AskLayout.width;
+    height: AskLayout.panel + root.said;
+    // nothing of what is under it looks out at its side or at a corner
+    Rectangle {
+        x: -Tokens.bead-moat;
+        y: -Tokens.bead-moat;
+        width: root.width + 2 * Tokens.bead-moat;
+        height: root.height + 2 * Tokens.bead-moat;
+        border-radius: Tokens.filter / 2;
+        background: Tokens.ground;
+    }
+    Rectangle {
+        border-radius: Tokens.filter;
+        border-width: Tokens.outline;
+        border-color: Tokens.absent;
+        background: Tokens.surface;
+    }
+    // a click beside its keys is none on what is under it
+    TouchArea { }
+    Letters {
+        edge: AskLayout.inset;
+        base: AskLayout.title;
+        text: News.title;
+        weight: Tokens.bold;
+    }
+    for line[i] in root.lines: Letters {
+        edge: AskLayout.inset;
+        base: AskLayout.lines + i * AskLayout.line;
+        size: Tokens.asked;
+        text: line;
+    }
+    for yes[i] in [true, false]: Answer {
+        x: AskLayout.inset + i * (self.width + AskLayout.keys-gap);
+        y: AskLayout.keys + root.said;
+        yes: yes;
+    }
+    Letters {
+        edge: AskLayout.inset;
+        base: AskLayout.note + root.said;
+        size: Tokens.small;
+        text: News.asking ? "You can change it in the settings." : "It stays in the settings.";
+        colour: Tokens.label;
+    }
+}
+
+// The question or the newer version, over the screen that is there, until it is answered. It does not blink.
+export component Notice {
+    // Where the pill ends, and where its top is.
+    in property <length> edge;
+    in property <length> top;
+    Pill {
+        x: root.edge - self.width;
+        y: root.top;
+    }
+    if News.unfolded: Panel {
+        x: root.edge - self.width;
+        y: root.top + AskLayout.height + AskLayout.under;
+    }
+}
+
+// One line, and the key that belongs to it.
+component Line {
+    x: 0;
+    y: 0;
+    words := Letters {
+        edge: SettingsLayout.news.x;
+        base: SettingsLayout.news.y;
+        size: SettingsLayout.news.size;
+        text: News.is-out;
+    }
+    SmallKey {
+        x: SettingsLayout.news.x - words.lead + words.reach + Layout.choice-beside;
+        y: SettingsLayout.news.y - Layout.choice-word;
+        text: "What is new";
+        pressed => { News.open(); }
+    }
+}
+
+export component NewsOnSettings {
+    x: 0;
+    y: 0;
+    if News.version != "": Line { }
+    Word {
+        spot: SettingsLayout.newer;
+        text: "Look for new versions";
+        colour: Tokens.label;
+    }
+    for own[i] in News.switches: ChoiceKey {
+        y: SettingsLayout.switches;
+        choice: own;
+        pressed => { News.choose(i); }
+    }
+    Word {
+        spot: SettingsLayout.newer-asks;
+        text: News.asks ? "Asks GitHub for the newest version, once a day at most. GitHub sees your internet address, as with any page." : !News.never ? "Nobody is asked until you choose." : "Nobody is asked, and the app uses the internet for nothing else.";
+        colour: Tokens.label;
+    }
+}

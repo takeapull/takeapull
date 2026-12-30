@@ -1,0 +1,15 @@
+name: Tell us which trainer you have
+description: One field, half a minute. It shows us which trainers to look for first.
+title: "[my trainer] "
+labels: ["my trainer"]
+body:
+  - type: input
+    id: trainer
+    attributes:
+      label: Your trainer
+      description: >-
+        Make and model, as printed on it. Please no serial number.
+        Three minutes on the bike show whether it works with Take a Pull: press "Test my trainer" on the first screen of the app.
+      placeholder: Wahoo KICKR CORE
+    validations:
+      required: true

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- scripts/bundle-macos.sh adds the version, which is that of Cargo.toml. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>Take a Pull</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<!-- For now: see "Project home" in docs/decisions.md. -->
+	<key>CFBundleIdentifier</key>
+	<string>io.github.takeapull.takeapull</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Take a Pull</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.healthcare-fitness</string>
+	<!-- What cpal needs: without AudioHardwareCreateProcessTap of 14.2 the app does not start. -->
+	<key>LSMinimumSystemVersion</key>
+	<string>14.2</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Take a Pull connects to your trainer and your heart rate strap.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Nikita Chuguevskiy and Take a Pull contributors. Free software under the GNU GPL, version 3.</string>
+</dict>
+</plist>

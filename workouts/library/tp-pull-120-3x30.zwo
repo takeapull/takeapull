@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Take a Pull open-library workout, made by crates/formats/examples/library. Released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ -->
+<workout_file>
+    <author>Take a Pull contributors</author>
+    <name>Tempo Pull 3 × 30</name>
+    <description>Three half-hour tempo efforts in two hours, the last the firmest, the backbone of a long- event build.</description>
+    <sportType>bike</sportType>
+    <category>tempo</category>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.50" PowerHigh="0.72"/>
+        <IntervalsT Repeat="2" OnDuration="1800" OnPower="0.79" OffDuration="360" OffPower="0.55"/>
+        <SteadyState Duration="1800" Power="0.82"/>
+        <Cooldown Duration="480" PowerLow="0.62" PowerHigh="0.45"/>
+    </workout>
+</workout_file>
